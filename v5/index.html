@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gstarsoft Navigation Prototype</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/prototype.css">
+<link rel="stylesheet" href="assets/v4.css">
+<style>
+  :root{--proto-h:0px;--header-h:72px}
+  body{background:#F5F7FA}
+  .site-header{top:0}
+  .nav-inner{gap:16px}
+  .nav-link{padding:0 9px;font-size:13.5px}
+  .nav-actions{gap:6px}
+  .nav-actions .icon-btn{display:none}
+  .nav-actions .btn-ghost{background:transparent;border:0;box-shadow:none;height:34px;padding:0 4px;font-size:12.5px}
+  .nav-actions .btn-primary,.nav-actions .btn-store{height:36px;padding:0 12px;font-size:12.5px}
+  .nav-preview{min-height:calc(100vh - var(--header-h));background:
+    radial-gradient(circle at 78% 30%,rgba(21,83,214,.10),transparent 28%),
+    linear-gradient(180deg,#fff 0%,#F5F7FA 68%,#EDF2F8 100%);
+    padding:64px 0 80px;overflow:hidden;position:relative}
+  .nav-preview:after{content:"";position:absolute;right:-140px;top:60px;width:620px;height:430px;border-radius:18px;border:1px solid rgba(21,83,214,.14);background:linear-gradient(rgba(21,83,214,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(21,83,214,.05) 1px,transparent 1px);background-size:28px 28px;transform:rotate(-4deg);opacity:.75;pointer-events:none}
+  .preview-kicker{font-size:10.5px;font-weight:800;letter-spacing:2px;color:#71839A}
+  .preview-title{font-size:42px;line-height:1.22;font-weight:800;letter-spacing:0;margin-top:10px;max-width:680px}
+  .preview-title span{display:block;color:#1553D6;margin-top:3px}
+  .preview-copy{max-width:620px;color:#5B6B82;font-size:14px;line-height:1.8;margin-top:14px}
+  .preview-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+  .preview-chips span{font-size:11px;font-weight:700;color:#516177;background:#fff;border:1px solid var(--line);padding:7px 10px;border-radius:5px}
+  .preview-panel{position:absolute;right:54px;bottom:70px;width:390px;height:230px;border:1px solid #D8E1EE;border-radius:12px;background:#fff;box-shadow:0 22px 55px rgba(11,23,41,.1);padding:16px;transform:rotate(2deg)}
+  .preview-panel .bar{display:flex;gap:5px;padding-bottom:10px;border-bottom:1px solid var(--line-soft)}
+  .preview-panel .bar i{width:7px;height:7px;border-radius:50%;background:#C5D1E0}
+  .preview-panel .bars{display:flex;flex-direction:column;gap:9px;margin-top:18px}
+  .preview-panel .bars i{display:block;height:12px;border-radius:3px;background:#EDF2F8}
+  .preview-panel .bars i:nth-child(1){width:52%;background:#DCE6F8}
+  .preview-panel .bars i:nth-child(2){width:88%}
+  .preview-panel .bars i:nth-child(3){width:70%}
+  .preview-panel .bars i:nth-child(4){width:40%;background:#E7F3EE}
+  .mega-simple .mega-list a{padding:10px}
+  .mega-simple .mega-note{margin-top:0}
+  .menu-badge{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:3px;background:#FFF1E9;color:#C94B13;font-size:9px;font-weight:800;letter-spacing:.4px;vertical-align:middle;margin-left:5px}
+  .mega-products .mega-col-title{font-size:10px}
+  .nav-preview .btn-store{box-shadow:0 8px 18px rgba(242,101,34,.22)}
+  @media(max-width:1350px){
+    .nav-link{padding:0 8px;font-size:13px}
+    .nav-actions{gap:5px}
+  }
+  @media(max-width:1180px){
+    .nav-actions .login-btn{display:none}
+    .nav-actions .lang-btn{padding:0 8px}
+  }
+  @media(max-width:1250px){
+    .logo-text span{display:none}
+    .nav-link{font-size:12.5px;padding:0 6px}
+    .nav-actions{gap:3px}
+    .nav-actions .btn-ghost{font-size:11.5px}
+    .nav-actions .btn-primary,.nav-actions .btn-store{padding:0 9px;font-size:12px}
+  }
+  @media(max-width:1120px){
+    .nav-link{font-size:12px;padding:0 5px}
+    .logo-text{display:none}
+    .nav-actions .btn-primary,.nav-actions .btn-store{padding:0 8px;font-size:11.5px}
+  }
+  @media(max-width:991px){.preview-panel{display:none}.nav-preview:after{display:none}.nav-preview{padding:44px 0 60px}.preview-title{font-size:34px}}
+  @media(max-width:639px){.preview-title{font-size:29px}.preview-copy{font-size:13px}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7L12 3z"/><path d="M19 14l.7 1.9L21.6 17l-1.9.7L19 19.6l-.7-1.9L16.4 17l1.9-.7L19 14z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 21h20M4 21V9l6 4V9l6 4V9l4 3v9"/><path d="M8 17h.01M12 17h.01M16 17h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+</svg>
+
+<header class="site-header" id="siteHeader">
+  <div class="container nav-inner">
+    <a class="logo" href="#" aria-label="Gstarsoft home">
+      <span class="logo-mark">G</span>
+      <span class="logo-text"><strong>Gstarsoft</strong><span>GLOBAL</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <div class="nav-item has-mega open">
+        <button class="nav-link" aria-expanded="true">Products &amp; Downloads <svg class="icon"><use href="#i-chevron"/></svg></button>
+        <div class="mega">
+          <div class="mega-in">
+            <div class="mega-grid mega-products">
+              <div>
+                <div class="mega-col-title">By product family</div>
+                <div class="mega-list">
+                  <a href="#">2D CAD <span>GstarCAD 2027</span></a>
+                  <a href="#">Architecture <span>AEC</span></a>
+                  <a href="#">Mechanical <span>MFG</span></a>
+                  <a href="#">3D &amp; BIM <span>GstarCAD 3D / GstarBIM</span></a>
+                  <a href="#">Viewer &amp; Mobile <span>DWG FastView</span></a>
+                  <a href="#">AI applications <span>4 products</span></a>
+                </div>
+              </div>
+              <div>
+                <div class="mega-ai">
+                  <div class="mega-ai-head"><strong>AI APPLICATIONS</strong><span class="tag-new">NEW</span></div>
+                  <div class="ai-grid">
+                    <a class="ai-mini" href="#"><b>GstarRender</b><span>AI rendering</span></a>
+                    <a class="ai-mini" href="#"><b>AI Assistant</b><span>Natural language</span></a>
+                    <a class="ai-mini" href="#"><b>Image to CAD</b><span>Scan to DWG</span></a>
+                    <a class="ai-mini" href="#"><b>AI Design Agent</b><span>Concept to plan</span></a>
+                  </div>
+                </div>
+                <div class="mega-col-title">CAD / BIM product matrix</div>
+                <div class="mega-cad">
+                  <a href="#"><i></i>GstarCAD 2027</a>
+                  <a href="#"><i></i>GstarCAD Architecture</a>
+                  <a href="#"><i></i>GstarCAD Mechanical</a>
+                  <a href="#"><i></i>GstarCAD 3D</a>
+                  <a href="#"><i></i>GstarBIM</a>
+                  <a href="#"><i></i>GstarCAD Viewer</a>
+                </div>
+                <div class="mega-col-title" style="margin-top:14px">By workflow</div>
+                <div class="mega-list" style="display:grid;grid-template-columns:1fr 1fr;gap:2px 8px">
+                  <a href="#">Drafting &amp; documentation</a>
+                  <a href="#">Drawing review</a>
+                  <a href="#">AEC / MEP</a>
+                  <a href="#">Manufacturing</a>
+                  <a href="#">DWG exchange</a>
+                  <a href="#">Free online tools</a>
+                </div>
+              </div>
+              <div class="mega-focus">
+                <span class="tag-new">FEATURED</span>
+                <h3>GstarCAD 2027 Pro</h3>
+                <p>Full DWG support. Professional workflows. Own it once, own it forever.</p>
+                <a href="#">Explore GstarCAD <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+              </div>
+            </div>
+            <div class="mega-foot">
+              <a class="hot" href="#"><svg class="icon icon-sm"><use href="#i-download"/></svg>Download Center</a>
+              <a href="#">Product Selector</a>
+              <a href="#">All Products</a>
+              <a href="#">Pricing &amp; Licensing</a>
+              <a href="#">Free Online Tools <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-item has-mega">
+        <button class="nav-link" aria-expanded="false">Industries &amp; Cases <svg class="icon"><use href="#i-chevron"/></svg></button>
+        <div class="mega">
+          <div class="mega-in">
+            <div class="mega-grid" style="grid-template-columns:1fr 1fr 1fr">
+              <div>
+                <div class="mega-col-title">AEC</div>
+                <div class="mega-list"><a href="#">Architecture</a><a href="#">MEP</a><a href="#">Infrastructure</a><a href="#">AEC solutions</a></div>
+              </div>
+              <div>
+                <div class="mega-col-title">Manufacturing</div>
+                <div class="mega-list"><a href="#">Machinery</a><a href="#">Equipment</a><a href="#">Automotive</a><a href="#">Manufacturing solutions</a></div>
+              </div>
+              <div>
+                <div class="mega-col-title">Customer stories</div>
+                <div class="mega-list"><a href="#">All customer stories</a><a href="#">Filter by industry</a><a href="#">Filter by region</a><a href="#">Submit your project</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-item has-mega">
+        <button class="nav-link" aria-expanded="false">Ecosystem &amp; Partners <svg class="icon"><use href="#i-chevron"/></svg></button>
+        <div class="mega">
+          <div class="mega-in">
+            <div class="mega-grid" style="grid-template-columns:1fr 1fr 1fr">
+              <div><div class="mega-col-title">Buy locally</div><div class="mega-list"><a href="#">Find a Reseller</a><a href="#">Become a Reseller</a><a href="#">Reseller login</a></div></div>
+              <div><div class="mega-col-title">Solution Apps</div><div class="mega-list"><a href="#">Browse applications</a><a href="#">Become an ISV</a><a href="#">Application directory</a></div></div>
+              <div><div class="mega-col-title">Developers</div><div class="mega-list"><a href="#">Developer Center</a><a href="#">APIs &amp; SDKs</a><a href="#">Developer community</a></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-item has-mega">
+        <button class="nav-link" aria-expanded="false">Support &amp; Resources <svg class="icon"><use href="#i-chevron"/></svg></button>
+        <div class="mega">
+          <div class="mega-in">
+            <div class="mega-grid" style="grid-template-columns:1fr 1fr 1fr">
+              <div><div class="mega-col-title">Get started</div><div class="mega-list"><a href="#">Download Center</a><a href="#">User Guide</a><a href="#">Installation</a><a href="#">License &amp; activation</a></div></div>
+              <div><div class="mega-col-title">Learn</div><div class="mega-list"><a href="#">Help Center</a><a href="#">Video tutorials</a><a href="#">FAQ</a><a href="#">Documentation</a><a href="#">Training</a></div></div>
+              <div><div class="mega-col-title">Explore</div><div class="mega-list"><a href="#">Blog</a><a href="#">Free online tools</a><a href="#">API &amp; developer docs</a><a href="#">Contact support</a></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-item has-mega">
+        <button class="nav-link" aria-expanded="false">About <svg class="icon"><use href="#i-chevron"/></svg></button>
+        <div class="mega">
+          <div class="mega-in">
+            <div class="mega-grid" style="grid-template-columns:1fr 1fr 1fr">
+              <div><div class="mega-col-title">Company</div><div class="mega-list"><a href="#">About Gstarsoft</a><a href="#">Global presence</a><a href="#">Newsroom</a><a href="#">Events</a></div></div>
+              <div><div class="mega-col-title">Trust</div><div class="mega-list"><a href="#">Customer stories</a><a href="#">Certifications</a><a href="#">Security &amp; compliance</a></div></div>
+              <div><div class="mega-col-title">Contact</div><div class="mega-list"><a href="#">Contact us</a><a href="#">Find a Reseller</a><a href="#">Partner with us</a></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" aria-label="Search"><svg class="icon"><use href="#i-search"/></svg></button>
+      <button class="btn btn-ghost lang-btn" style="padding:0 12px">EN ▾</button>
+      <a class="btn btn-ghost login-btn" href="#">Login</a>
+      <a class="btn btn-primary trial-btn" href="#">Free Trial</a>
+      <a class="btn btn-store store-btn" href="#">Store ↗</a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><svg class="icon"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="nav-preview">
+  <div class="container">
+    <div class="preview-kicker">NAVIGATION PROTOTYPE</div>
+    <h1 class="preview-title">ZWSOFT structure.<span>Gstarsoft product logic.</span></h1>
+    <p class="preview-copy">Five top-level destinations, a three-column product mega menu, AI applications kept as a narrow band, and Store kept as a persistent action outside content navigation.</p>
+    <div class="preview-chips"><span>Products &amp; Downloads</span><span>Industries &amp; Cases</span><span>Ecosystem &amp; Partners</span><span>Support &amp; Resources</span><span>About</span></div>
+    <div class="preview-panel" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="bars"><i></i><i></i><i></i><i></i></div></div>
+  </div>
+</main>
+
+<script src="assets/nav.js"></script>
+</body>
+</html>
