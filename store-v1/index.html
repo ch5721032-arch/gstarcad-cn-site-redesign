@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gstarsoft Store Prototype</title>
+<meta name="description" content="Standalone UI/UX prototype for store.gstarsoft.com, including catalog, product detail, checkout, order confirmation and account pages.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/prototype.css">
+<link rel="stylesheet" href="assets/v4.css">
+<link rel="stylesheet" href="assets/store.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 7h6M9 11h6M9 15h4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9-9M17 3l4 4M14 6l4 4"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-.8.6-1.7 1.2-1.7 2.2"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-order" viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M8 7h8M8 11h8M8 15h5"/></symbol>
+  <symbol id="i-invoice" viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="M15 3v4h4"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5"/><path d="M3 9h18v11H3z"/><path d="M9 20v-6h6v6"/></symbol>
+</svg>
+
+<div class="proto-bar">
+  <div class="proto-inner">
+    <span class="proto-label">STORE.GSTARSOFT.COM · PROTOTYPE</span>
+    <nav class="proto-tabs" aria-label="Store prototype pages">
+      <button data-target="catalog" class="on">Store Home</button>
+      <button data-target="product">Product Detail</button>
+      <button data-target="cart">Cart / Checkout</button>
+      <button data-target="order">Order Confirmation</button>
+      <button data-target="account">Account / Orders</button>
+    </nav>
+    <a class="proto-switch" href="../gstarsoft-prototype-v4/index.html">Gstarsoft.com ↗</a>
+  </div>
+</div>
+
+<header class="store-header">
+  <div class="container store-header-inner">
+    <a class="store-logo" href="#catalog" data-page="catalog">
+      <span class="logo-mark">G</span>
+      <span class="store-wordmark"><strong>Gstarsoft Store</strong><span>OFFICIAL ONLINE STORE</span></span>
+    </a>
+    <div class="store-header-links">
+      <a href="#catalog" data-page="catalog">All products</a>
+      <a href="#catalog" data-page="catalog">CAD</a>
+      <a href="#catalog" data-page="catalog">3D / BIM</a>
+      <a href="#catalog" data-page="catalog">Industry</a>
+      <a href="../gstarsoft-prototype-v4/index.html">Back to Gstarsoft.com</a>
+    </div>
+    <div class="store-actions">
+      <span class="store-context"><svg class="icon"><use href="#i-globe"/></svg>EN · USD</span>
+      <span class="store-context"><svg class="icon"><use href="#i-user"/></svg>Sign in</span>
+      <a class="btn btn-primary" href="#catalog" data-page="catalog">Browse products</a>
+      <a class="store-cart" href="#cart" data-page="cart" aria-label="Cart"><svg class="icon"><use href="#i-cart"/></svg><span class="cart-count">1</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- CATALOG -->
+  <section class="page active" id="page-catalog">
+    <div class="store-hero">
+      <div class="container store-hero-inner">
+        <div>
+          <div class="eyebrow" style="color:#7FD4F5">OFFICIAL STORE · PERPETUAL LICENSE · LOCAL OPTIONS</div>
+          <h1>Buy GstarCAD.<span>Own it forever.</span></h1>
+          <p>Choose the right edition, configure seats, and buy online where available. In reseller regions, the Store shows the local partner before you click.</p>
+          <div class="store-hero-actions"><a class="btn btn-primary" href="#catalog" data-page="catalog">Browse products</a><a class="btn btn-glass" href="#product" data-page="product">View GstarCAD 2027</a></div>
+        </div>
+        <a class="store-hero-card" href="#product" data-page="product">
+          <div class="status-line"><span class="store-state state-buy">BUY ONLINE</span><span>USD · Sample price</span></div>
+          <h2>GstarCAD 2027 Pro</h2>
+          <p>Professional 2D CAD with full DWG support.</p>
+          <div class="mini-list"><span><svg class="icon"><use href="#i-check"/></svg>Perpetual license option</span><span><svg class="icon"><use href="#i-check"/></svg>Instant digital delivery</span><span><svg class="icon"><use href="#i-check"/></svg>PDF quote for procurement</span></div>
+          <div class="row" style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;align-items:center"><span style="font-size:22px;font-weight:800">$699</span><span class="btn btn-primary" style="height:34px;font-size:12px">View product</span></div>
+        </a>
+      </div>
+    </div>
+    <div class="container">
+      <div class="store-filter-panel">
+        <div class="group"><label>Ship to</label><select><option>United States</option><option>Germany</option><option>Brazil</option></select><label>Currency</label><select><option>USD</option><option>EUR</option><option>BRL</option></select></div>
+        <div class="group"><span class="pill pill-blue">All products</span><span class="pill pill-light">2D CAD</span><span class="pill pill-light">3D / BIM</span><span class="pill pill-light">Industry</span></div>
+        <a class="filter-link" href="#catalog" data-page="catalog">Compare products ↗</a>
+      </div>
+      <div class="store-meta-strip"><span><svg class="icon"><use href="#i-lock"/></svg>Secure checkout</span><span><svg class="icon"><use href="#i-file"/></svg>Invoice & PDF quote</span><span><svg class="icon"><use href="#i-globe"/></svg>Local reseller options</span><span><svg class="icon"><use href="#i-key"/></svg>License key delivery</span></div>
+    </div>
+    <section class="section" style="padding-top:42px">
+      <div class="container">
+        <div class="section-head-row"><div><div class="section-label">PRODUCTS</div><h2>Choose your edition.</h2><p>Prices shown are sample values for prototype review. Availability depends on your region and the dealer authorization matrix.</p></div></div>
+        <div class="store-grid">
+          <a class="store-card" href="#product" data-page="product"><span class="store-state state-buy">BUY ONLINE</span><h3>GstarCAD 2027 Pro</h3><span class="sku">SKU: GC-2027-PRO</span><p>Professional 2D CAD with full DWG support, familiar commands and professional workflows.</p><div class="row"><span class="price">$699 <small>sample</small></span><span class="btn btn-primary">View / buy</span></div></a>
+          <a class="store-card" href="#product" data-page="product"><span class="store-state state-buy">BUY ONLINE</span><h3>GstarCAD 2027 Standard</h3><span class="sku">SKU: GC-2027-STD</span><p>Standard 2D drafting, editing and plotting for individual designers.</p><div class="row"><span class="price">$399 <small>sample</small></span><span class="btn btn-primary">View / buy</span></div></a>
+          <a class="store-card" href="#product" data-page="product"><span class="store-state state-reseller">AVAILABLE FROM RESELLER</span><h3>GstarCAD Architecture</h3><span class="sku">SKU: GC-ARCH</span><p>Architectural drafting and documentation; sold through local partners in your region.</p><div class="row"><span class="price" style="font-size:13px">Contact local partner</span><span class="btn btn-ghost">Find reseller</span></div></a>
+          <a class="store-card" href="#product" data-page="product"><span class="store-state state-reseller">AVAILABLE FROM RESELLER</span><h3>GstarCAD Mechanical</h3><span class="sku">SKU: GC-MECH</span><p>Parts, assemblies and BOM workflows; sold through local partners in your region.</p><div class="row"><span class="price" style="font-size:13px">Contact local partner</span><span class="btn btn-ghost">Find reseller</span></div></a>
+          <a class="store-card" href="#product" data-page="product"><span class="store-state state-buy">BUY ONLINE</span><h3>GstarCAD 3D</h3><span class="sku">SKU: GC-3D</span><p>3D modelling, assemblies and drawing output for product design teams.</p><div class="row"><span class="price">$899 <small>sample</small></span><span class="btn btn-primary">View / buy</span></div></a>
+          <a class="store-card" href="#product" data-page="product"><span class="store-state state-contact">CONTACT US</span><h3>GstarBIM</h3><span class="sku">SKU: GC-BIM</span><p>BIM coordination and collaboration. Enterprise and project-based quote.</p><div class="row"><span class="price" style="font-size:13px">Custom quote</span><span class="btn btn-dark">Contact sales</span></div></a>
+        </div>
+        <p class="store-note">Three purchase states are shown before the click: Buy Online, Available from Reseller, and Contact Sales. The final state is determined by product × region authorization data.</p>
+      </div>
+    </section>
+  </section>
+
+  <!-- PRODUCT DETAIL -->
+  <section class="page" id="page-product">
+    <div class="page-head" style="padding:34px 0 26px">
+      <div class="container"><div class="breadcrumb"><a href="#catalog" data-page="catalog">Store</a><span>/</span><span>GstarCAD 2027 Pro</span></div><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><h1 class="page-title">GstarCAD 2027 Pro</h1><p class="page-lead">Configure edition, seats and licensing. Buy online or generate a formal PDF quote for procurement.</p></div><span class="store-state state-buy">BUY ONLINE</span></div></div>
+    </div>
+    <section class="section" style="padding-top:28px">
+      <div class="container">
+        <div class="store-detail-layout">
+          <div>
+            <div class="store-gallery"><div class="store-gallery-main"><div class="visual-label"><b>GstarCAD</b><span>2027 · PRO</span></div></div><div class="store-thumbnails"><span></span><span></span><span></span><span></span></div></div>
+            <div class="panel" style="margin-top:18px">
+              <h3>Built for professional CAD work</h3>
+              <div class="check-grid" style="margin-top:16px"><div class="check-card"><svg class="icon"><use href="#i-file"/></svg><h4>Full DWG support</h4><p>Open existing drawings without conversion loss.</p></div><div class="check-card"><svg class="icon"><use href="#i-layers"/></svg><h4>Familiar workflows</h4><p>Keep commands, shortcuts and drawing standards.</p></div><div class="check-card"><svg class="icon"><use href="#i-grid"/></svg><h4>Professional drafting</h4><p>Layers, blocks, xrefs, dimensions and plotting.</p></div><div class="check-card"><svg class="icon"><use href="#i-globe"/></svg><h4>Local support</h4><p>Reseller and technical support where available.</p></div></div>
+            </div>
+            <div class="panel" style="margin-top:16px"><h3>FAQ</h3><p style="margin-top:10px"><strong>Can I buy in my country?</strong> The Store checks your selected region and shows online purchase, reseller supply, or contact sales before checkout.</p><p style="margin-top:8px"><strong>Do I need a subscription?</strong> Perpetual licenses are available; subscription options can be configured separately.</p><p style="margin-top:8px"><strong>Can I get a PDF quote?</strong> Yes. Configure seats and choose Generate Quote; the quote can be downloaded for internal procurement.</p></div>
+          </div>
+          <aside class="store-summary">
+            <span class="store-state state-buy">BUY ONLINE</span>
+            <h2>GstarCAD 2027 Pro</h2>
+            <p class="summary-lead">Professional 2D CAD license for project teams.</p>
+            <div class="big-price">$699 <small>/ seat, sample</small></div>
+            <div class="summary-option"><label>Edition</label><select><option>Professional</option><option>Standard</option></select></div>
+            <div class="summary-option"><label>Seats</label><div class="seat-control"><div class="counter"><button>-</button><span>1</span><button>+</button></div><span style="font-size:11px;color:var(--muted)">10+ seats: volume quote</span></div></div>
+            <div class="summary-option"><label>Maintenance</label><select><option>1 year included</option><option>3 years</option></select></div>
+            <div class="summary-option"><label>License type</label><select><option>Perpetual</option><option>Subscription</option></select></div>
+            <div class="summary-total"><span>Estimated total</span><b>$699</b></div>
+            <div class="actions"><a class="btn btn-store" href="#cart" data-page="cart">Add to Cart <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="#">Generate Quote (PDF)</a></div>
+            <p class="trust-note"><svg class="icon icon-sm" style="display:inline;vertical-align:-2px"><use href="#i-lock"/></svg> Secure checkout · invoice available · license delivered digitally</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- CART / CHECKOUT -->
+  <section class="page" id="page-cart">
+    <div class="page-head" style="padding:34px 0 24px"><div class="container"><div class="breadcrumb"><a href="#catalog" data-page="catalog">Store</a><span>/</span><span>Cart / Checkout</span></div><h1 class="page-title">Cart &amp; checkout</h1><p class="page-lead">Guest checkout is available. No account is required before payment.</p></div></div>
+    <section class="section" style="padding-top:20px"><div class="container"><div class="steps"><div class="step-item on"><span class="num">1</span>Cart</div><div class="step-item"><span class="num">2</span>Billing &amp; tax</div><div class="step-item"><span class="num">3</span>Payment</div><div class="step-item"><span class="num">4</span>Confirmation</div></div><div class="checkout-grid"><div><div class="checkout-panel"><h3>Your cart</h3><p class="hint">1 item · digital delivery</p><div class="cart-line"><span class="cart-art">G</span><div class="info"><h4>GstarCAD 2027 Pro</h4><p>Perpetual · 1 seat · 1 year maintenance</p><span class="qty"><button>-</button><span>1</span><button>+</button></span></div><span class="price">$699</span></div><div class="cart-line"><span class="cart-art" style="background:#E8EEF9;color:#1553D6">+</span><div class="info"><h4>Add maintenance</h4><p>Extend support and updates to 3 years</p></div><span class="price">+$199</span></div></div><div class="checkout-panel" style="margin-top:16px"><h3>Billing &amp; tax</h3><p class="hint">Guest checkout — you will receive the invoice and license key by email.</p><div class="checkout-form"><div class="field"><label>Work email</label><input placeholder="you@company.com"></div><div class="field"><label>Company</label><input placeholder="Company name"></div><div class="field"><label>Country</label><select><option>United States</option><option>Germany</option><option>Brazil</option></select></div><div class="field"><label>VAT / Tax ID</label><input placeholder="Optional"></div><div class="field full"><label>Invoice name</label><input placeholder="Legal entity name"></div></div></div></div><aside class="checkout-panel"><h3>Order summary</h3><div style="margin-top:14px"><div class="summary-line"><span>Subtotal</span><span>$699.00</span></div><div class="summary-line"><span>Maintenance</span><span>$199.00</span></div><div class="summary-line"><span>Estimated tax</span><span>$0.00</span></div><div class="summary-line total"><span>Total</span><span>$898.00</span></div></div><a class="btn btn-store" style="width:100%;margin-top:18px;height:42px" href="#order" data-page="order">Continue to payment <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a><p class="trust-note">Payment methods: credit card, PayPal, bank transfer. VAT and invoicing options depend on your region.</p><div class="panel soft" style="margin-top:16px;padding:14px"><h3 style="font-size:14px">Have a reseller quote?</h3><p style="font-size:11px">Use your quote number at checkout or contact the local partner shown for your region.</p></div></aside></div></div></section>
+  </section>
+
+  <!-- ORDER -->
+  <section class="page" id="page-order">
+    <div class="page-head" style="padding:34px 0 24px"><div class="container"><div class="breadcrumb"><a href="#catalog" data-page="catalog">Store</a><span>/</span><span>Order confirmation</span></div><h1 class="page-title">Order confirmed</h1><p class="page-lead">Your license is being prepared. The next steps are clear before the user leaves the page.</p></div></div>
+    <section class="section" style="padding-top:32px"><div class="container"><div class="order-success"><div class="success-icon"><svg class="icon"><use href="#i-check"/></svg></div><h2>Thank you. Your order is confirmed.</h2><p>We sent the invoice and license details to your work email. If you checked out as a guest, you can activate your Gstarsoft ID now.</p><div class="order-number"><svg class="icon icon-sm"><use href="#i-receipt"/></svg> Order #GS-2027-04821</div><div class="order-steps"><div class="order-step"><b>1</b><h3>Get your license</h3><p>License key and download instructions will appear here and in your email.</p></div><div class="order-step"><b>2</b><h3>Activate your account</h3><p>Set a password or connect Google / Microsoft to keep orders and invoices together.</p></div><div class="order-step"><b>3</b><h3>Install and start</h3><p>Download GstarCAD, open an existing DWG and follow the 3-minute setup guide.</p></div></div><div style="display:flex;justify-content:center;gap:10px;margin-top:24px;flex-wrap:wrap"><a class="btn btn-store" href="#account" data-page="account">Activate Gstarsoft ID</a><a class="btn btn-ghost" href="#account" data-page="account">View order / invoice</a></div></div></div></section>
+  </section>
+
+  <!-- ACCOUNT -->
+  <section class="page" id="page-account">
+    <div class="page-head" style="padding:34px 0 24px"><div class="container"><div class="breadcrumb"><a href="#catalog" data-page="catalog">Store</a><span>/</span><span>Account / Orders</span></div><h1 class="page-title">Account &amp; orders</h1><p class="page-lead">Manage orders, license keys, invoices and quotes in one place.</p></div></div>
+    <section class="section" style="padding-top:22px"><div class="container"><div class="account-layout"><aside class="account-sidebar"><div class="account-user"><b>Alex Chen</b><span>alex@company.com</span></div><a class="on" href="#account" data-page="account"><svg class="icon"><use href="#i-order"/></svg>Orders</a><a href="#account" data-page="account"><svg class="icon"><use href="#i-key"/></svg>Licenses</a><a href="#account" data-page="account"><svg class="icon"><use href="#i-invoice"/></svg>Invoices</a><a href="#account" data-page="account"><svg class="icon"><use href="#i-file"/></svg>Quotes</a><a href="#account" data-page="account"><svg class="icon"><use href="#i-user"/></svg>Profile</a></aside><div class="account-content"><div class="account-card"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><h3>Recent orders</h3><p class="hint">Orders and digital delivery status.</p></div><a class="btn btn-ghost" href="#catalog" data-page="catalog">Buy another product</a></div><table class="account-table"><thead><tr><th>Order</th><th>Date</th><th>Product</th><th>Status</th><th>Action</th></tr></thead><tbody><tr><td>#GS-2027-04821</td><td>2027/01/03</td><td>GstarCAD 2027 Pro</td><td><span class="account-badge green">Completed</span></td><td><a href="#order" data-page="order">View</a></td></tr><tr><td>#GS-2026-03918</td><td>2026/11/18</td><td>GstarCAD 3D</td><td><span class="account-badge green">Completed</span></td><td><a href="#order" data-page="order">View</a></td></tr><tr><td>#GS-2026-03477</td><td>2026/10/07</td><td>GstarCAD Architecture</td><td><span class="account-badge orange">Quote</span></td><td><a href="#product" data-page="product">View quote</a></td></tr></tbody></table></div><div class="login-card"><div class="login-main"><h3>Sign in / Register</h3><p>Link your guest order to a Gstarsoft ID to manage licenses and invoices.</p><div class="login-actions"><button class="btn btn-ghost">Continue with Google</button><button class="btn btn-ghost">Continue with Microsoft</button></div><div class="login-divider">or use work email</div><div class="login-form"><input placeholder="Work email"><button class="btn btn-primary">Email me a sign-in link</button></div></div><div class="login-side"><h3>Your license, one place.</h3><p>After sign-in, orders, license keys, invoices and PDF quotes are grouped under the same Gstarsoft ID.</p><div class="mini-list"><span><svg class="icon"><use href="#i-check"/></svg>No password required</span><span><svg class="icon"><use href="#i-check"/></svg>Google / Microsoft SSO</span><span><svg class="icon"><use href="#i-check"/></svg>Guest order activation</span></div></div></div></div></div></div></section>
+  </section>
+</main>
+
+<footer class="store-footer">
+  <div class="container">
+    <div class="store-footer-inner"><div><div class="store-wordmark" style="color:#fff"><strong>Gstarsoft Store</strong><span style="color:#8499B5">OFFICIAL ONLINE STORE</span></div><p>Official pricing, secure checkout and local reseller options for GstarCAD products.</p></div><nav><a href="#catalog" data-page="catalog">Products</a><a href="#">Shipping &amp; delivery</a><a href="#">Licensing</a><a href="#">Contact</a><a href="#">Privacy</a></nav></div>
+    <div class="store-footer-bottom"><span>© 2027 Gstarsoft. Sample content for prototype review.</span><nav><a href="#">Terms</a><a href="#">Cookies</a><a href="#">Sitemap</a></nav></div>
+  </div>
+</footer>
+<script src="assets/prototype.js"></script>
+</body>
+</html>
