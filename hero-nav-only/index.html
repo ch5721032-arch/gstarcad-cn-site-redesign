@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GstarCAD Eshop - Hero and Product Navigation</title>
+<style>
+  :root{
+    --blue:#1F6FEB;
+    --blue-dark:#0B4FC4;
+    --navy:#0F1B2D;
+    --muted:#5B6B82;
+    --line:#E6EAF0;
+    --bg:#F4F6FA;
+  }
+
+  *{
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  html{
+    scroll-behavior:smooth;
+  }
+
+  body{
+    margin:0;
+    background:#E9EDF4;
+    color:var(--navy);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .shell{
+    position:relative;
+    max-width:430px;
+    min-height:100vh;
+    margin:0 auto;
+    background:#fff;
+    box-shadow:0 0 50px rgba(15,27,45,.10);
+  }
+
+  .hero{
+    position:relative;
+    overflow:hidden;
+    min-height:0;
+    padding:17px 16px 16px;
+    color:#fff;
+    background:linear-gradient(155deg,#081426 0%,#10325C 56%,#1F6FEB 120%);
+  }
+
+  .hero:before{
+    content:"";
+    position:absolute;
+    top:-66px;
+    right:-74px;
+    width:238px;
+    height:238px;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(78,190,255,.42),transparent 68%);
+  }
+
+  .hero:after{
+    content:"";
+    position:absolute;
+    left:-44px;
+    bottom:-82px;
+    width:178px;
+    height:178px;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(31,111,235,.5),transparent 70%);
+  }
+
+  .hero > *{
+    position:relative;
+    z-index:1;
+  }
+
+  .sale{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:5px 9px;
+    border:1px solid rgba(255,255,255,.26);
+    border-radius:999px;
+    background:rgba(255,255,255,.14);
+    font-size:9.5px;
+    font-weight:700;
+    letter-spacing:.04em;
+  }
+
+  .sale b{
+    color:#FFD166;
+  }
+
+  .hero h1{
+    margin:10px 0 5px;
+    font-size:27px;
+    line-height:1.08;
+    letter-spacing:-.5px;
+  }
+
+  .hero .sub{
+    max-width:340px;
+    margin:0;
+    color:#C7D7EE;
+    font-size:12px;
+    line-height:1.5;
+  }
+
+  .price-anchor{
+    display:flex;
+    align-items:baseline;
+    gap:6px;
+    margin-top:11px;
+    line-height:1;
+  }
+
+  .price-anchor strong{
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:-.4px;
+  }
+
+  .price-anchor span{
+    color:#FFD166;
+    font-size:11px;
+    font-weight:750;
+  }
+
+  .hero-cta{
+    display:flex;
+    gap:9px;
+    margin-top:12px;
+  }
+
+  .hero-cta a{
+    flex:1;
+    min-width:0;
+    padding:11px 8px;
+    border-radius:10px;
+    font-size:12px;
+    font-weight:750;
+    line-height:16px;
+    text-align:center;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+
+  .hero-cta .primary{
+    background:#fff;
+    color:#0B2A55;
+  }
+
+  .hero-cta .ghost{
+    border:1px solid rgba(255,255,255,.45);
+    color:#fff;
+  }
+
+  .hero-proof{
+    display:flex;
+    gap:11px;
+    margin-top:10px;
+    color:#A9C2DF;
+    font-size:9.5px;
+  }
+
+  .hero-proof span{
+    display:flex;
+    align-items:center;
+    gap:4px;
+  }
+
+  .hero-proof i{
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:#54C6FF;
+  }
+
+  .product-nav-wrap{
+    position:sticky;
+    top:0;
+    z-index:80;
+    background:rgba(255,255,255,.98);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 4px 16px rgba(15,27,45,.06);
+    backdrop-filter:blur(10px);
+  }
+
+  .product-nav{
+    display:flex;
+    gap:7px;
+    overflow-x:auto;
+    padding:9px 12px;
+    scrollbar-width:none;
+    scroll-snap-type:x proximity;
+  }
+
+  .product-nav::-webkit-scrollbar{
+    display:none;
+  }
+
+  .product-nav a{
+    flex:0 0 auto;
+    padding:7px 11px;
+    border:1px solid transparent;
+    border-radius:999px;
+    background:#F2F5FA;
+    color:#3B4E66;
+    font-size:11.5px;
+    font-weight:650;
+    line-height:16px;
+    text-decoration:none;
+    white-space:nowrap;
+    scroll-snap-align:center;
+    transition:background .16s,color .16s,border-color .16s;
+  }
+
+  .product-nav a.active{
+    border-color:var(--navy);
+    background:var(--navy);
+    color:#fff;
+  }
+
+  .scroll-demo{
+    min-height:1760px;
+    background:linear-gradient(180deg,#fff 0%,#F7F9FC 34%,#F4F6FA 100%);
+    padding-bottom:calc(100vh - 52px);
+  }
+
+  .scroll-stop{
+    height:220px;
+    scroll-margin-top:52px;
+  }
+
+  @media(max-width:360px){
+    .hero{
+      padding-right:13px;
+      padding-left:13px;
+    }
+
+    .hero h1{
+      font-size:25px;
+    }
+
+    .hero-cta a{
+      font-size:11px;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="shell">
+  <section class="hero" id="hero">
+    <div class="sale">🎄 <b>HOLIDAY SALE</b> · Up to 30% OFF · Ends Dec 18</div>
+    <h1>GstarCAD 2027</h1>
+    <p class="sub">Professional 2D/3D CAD, 100% DWG compatible. Pick the license that fits your team.</p>
+    <div class="price-anchor">
+      <strong>From $524</strong>
+      <span>· Save 30%</span>
+    </div>
+    <div class="hero-cta">
+      <a class="primary" href="#productNav">See pricing</a>
+      <a class="ghost" href="https://www.gstarcad.net/download/" target="_blank" rel="noopener">GET 30 DAY FREE TRIAL</a>
+    </div>
+    <div class="hero-proof">
+      <span><i></i>Perpetual</span>
+      <span><i></i>Subscription</span>
+      <span><i></i>Upgrade</span>
+      <span><i></i>Support</span>
+    </div>
+  </section>
+
+  <div class="product-nav-wrap">
+    <nav class="product-nav" id="productNav" aria-label="Products">
+      <a class="active" href="#product-gstarcad" data-product="gstarcad">GstarCAD</a>
+      <a href="#product-mac" data-product="mac">Mac</a>
+      <a href="#product-linux" data-product="linux">Linux</a>
+      <a href="#product-mechanical" data-product="mechanical">Mechanical</a>
+      <a href="#product-gstarrender" data-product="gstarrender">GstarRender</a>
+      <a href="#product-pointcloud" data-product="pointcloud">Point Cloud</a>
+      <a href="#product-365" data-product="365">365</a>
+      <a href="#product-houseplan" data-product="houseplan">Houseplan</a>
+    </nav>
+  </div>
+
+  <section class="scroll-demo" aria-label="Scroll area for sticky navigation preview">
+    <div class="scroll-stop" id="product-gstarcad"></div>
+    <div class="scroll-stop" id="product-mac"></div>
+    <div class="scroll-stop" id="product-linux"></div>
+    <div class="scroll-stop" id="product-mechanical"></div>
+    <div class="scroll-stop" id="product-gstarrender"></div>
+    <div class="scroll-stop" id="product-pointcloud"></div>
+    <div class="scroll-stop" id="product-365"></div>
+    <div class="scroll-stop" id="product-houseplan"></div>
+  </section>
+</main>
+
+<script>
+  (function(){
+    var nav = document.getElementById("productNav");
+    var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
+    var sections = links.map(function(link){
+      return document.querySelector(link.getAttribute("href"));
+    });
+
+    function setActive(link){
+      links.forEach(function(item){
+        item.classList.toggle("active", item === link);
+      });
+    }
+
+    function centerLink(link){
+      var left = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+      nav.scrollTo({left:left, behavior:"smooth"});
+    }
+
+    links.forEach(function(link, index){
+      link.addEventListener("click", function(event){
+        event.preventDefault();
+        setActive(link);
+        centerLink(link);
+        history.replaceState(null, "", link.getAttribute("href"));
+        sections[index].scrollIntoView({behavior:"smooth", block:"start"});
+      });
+    });
+
+    var ticking = false;
+    window.addEventListener("scroll", function(){
+      if(ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function(){
+        var current = 0;
+        sections.forEach(function(section, index){
+          if(section.getBoundingClientRect().top <= 72){
+            current = index;
+          }
+        });
+        setActive(links[current]);
+        centerLink(links[current]);
+        ticking = false;
+      });
+    }, {passive:true});
+  })();
+</script>
+</body>
+</html>
