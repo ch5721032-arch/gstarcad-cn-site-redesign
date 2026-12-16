@@ -1374,7 +1374,7 @@
                   <h3 id="overviewFeatureTitle">GstarCAD 2027 Pro</h3>
                   <p id="overviewFeatureDesc">Full DWG compatibility. Professional workflows. Buy it once. Own it forever.</p>
                   <div class="overview-actions">
-                    <a class="mini-btn primary" id="overviewFeatureCta" href="#/products/gstarcad-2027">Explore GstarCAD</a>
+                    <a class="mini-btn primary" id="overviewFeatureCta" href="product-detail.html?product=gstarcad-2027">Explore GstarCAD</a>
                     <a class="mini-btn outline" href="#/trial">Free Trial</a>
                   </div>
                 </aside>
@@ -1847,24 +1847,24 @@
 
   var overviewDefaults = {
     ai: [
-      {name:"AI Design Agent", note:"Concept layouts", icon:"spark", href:"../gstarsoft-product-detail-v1/index.html?product=ai-design-agent"},
-      {name:"Image to CAD", note:"Editable DWG", icon:"image", href:"../gstarsoft-product-detail-v1/index.html?product=image-to-cad"},
-      {name:"AI Assistant", note:"Drafting help", icon:"message", href:"../gstarsoft-product-detail-v1/index.html?product=ai-assistant"},
-      {name:"GstarRender", note:"AI rendering", icon:"image", href:"../gstarsoft-product-detail-v1/index.html?product=gstarrender"}
+      {name:"AI Design Agent", note:"Concept layouts", icon:"spark", href:"product-detail.html?product=ai-design-agent"},
+      {name:"Image to CAD", note:"Editable DWG", icon:"image", href:"product-detail.html?product=image-to-cad"},
+      {name:"AI Assistant", note:"Drafting help", icon:"message", href:"product-detail.html?product=ai-assistant"},
+      {name:"GstarRender", note:"AI rendering", icon:"image", href:"product-detail.html?product=gstarrender"}
     ],
     matrix: [
-      {name:"GstarCAD 2027", desc:"Flagship 2D/3D DWG CAD", href:"../gstarsoft-product-detail-v1/index.html?product=gstarcad-2027", productId:"gstarcad-2027"},
-      {name:"GstarCAD Architecture", desc:"Architectural design", href:"../gstarsoft-product-detail-v1/index.html?product=gstarcad-architecture"},
-      {name:"GstarCAD Mechanical", desc:"Mechanical drafting", href:"../gstarsoft-product-detail-v1/index.html?product=gstarcad-mechanical"},
-      {name:"GstarCAD 3D", desc:"3D parametric modeling", href:"../gstarsoft-product-detail-v1/index.html?product=gstarcad-3d"},
-      {name:"GstarBIM", desc:"Collaborative BIM platform", href:"../gstarsoft-product-detail-v1/index.html?product=gstarbim"},
-      {name:"DWG FastView & 365", desc:"Cross-device viewer & cloud", href:"../gstarsoft-product-detail-v1/index.html?product=dwg-fastview-365"}
+      {name:"GstarCAD 2027", desc:"Flagship 2D/3D DWG CAD", href:"product-detail.html?product=gstarcad-2027", productId:"gstarcad-2027"},
+      {name:"GstarCAD Architecture", desc:"Architectural design", href:"product-detail.html?product=gstarcad-architecture"},
+      {name:"GstarCAD Mechanical", desc:"Mechanical drafting", href:"product-detail.html?product=gstarcad-mechanical"},
+      {name:"GstarCAD 3D", desc:"3D parametric modeling", href:"product-detail.html?product=gstarcad-3d"},
+      {name:"GstarBIM", desc:"Collaborative BIM platform", href:"product-detail.html?product=gstarbim"},
+      {name:"DWG FastView & 365", desc:"Cross-device viewer & cloud", href:"product-detail.html?product=dwg-fastview-365"}
     ],
     featured: {
       title: "GstarCAD 2027 Pro",
       desc: "Full DWG compatibility. Professional workflows. Buy it once. Own it forever.",
       cta: "Explore GstarCAD",
-      href: "../gstarsoft-product-detail-v1/index.html?product=gstarcad-2027",
+      href: "product-detail.html?product=gstarcad-2027",
       art: "cad"
     }
   };
@@ -1876,7 +1876,7 @@
   function productHref(productId){
     var item = products[productId];
     var detailSlug = productId === "houseplan-2" ? "houseplan-2-0" : productId;
-    return item && item.href && item.href !== "#" ? item.href : "../gstarsoft-product-detail-v1/index.html?product=" + encodeURIComponent(detailSlug);
+    return item && item.href && item.href !== "#" ? item.href : "product-detail.html?product=" + encodeURIComponent(detailSlug);
   }
 
   function renderStandardMenus(){
