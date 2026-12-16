@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gstarsoft Detail Pages Prototype Suite</title>
+<meta name="description" content="Reusable detail page templates for Gstarsoft global website.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/prototype.css">
+<link rel="stylesheet" href="assets/v4.css">
+<link rel="stylesheet" href="assets/detail-suite.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 21h20M4 21V9l6 4V9l6 4V9l4 3v9"/><path d="M8 17h.01M12 17h.01M16 17h.01"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-.8.6-1.7 1.2-1.7 2.2"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1L12 2z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2A5 5 0 0 0 12 20.1l1.1-1.1"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+</svg>
+
+<div class="proto-bar">
+  <div class="proto-inner">
+    <span class="proto-label">DETAIL PAGES TEMPLATE SUITE</span>
+    <nav class="proto-tabs" aria-label="Detail page templates">
+      <button class="on" data-page-tab="industry">Industry</button>
+      <button data-page-tab="case">Customer Case</button>
+      <button data-page-tab="reseller">Reseller</button>
+      <button data-page-tab="app">Application</button>
+      <button data-page-tab="docs">Developer Docs</button>
+      <button data-page-tab="help">Help Article</button>
+      <button data-page-tab="video">Video</button>
+      <button data-page-tab="article">Blog / News</button>
+    </nav>
+    <button class="proto-switch" id="slotToggle" type="button" aria-pressed="false">CMS slots</button>
+  </div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container nav-inner">
+    <a class="logo" href="#industry" data-page="industry">
+      <span class="logo-mark">G</span>
+      <span class="logo-text"><strong>Gstarsoft</strong><span>GLOBAL</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <div class="nav-item"><a class="nav-link" href="#industry" data-page="industry">Products</a></div>
+      <div class="nav-item"><a class="nav-link" href="#industry" data-page="industry">Industries</a></div>
+      <div class="nav-item"><a class="nav-link" href="#case" data-page="case">Pricing</a></div>
+      <div class="nav-item"><a class="nav-link" href="#reseller" data-page="reseller">Ecosystem</a></div>
+      <div class="nav-item"><a class="nav-link" href="#help" data-page="help">Resources</a></div>
+      <div class="nav-item"><a class="nav-link" href="#article" data-page="article">About</a></div>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-ghost lang-btn" type="button">EN ▾</button>
+      <a class="btn btn-ghost login-btn" href="#reseller" data-page="reseller">Sign In</a>
+      <a class="btn btn-primary trial-btn" href="#video" data-page="video">Free Trial</a>
+      <a class="btn btn-store store-btn" href="#app" data-page="app">Store ↗</a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><svg class="icon"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="detail-page">
+  <!-- 1. INDUSTRY DETAIL -->
+  <section class="page active" id="page-industry">
+    <div class="detail-hero">
+      <div class="container detail-hero-inner">
+        <div class="breadcrumb detail-breadcrumb"><a href="#">Home</a><span>/</span><a href="#">Industries</a><span>/</span><span>AEC</span></div>
+        <div class="detail-hero-grid">
+          <div class="detail-hero-copy" data-slot="Industry name + summary">
+            <div class="eyebrow" style="color:#7FD4F5">INDUSTRY SOLUTION · AEC</div>
+            <h1>AEC<span>Architecture, Engineering &amp; Construction</span></h1>
+            <p class="detail-hero-lead">A connected DWG workflow for design institutes, engineering consultancies and project teams working across 2D, 3D and BIM.</p>
+            <div class="detail-hero-actions">
+              <a class="btn btn-primary" href="#page-industry">Talk to an Expert <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn-glass" href="#page-help">Download Trial</a>
+              <a class="btn btn-store" href="#page-reseller">Find a Reseller</a>
+            </div>
+            <div class="detail-hero-proof"><span>DWG-native</span><span>Multi-discipline</span><span>Local partner support</span></div>
+          </div>
+          <div class="hero-visual" data-slot="Industry hero visual">
+            <div class="hero-panel">
+              <div class="hero-panel-bar"><span class="panel-dots"><i></i><i></i><i></i></span>aec-project-model.dwg</div>
+              <div class="hero-panel-body">
+                <svg viewBox="0 0 560 300" fill="none">
+                  <g stroke="rgba(150,185,235,.7)" stroke-width="1.2">
+                    <path d="M55 44h180v110H55zM235 44h105v66H235zM340 44h160v110H340z"/>
+                    <path d="M55 154h180v104H55zM235 110h105v148H235zM340 154h160v104H340z"/>
+                    <circle cx="287" cy="191" r="26"/>
+                    <path d="M287 165v-20M287 217v20M261 191h-20M313 191h20"/>
+                    <path d="M88 76h52M88 94h82M88 112h62M365 76h72M365 94h48"/>
+                  </g>
+                  <g stroke="#F26522" stroke-width="1.4"><path d="M55 44h180v110H55zM235 110h105v148H235z"/></g>
+                  <g fill="#7FD4F5"><rect x="50" y="39" width="7" height="7"/><rect x="230" y="39" width="7" height="7"/><rect x="230" y="105" width="7" height="7"/><rect x="230" y="253" width="7" height="7"/><rect x="335" y="253" width="7" height="7"/></g>
+                  <g fill="rgba(175,202,240,.9)" font-family="Consolas, monospace" font-size="9"><text x="76" y="34">8400</text><text x="286" y="275">A-101</text><text x="400" y="32">LEVEL 03</text></g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="anchor-strip"><div class="container"><a href="#industry-challenges">Challenges</a><a href="#industry-solutions">Solutions</a><a href="#industry-workflow">Workflow</a><a href="#industry-cases">Case Studies</a><a href="#industry-products">Related Products</a></div></div>
+
+    <section class="section" id="industry-challenges">
+      <div class="container">
+        <div class="sec-head"><div><div class="section-label">AEC CHALLENGES</div><h2>Keep project data usable from concept to handover.</h2><p>Industry pages should lead with the business problem, then show the product combination and evidence.</p></div></div>
+        <div class="feature-grid">
+          <article class="feature-card"><svg class="icon"><use href="#i-file"/></svg><h3>Legacy DWG complexity</h3><p>Drawings span multiple versions, xrefs, fonts and plotting conventions that must remain reliable.</p></article>
+          <article class="feature-card"><svg class="icon"><use href="#i-users"/></svg><h3>Multi-discipline coordination</h3><p>Architecture, structure, MEP and site teams need a shared review and handoff model.</p></article>
+          <article class="feature-card"><svg class="icon"><use href="#i-shield"/></svg><h3>Controlled transition</h3><p>Teams need a low-risk path that validates files, plugins and standards before rollout.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="industry-solutions">
+      <div class="container">
+        <div class="split-grid">
+          <div class="info-panel" data-slot="Industry solution summary">
+            <span class="pill pill-blue">ONE CONNECTED WORKFLOW</span>
+            <h3 style="margin-top:12px">A DWG foundation across design and delivery.</h3>
+            <p>Start with GstarCAD for drafting, extend into architecture and BIM coordination, and keep review and site access connected through DWG FastView and GstarCAD 365.</p>
+            <ul class="check-list">
+              <li><svg class="icon"><use href="#i-check"/></svg>Native DWG compatibility and familiar commands</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Architecture and BIM extensions on the same file basis</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Review, markup and mobile access for project teams</li>
+            </ul>
+          </div>
+          <div class="info-panel dark" data-slot="Solution architecture">
+            <span class="pill pill-orange">SOLUTION ARCHITECTURE</span>
+            <h3 style="margin-top:12px">Plan → Design → Coordinate → Deliver</h3>
+            <p>Use a simple four-step visual to show how the product stack maps to the project lifecycle.</p>
+            <div class="steps" style="margin-top:18px">
+              <div class="step"><b>01</b><h4>Plan</h4><p>Validate files and standards.</p></div>
+              <div class="step"><b>02</b><h4>Design</h4><p>Draft and document in DWG.</p></div>
+              <div class="step"><b>03</b><h4>Coordinate</h4><p>Review across disciplines.</p></div>
+              <div class="step"><b>04</b><h4>Deliver</h4><p>Plot and share securely.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="industry-cases">
+      <div class="container">
+        <div class="sec-head"><div><div class="section-label">CUSTOMER PROOF</div><h2>Projects that moved forward without restarting.</h2><p>Connect industry solutions to actual outcome stories.</p></div><a class="side-link" href="#case" data-page="case">Open case template <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a></div>
+        <div class="case-card-grid">
+          <article class="case-card"><span class="tag">AEC · EUROPE</span><h3>120 seats moved without rebuilding drawing standards</h3><p>Legacy DWGs, LISP routines and plot styles remained usable through a phased pilot.</p><span data-page="case" style="cursor:pointer">Read the case <svg class="icon icon-sm"><use href="#i-arrow"/></svg></span></article>
+          <article class="case-card"><span class="tag">INFRASTRUCTURE</span><h3>3 offices coordinated civil drawings through one viewer workflow</h3><p>Field teams reviewed current revisions and returned markup from tablets.</p><span data-page="case" style="cursor:pointer">Read the case <svg class="icon icon-sm"><use href="#i-arrow"/></svg></span></article>
+          <article class="case-card"><span class="tag">DESIGN INSTITUTE</span><h3>Phased migration across three design disciplines</h3><p>A controlled pilot reduced file compatibility surprises before company-wide rollout.</p><span data-page="case" style="cursor:pointer">Read the case <svg class="icon icon-sm"><use href="#i-arrow"/></svg></span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="industry-products">
+      <div class="container">
+        <div class="sec-head"><div><div class="section-label">RELATED PRODUCTS</div><h2>Products mapped to this workflow.</h2></div></div>
+        <div class="related-grid">
+          <a class="related-card" href="#"><span class="tag">PLATFORM</span><h3>GstarCAD 2027</h3><p>Professional DWG-native 2D/3D drafting platform.</p><span>View product <svg class="icon icon-sm"><use href="#i-arrow"/></svg></span></a>
+          <a class="related-card" href="#"><span class="tag">AEC</span><h3>GstarCAD Architecture</h3><p>Architectural drafting and documentation tools.</p><span>View product <svg class="icon icon-sm"><use href="#i-arrow"/></svg></span></a>
+          <a class="related-card" href="#"><span class="tag">BIM</span><h3>GstarBIM</h3><p>Multi-discipline BIM coordination and review.</p><span>View product <svg class="icon icon-sm"><use href="#i-arrow"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="detail-cta"><div class="container detail-cta-inner"><div><h2>Validate your project drawings before rollout.</h2><p>Use a pilot group, real drawings and a clear compatibility checklist.</p></div><div class="actions"><a class="btn btn-primary" href="#help" data-page="help">Download Trial</a><a class="btn btn-store" href="#reseller" data-page="reseller">Find a Reseller</a></div></div></div>
+  </section>
+
+  <!-- 2. CUSTOMER CASE DETAIL -->
+  <section class="page" id="page-case">
+    <div class="detail-hero soft">
+      <div class="container detail-hero-inner">
+        <div class="breadcrumb detail-breadcrumb"><a href="#">Home</a><span>/</span><a href="#industry" data-page="industry">Customer Stories</a><span>/</span><span>Engineering consultancy</span></div>
+        <div class="detail-hero-grid">
+          <div class="detail-hero-copy" data-slot="Case title + summary">
+            <div class="case-hero-meta"><span class="pill">AEC</span><span class="pill orange">EUROPE</span><span class="pill">120 SEATS</span></div>
+            <h1>How an engineering consultancy moved 120 seats from subscription to perpetual</h1>
+            <p class="detail-hero-lead">A phased trial with live DWG projects preserved drawing standards, LISP routines and predictable budgeting.</p>
+            <div class="detail-hero-actions"><a class="btn btn-primary" href="#case-results">View results <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="#case-products">Related products</a></div>
+          </div>
+          <div class="hero-visual" data-slot="Customer hero visual">
+            <div class="hero-panel">
+              <div class="hero-panel-bar"><span class="panel-dots"><i></i><i></i><i></i></span>customer-story / aec</div>
+              <div class="hero-panel-body">
+                <svg viewBox="0 0 520 290" fill="none">
+                  <circle cx="260" cy="135" r="74" stroke="rgba(21,83,214,.25)" stroke-width="1"/>
+                  <circle cx="260" cy="135" r="50" stroke="#1553D6" stroke-width="1.5"/>
+                  <path d="M110 206h300M110 65h300M70 135h380" stroke="rgba(91,107,130,.25)"/>
+                  <g fill="#1553D6"><circle cx="210" cy="135" r="9"/><circle cx="310" cy="135" r="9"/><circle cx="260" cy="85" r="9"/><circle cx="260" cy="185" r="9"/></g>
+                  <g fill="#F26522"><circle cx="260" cy="135" r="12"/></g>
+                  <g fill="#5B6B82" font-family="Arial" font-size="10"><text x="165" y="240">WORKFLOW</text><text x="367" y="84">120 SEATS</text><text x="76" y="93">FILES</text><text x="392" y="195">SUPPORT</text></g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="anchor-strip"><div class="container"><a href="#case-challenge">Challenge</a><a href="#case-solution">Solution</a><a href="#case-results">Results</a><a href="#case-quote">Quote</a><a href="#case-products">Products</a></div></div>
+
+    <section class="section tight" id="case-results">
+      <div class="container">
+        <div class="metric-grid" data-slot="Outcome metrics">
+          <div class="metric-card"><b>120</b><span>seats transitioned in phased rollout</span></div>
+          <div class="metric-card"><b>-63%</b><span>3-year license cost reduction</span></div>
+          <div class="metric-card"><b>4 weeks</b><span>pilot to company rollout</span></div>
+          <div class="metric-card"><b>0</b><span>drawings rebuilt from scratch</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="split-grid" id="case-challenge">
+          <div class="info-panel" data-slot="Challenge">
+            <span class="pill pill-orange">CHALLENGE</span>
+            <h3 style="margin-top:12px">Recurring renewals were limiting budget control.</h3>
+            <p>The firm needed predictable long-term costs without risking a disruptive migration across active projects.</p>
+            <ul class="check-list">
+              <li><svg class="icon"><use href="#i-check"/></svg>Annual subscription renewals increased cost uncertainty</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Large legacy drawing library had to remain usable</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Existing LISP routines and plot styles were critical</li>
+            </ul>
+          </div>
+          <div class="info-panel soft" id="case-solution" data-slot="Solution">
+            <span class="pill pill-blue">SOLUTION</span>
+            <h3 style="margin-top:12px">A measured switch with real project drawings.</h3>
+            <p>One team started on a trial, validated commands and templates, then expanded by department with local support.</p>
+            <ul class="check-list">
+              <li><svg class="icon"><use href="#i-check"/></svg>Perpetual license planning aligned to team growth</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Command and file compatibility tested first</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Phased seat rollout with a single CAD manager owner</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="case-quote">
+      <div class="container quote-band">
+        <div class="quote-box" data-slot="Customer quote">
+          <svg class="icon"><use href="#i-file"/></svg>
+          <blockquote>“We moved our drafting team without retraining. The commands and LISP routines just worked.”</blockquote>
+          <div class="quote-meta"><span class="pill pill-blue">AEC</span><div><b>CAD Manager</b><span>Engineering consultancy · Europe</span></div></div>
+        </div>
+        <div class="info-panel">
+          <h3>What the customer valued</h3>
+          <ul class="check-list">
+            <li><svg class="icon"><use href="#i-check"/></svg>Predictable 3-year budget</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>No drawing reconstruction</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Familiar shortcuts and add-ons</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Clear support escalation path</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="case-products">
+      <div class="container">
+        <div class="sec-head"><div><div class="section-label">RELATED PRODUCTS</div><h2>Products used in this story.</h2></div><a class="side-link" href="#industry" data-page="industry">Explore AEC solution <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a></div>
+        <div class="related-grid">
+          <a class="related-card" href="#"><span class="tag">PLATFORM</span><h3>GstarCAD 2027</h3><p>Professional DWG-native drafting and editing.</p><span>View product</span></a>
+          <a class="related-card" href="#"><span class="tag">VIEWER</span><h3>DWG FastView</h3><p>Review project drawings on site.</p><span>View product</span></a>
+          <a class="related-card" href="#" data-page="reseller"><span class="tag">LOCAL SUPPORT</span><h3>Find a Reseller</h3><p>Local rollout, training and invoicing support.</p><span>Find partner</span></a>
+        </div>
+      </div>
+    </section>
+    <div class="detail-cta"><div class="container detail-cta-inner"><div><h2>Test the same workflow with your drawings.</h2><p>Start with a pilot team and validate before rollout.</p></div><div class="actions"><a class="btn btn-primary" href="#help" data-page="help">Download Trial</a><a class="btn btn-store" href="#reseller" data-page="reseller">Find a Reseller</a></div></div></div>
+  </section>
+
+  <!-- 3. RESELLER DETAIL -->
+  <section class="page" id="page-reseller">
+    <div class="detail-hero">
+      <div class="container detail-hero-inner">
+        <div class="breadcrumb detail-breadcrumb"><a href="#">Home</a><span>/</span><a href="#">Ecosystem</a><span>/</span><a href="#">Find a Reseller</a><span>/</span><span>Northline CAD Solutions</span></div>
+        <div class="detail-hero-grid">
+          <div class="detail-hero-copy" data-slot="Reseller name + summary">
+            <div class="eyebrow" style="color:#7FD4F5">AUTHORIZED RESELLER · GERMANY</div>
+            <h1>Northline CAD Solutions<span>Local CAD licensing, implementation and support</span></h1>
+            <p class="detail-hero-lead">Authorized reseller for Germany and Austria, supporting GstarCAD, GstarBIM and DWG FastView across AEC and manufacturing teams.</p>
+            <div class="detail-hero-actions"><a class="btn btn-primary" href="#reseller-contact">Contact Partner <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a><a class="btn btn-glass" href="#">Partner Website</a><a class="btn btn-store" href="#">Request a Quote</a></div>
+            <div class="detail-hero-proof"><span>Platinum partner</span><span>German / English</span><span>Local invoicing</span></div>
+          </div>
+          <div class="hero-visual" data-slot="Reseller profile card">
+            <div class="reseller-card">
+              <div class="reseller-logo">N</div>
+              <h3>Northline CAD Solutions</h3>
+              <span class="tier">PLATINUM AUTHORIZED RESELLER</span>
+              <div class="reseller-info">
+                <div><label>Region</label><b>Germany · Austria</b></div>
+                <div><label>Languages</label><b>Deutsch · English</b></div>
+                <div><label>Products</label><b>GstarCAD · GstarBIM</b></div>
+                <div><label>Response</label><b>Within 1 business day</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="anchor-strip"><div class="container"><a href="#reseller-overview">Overview</a><a href="#reseller-services">Services</a><a href="#reseller-products">Products</a><a href="#reseller-area">Coverage</a><a href="#reseller-contact">Contact</a></div></div>
+
+    <section class="section" id="reseller-services">
+      <div class="container">
+        <div class="sec-head"><div><div class="section-label">PARTNER CAPABILITIES</div><h2>Local support beyond software delivery.</h2><p>Help customers understand what the local partner can actually do.</p></div></div>
+        <div class="feature-grid">
+          <article class="feature-card"><svg class="icon"><use href="#i-file"/></svg><h3>Licensing &amp; procurement</h3><p>Quotes, local invoicing, license planning and renewal support.</p></article>
+          <article class="feature-card"><svg class="icon"><use href="#i-users"/></svg><h3>Implementation &amp; training</h3><p>Team onboarding, CAD standards review and workflow setup.</p></article>
+          <article class="feature-card"><svg class="icon"><use href="#i-shield"/></svg><h3>Technical support</h3><p>Installation, activation and deployment help in local language.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="reseller-area">
+      <div class="container split-grid">
+        <div class="info-panel" data-slot="Reseller contact details" id="reseller-contact">
+          <span class="pill pill-blue">CONTACT</span>
+          <h3 style="margin-top:12px">Talk to the local team</h3>
+          <div class="reseller-info">
+            <div><label>Address</label><b>Example Street 18<br>80331 Munich, Germany</b></div>
+            <div><label>Phone</label><b>+49 89 000 000</b></div>
+            <div><label>Email</label><b>cad@northline.example</b></div>
+            <div><label>Hours</label><b>Mon–Fri · 09:00–17:30 CET</b></div>
+          </div>
+          <div class="detail-hero-actions"><a class="btn btn-primary" href="#">Send Inquiry</a><a class="btn btn-ghost" href="#">Call Partner</a></div>
+        </div>
+        <div class="info-panel dark" data-slot="Reseller service area">
+          <span class="pill pill-orange">SERVICE AREA</span>
+          <h3 style="margin-top:12px">Germany &amp; Austria</h3>
+          <p>Map placeholder for the reseller detail template. Use a regional map with office and coverage markers when real data is available.</p>
+          <svg viewBox="0 0 500 230" style="width:100%;height:auto;margin-top:14px" fill="none">
+            <g stroke="rgba(127,212,245,.35)" stroke-width="1"><path d="M60 55 165 28l95 38 90-20 80 36-36 84-88 32-100-18-65-47z"/><path d="m165 28 16 78 74 18 15-58M60 55l121 51 74 18 12 56M230 151l64 20 32-74"/></g>
+            <g fill="#7FD4F5"><circle cx="230" cy="106" r="6"/><circle cx="315" cy="99" r="5"/><circle cx="180" cy="149" r="5"/></g>
+            <g fill="#D7E2F1" font-family="Arial" font-size="10"><text x="240" y="100">Munich</text><text x="326" y="96">Vienna</text><text x="116" y="166">Stuttgart</text></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reseller-products">
+      <div class="container">
+        <div class="sec-head"><div><div class="section-label">PRODUCTS SUPPORTED</div><h2>Products this partner can supply and support.</h2></div><a class="side-link" href="#">Open Store <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a></div>
+        <div class="related-grid">
+          <a class="related-card" href="#"><span class="tag">FLAGSHIP</span><h3>GstarCAD 2027</h3><p>Perpetual and network licenses for project teams.</p><span>View product</span></a>
+          <a class="related-card" href="#"><span class="tag">BIM</span><h3>GstarBIM</h3><p>Collaborative BIM implementation and support.</p><span>View product</span></a>
+          <a class="related-card" href="#"><span class="tag">VIEWER</span><h3>DWG FastView</h3><p>Mobile and cloud drawing access for site teams.</p><span>View product</span></a>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- 4. APPLICATION / ISV DETAIL -->
+  <section class="page" id="page-app">
+    <div class="detail-hero soft">
+      <div class="container detail-hero-inner">
+        <div class="breadcrumb detail-breadcrumb"><a href="#">Home</a><span>/</span><a href="#">Ecosystem</a><span>/</span><a href="#">Application Directory</a><span>/</span><span>VaultBridge</span></div>
+        <div class="detail-hero-grid">
+          <div class="detail-hero-copy" data-slot="Application name + summary">
+            <div class="case-hero-meta"><span class="pill">DOCUMENT MANAGEMENT</span><span class="pill orange">VERIFIED APP</span></div>
+            <h1>VaultBridge for GstarCAD<span>Control drawing revisions, approvals and release packages inside CAD.</span></h1>
+            <p class="detail-hero-lead">A partner application that connects project drawings to a controlled document repository without leaving the drafting workflow.</p>
+            <div class="detail-hero-actions"><a class="btn btn-primary" href="#app-details">View app details <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="#">Visit developer site</a></div>
+            <div class="detail-hero-proof"><span>GstarCAD 2027</span><span>Architecture</span><span>Mechanical</span><span>Windows</span></div>
+          </div>
+          <div class="hero-visual" data-slot="Application visual">
+            <div class="hero-panel">
+              <div class="hero-panel-bar"><span class="panel-dots"><i></i><i></i><i></i></span>VaultBridge · Revision control</div>
+              <div class="hero-panel-body">
+                <svg viewBox="0 0 520 280" fill="none">
+                  <rect x="74" y="48" width="150" height="184" rx="8" stroke="#1553D6" stroke-width="1.3"/>
+                  <path d="M98 84h102M98 105h84M98 126h92M98 147h62" stroke="#A3B5CA" stroke-width="1.2"/>
+                  <rect x="246" y="76" width="200" height="52" rx="7" fill="#EAF0FF" stroke="#1553D6"/>
+                  <rect x="246" y="146" width="200" height="52" rx="7" fill="#FFF1E9" stroke="#F26522"/>
+                  <g fill="#26364D" font-family="Arial" font-size="10"><text x="264" y="99">REV C · APPROVED</text><text x="264" y="169">REV D · IN REVIEW</text></g>
+                  <path d="M224 102h22M224 172h22" stroke="#7B8BA1" stroke-width="1.4"/>
+                  <circle cx="248" cy="102" r="5" fill="#1553D6"/><circle cx="248" cy="172" r="5" fill="#F26522"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="anchor-strip"><div class="container"><a href="#app-overview">Overview</a><a href="#app-features">Features</a><a href="#app-details">Compatibility</a><a href="#app-support">Support</a><a href="#app-related">Related apps</a></div></div>
+
+    <section class="section" id="app-features">
+      <div class="container">
+        <div class="sec-head"><div><div class="section-label">KEY FEATURES</div><h2>Built into the drawing workflow.</h2></div></div>
+        <div class="feature-grid">
+          <article class="feature-card"><svg class="icon"><use href="#i-file"/></svg><h3>Revision control</h3><p>Check in, compare and approve drawing revisions from a CAD panel.</p></article>
+          <article class="feature-card"><svg class="icon"><use href="#i-users"/></svg><h3>Approval routing</h3><p>Send review tasks and collect decisions without email attachments.</p></article>
+          <article class="feature-card"><svg class="icon"><use href="#i-download"/></svg><h3>Release packages</h3><p>Publish controlled PDF and DWG packages for project delivery.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="app-details">
+      <div class="container app-summary">
+        <div class="app-box" data-slot="Application details">
+          <span class="pill pill-blue">OVERVIEW</span>
+          <h3 style="margin-top:12px">Keep revisions controlled without leaving CAD.</h3>
+          <p>VaultBridge gives CAD managers a single place to track revisions, approvals and issue status while teams keep working in familiar GstarCAD commands.</p>
+          <div class="doc-steps">
+            <div class="doc-step"><b>01</b><h3>Check files</h3><p>Add drawings to the controlled project.</p></div>
+            <div class="doc-step"><b>02</b><h3>Review</h3><p>Compare changes and route approvals.</p></div>
+            <div class="doc-step"><b>03</b><h3>Release</h3><p>Publish approved sets and reports.</p></div>
+          </div>
+        </div>
+        <aside class="app-box dark" data-slot="Application metadata">
+          <span class="pill pill-orange">AT A GLANCE</span>
+          <div class="meta-list">
+            <div><span>Developer</span><b>VaultWorks GmbH</b></div>
+            <div><span>Category</span><b>Document management</b></div>
+            <div><span>Compatibility</span><b>GstarCAD 2027</b></div>
+            <div><span>Platform</span><b>Windows 10 / 11</b></div>
+            <div><span>Support</span><b>Developer support</b></div>
+          </div>
+          <a class="btn btn-primary" href="#">Request Demo</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="app-related">
+      <div class="container">
+        <div class="sec-head"><div><div class="section-label">RELATED APPLICATIONS</div><h2>Applications in the same category.</h2></div><a class="side-link" href="#">View directory <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a></div>
+        <div class="related-grid">
+          <a class="related-card" href="#"><span class="tag">BOM</span><h3>BOM Sync</h3><p>Link drawing blocks to structured bill-of-materials data.</p><span>View app</span></a>
+          <a class="related-card" href="#"><span class="tag">STANDARDS</span><h3>CAD Standards Checker</h3><p>Audit layers, text styles and drawing conventions.</p><span>View app</span></a>
+          <a class="related-card" href="#"><span class="tag">PUBLISHING</span><h3>SheetFlow</h3><p>Batch plot and publish project drawing packages.</p><span>View app</span></a>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- 5. DEVELOPER DOCS DETAIL -->
+  <section class="page" id="page-docs">
+    <div class="detail-hero soft" style="padding-bottom:12px">
+      <div class="container detail-hero-inner">
+        <div class="breadcrumb detail-breadcrumb"><a href="#">Home</a><span>/</span><a href="#">Developer Center</a><span>/</span><span>LISP API</span></div>
+        <div class="detail-hero-copy" data-slot="Documentation title + summary" style="max-width:850px">
+          <div class="case-hero-meta"><span class="pill">LISP API</span><span class="pill orange">GSTARCAD 2027</span><span class="pill">5 MIN READ</span></div>
+          <h1 style="font-size:42px;margin-top:0">Create a custom LISP command</h1>
+          <p class="detail-hero-lead">Load a LISP routine, define a command alias and test it against selected drawing entities.</p>
+        </div>
+      </div>
+    </div>
+    <section class="section tight">
+      <div class="container docs-layout">
+        <aside class="docs-nav">
+          <h4>Developer Docs</h4>
+          <a href="#">Getting started</a>
+          <a class="active" href="#">LISP API</a>
+          <a href="#">AutoLISP migration</a>
+          <a href="#">.NET API</a>
+          <a href="#">GRX SDK</a>
+          <a href="#">Command reference</a>
+        </aside>
+        <article class="doc-content">
+          <span class="code-label">GUIDE</span>
+          <h1>Create a custom LISP command</h1>
+          <p>This guide shows the minimum structure for a routine that selects objects by layer and prints a result in the command line.</p>
+          <h2 id="docs-sample">Basic sample</h2>
+          <p>Use <code>ssget</code> to create a selection set and <code>sslength</code> to count the selected entities.</p>
+          <div class="code-block"><button class="copy" type="button">Copy</button><code>(defun c:DOORTAG (/ ss)
+  (setq ss (ssget "X" '((8 . "A-DOOR"))))
+  (princ
+    (strcat "\nDoors: "
+      (itoa (sslength ss))))
+  (princ))
+
+(princ "\nLoaded. Run DOORTAG.")</code></div>
+          <h2 id="docs-steps">How to run it</h2>
+          <div class="doc-steps">
+            <div class="doc-step"><b>1</b><h3>Save the file</h3><p>Create <code>doortag.lsp</code> in your project support folder.</p></div>
+            <div class="doc-step"><b>2</b><h3>Load in CAD</h3><p>Run APPLOAD and select the LISP file.</p></div>
+            <div class="doc-step"><b>3</b><h3>Run the command</h3><p>Type DOORTAG in the command line.</p></div>
+          </div>
+          <h2 id="docs-notes">Notes</h2>
+          <p>Keep routine names unique. Use a project-specific prefix if routines are distributed across multiple offices.</p>
+          <div class="article-note">This page is a reusable documentation detail template. API names and examples should be confirmed with the technical team before publication.</div>
+        </article>
+        <aside class="docs-toc">
+          <h4>On this page</h4>
+          <a href="#docs-sample">Basic sample</a>
+          <a href="#docs-steps">How to run it</a>
+          <a href="#docs-notes">Notes</a>
+          <div class="side-card" style="margin-top:12px">
+            <h3>Need help?</h3>
+            <p>Use the Developer Center or contact technical support.</p>
+            <a href="#">Developer Center</a>
+            <a href="#">Help Center</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </section>
+
+  <!-- 6. HELP ARTICLE DETAIL -->
+  <section class="page" id="page-help">
+    <div class="detail-hero soft" style="padding-bottom:18px">
+      <div class="container detail-hero-inner">
+        <div class="breadcrumb detail-breadcrumb"><a href="#">Home</a><span>/</span><a href="#">Help Center</a><span>/</span><a href="#">Installation</a><span>/</span><span>Offline activation</span></div>
+        <div class="detail-hero-copy" data-slot="Help article title + summary" style="max-width:850px">
+          <div class="case-hero-meta"><span class="pill">INSTALLATION</span><span class="pill orange">GSTARCAD 2027</span></div>
+          <h1 style="font-size:42px;margin-top:0">How to activate GstarCAD offline</h1>
+          <p class="detail-hero-lead">Use a request code from an offline computer and complete activation with a license file generated on another device.</p>
+        </div>
+      </div>
+    </div>
+    <section class="section">
+      <div class="container help-layout">
+        <article class="article-card">
+          <div class="article-meta"><span>Updated 2026-12-15</span><span>·</span><span>3 min read</span><span>·</span><span>Applies to GstarCAD 2027</span></div>
+          <h1>How to activate GstarCAD offline</h1>
+          <p class="article-lead">This method is intended for computers with no internet connection.</p>
+          <div class="article-body">
+            <h2>Before you start</h2>
+            <ul><li>Install GstarCAD 2027 on the offline computer.</li><li>Have the license ID or license file available.</li><li>Prepare a second computer with internet access.</li></ul>
+            <h2>Step 1. Generate the request code</h2>
+            <ol><li>Open the License Manager on the offline computer.</li><li>Choose Offline Activation.</li><li>Copy the request code and save it to removable media.</li></ol>
+            <h2>Step 2. Create the license file</h2>
+            <ol><li>On the internet-connected computer, open the license activation page.</li><li>Enter the request code and license ID.</li><li>Download the generated license file.</li></ol>
+            <h2>Step 3. Activate</h2>
+            <ol><li>Copy the license file back to the offline computer.</li><li>Open License Manager and select Import License.</li><li>Choose the file and confirm activation.</li></ol>
+            <div class="article-note">If the license file is rejected, verify the device date and re-generate the request code. Do not edit the license file manually.</div>
+          </div>
+          <div style="margin-top:25px;padding-top:18px;border-top:1px solid var(--line)">
+            <strong style="font-size:12px">Was this article helpful?</strong>
+            <div class="feedback"><button type="button" data-feedback="yes">Yes</button><button type="button" data-feedback="no">No</button></div>
+            <div class="feedback-result"></div>
+          </div>
+        </article>
+        <aside class="help-side">
+          <div class="side-card">
+            <h3>Related articles</h3>
+            <a href="#">Find the license ID on an offline computer</a>
+            <a href="#">Reset GstarCAD to default settings</a>
+            <a href="#">Network license activation overview</a>
+          </div>
+          <div class="side-card">
+            <h3>Still need help?</h3>
+            <p>Send your request code and product version to technical support.</p>
+            <a href="#">Contact Technical Support</a>
+            <a href="#">Visit Help Center</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </section>
+
+  <!-- 7. VIDEO TUTORIAL DETAIL -->
+  <section class="page" id="page-video">
+    <div class="detail-hero">
+      <div class="container detail-hero-inner">
+        <div class="breadcrumb detail-breadcrumb"><a href="#">Home</a><span>/</span><a href="#">Resources</a><span>/</span><a href="#">Video Tutorials</a><span>/</span><span>Getting Started</span></div>
+        <div class="detail-hero-copy" data-slot="Video title + summary" style="max-width:850px">
+          <div class="case-hero-meta"><span class="pill">GETTING STARTED</span><span class="pill orange">BEGINNER</span><span class="pill">8 MIN</span></div>
+          <h1 style="font-size:43px;margin-top:0">Your first drawing in GstarCAD 2027<span>Open, navigate, edit and save a DWG.</span></h1>
+          <p class="detail-hero-lead">A short onboarding video for new users and teams joining a GstarCAD pilot.</p>
+        </div>
+      </div>
+    </div>
+    <section class="section">
+      <div class="container video-layout">
+        <div data-slot="Video player + summary">
+          <div class="video-stage">
+            <div class="play-button"><svg class="icon"><use href="#i-play"/></svg></div>
+            <span class="video-duration">08:24</span>
+          </div>
+          <div class="video-info" style="margin-top:14px">
+            <h2>About this tutorial</h2>
+            <p>This video covers the interface, opening a drawing, zooming and panning, basic editing, saving in DWG and finding the next learning resources. The final production template should use a real video player and transcript.</p>
+            <div class="detail-hero-proof" style="margin-top:14px"><span style="border-color:var(--line);background:var(--bg-soft);color:var(--ink-2)">GstarCAD 2027</span><span style="border-color:var(--line);background:var(--bg-soft);color:var(--ink-2)">English captions</span><span style="border-color:var(--line);background:var(--bg-soft);color:var(--ink-2)">Beginner</span></div>
+          </div>
+        </div>
+        <aside>
+          <div class="chapter-list">
+            <div class="chapter active"><b>00:00</b><span>Open the workspace</span></div>
+            <div class="chapter"><b>01:20</b><span>Open an existing DWG</span></div>
+            <div class="chapter"><b>03:05</b><span>Zoom, pan and select</span></div>
+            <div class="chapter"><b>04:40</b><span>Edit and dimension</span></div>
+            <div class="chapter"><b>06:35</b><span>Save and plot</span></div>
+            <div class="chapter"><b>07:40</b><span>Next steps</span></div>
+          </div>
+          <div class="info-panel" style="margin-top:12px;padding:18px">
+            <h3>Next lesson</h3>
+            <p>Move from opening drawings to validating your first project workflow.</p>
+            <a class="btn btn-primary" href="#help" data-page="help">Open Help Center</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section class="section soft">
+      <div class="container">
+        <div class="sec-head"><div><div class="section-label">LEARNING PATH</div><h2>Continue with the next tutorials.</h2></div></div>
+        <div class="related-grid">
+          <a class="related-card" href="#"><span class="tag">3 MIN</span><h3>Find and use familiar commands</h3><p>Search aliases and keep your drafting shortcuts.</p><span>Watch tutorial</span></a>
+          <a class="related-card" href="#"><span class="tag">5 MIN</span><h3>Import templates and plot styles</h3><p>Bring your team’s standards into GstarCAD.</p><span>Watch tutorial</span></a>
+          <a class="related-card" href="#"><span class="tag">6 MIN</span><h3>Load LISP routines</h3><p>Use APPLOAD to bring existing tools across.</p><span>Watch tutorial</span></a>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- 8. BLOG / NEWS / RELEASE NOTE DETAIL -->
+  <section class="page" id="page-article">
+    <div class="article-hero">
+      <div class="container article-hero-inner">
+        <div class="breadcrumb detail-breadcrumb" style="margin-bottom:18px"><a href="#">Home</a><span>/</span><a href="#">Newsroom</a><span>/</span><span>Product Release</span></div>
+        <div class="case-hero-meta"><span class="pill">PRODUCT RELEASE</span><span class="pill orange">GSTARCAD 2027</span></div>
+        <h1 data-slot="Article title">GstarCAD 2027 launches worldwide with faster regeneration and AI tools</h1>
+        <p class="lead" data-slot="Article summary">The new release focuses on drawing performance, DWG workflow continuity and practical AI assistance inside CAD.</p>
+        <div class="article-byline"><b>Gstarsoft Product Team</b><i></i><span>December 15, 2026</span><i></i><span>6 min read</span></div>
+      </div>
+    </div>
+    <article class="editorial container">
+      <div class="key-takeaways" data-slot="Article key takeaways">
+        <h3>Key takeaways</h3>
+        <ul>
+          <li>Faster opening, regeneration and navigation for common project drawings.</li>
+          <li>More practical AI assistance embedded in drafting tasks.</li>
+          <li>Continuity with existing DWG files, commands, LISP and project templates.</li>
+        </ul>
+      </div>
+      <p>GstarCAD 2027 introduces a set of workflow improvements aimed at professional design teams that rely on DWG files and familiar CAD commands every day. The release is available globally through the official download center and authorized resellers.</p>
+      <h2>Performance where teams notice it</h2>
+      <p>Performance improvements focus on the operations that affect daily productivity: opening large drawings, regenerating views, switching layouts and working with dense annotation. The goal is not a different way of drafting, but a more responsive version of the workflow teams already know.</p>
+      <h2>AI inside practical CAD tasks</h2>
+      <p>AI capabilities are presented as workflow helpers rather than a separate product maze. Design agents, image-to-CAD tools and drafting assistants are positioned where they can reduce repetitive preparation work while keeping the engineer in control.</p>
+      <div class="article-note">This is a reusable blog/news/release-note detail template. Final editorial content, quotes and product claims must be confirmed by product marketing before publication.</div>
+      <h2>Continuing the existing workflow</h2>
+      <p>Existing drawings remain central to the release. Teams can keep applying project templates, plot styles, LISP routines and familiar drawing conventions while validating the new release through a trial group.</p>
+      <div class="sec-head" style="margin-top:34px;margin-bottom:14px"><div><div class="section-label">RELATED CONTENT</div><h2 style="font-size:24px">Continue reading.</h2></div><a class="side-link" href="#help" data-page="help">Visit Newsroom <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a></div>
+      <div class="related-grid">
+        <a class="related-card" href="#case" data-page="case"><span class="tag">CUSTOMER STORY</span><h3>Moving 120 seats without rebuilding drawings</h3><p>How an engineering consultancy validated a phased migration.</p><span>Read story</span></a>
+        <a class="related-card" href="#video" data-page="video"><span class="tag">VIDEO</span><h3>Your first drawing in GstarCAD 2027</h3><p>An 8-minute getting-started guide.</p><span>Watch tutorial</span></a>
+        <a class="related-card" href="#docs" data-page="docs"><span class="tag">DEVELOPER</span><h3>Create a custom LISP command</h3><p>Start migrating existing routines to GstarCAD.</p><span>Read docs</span></a>
+      </div>
+    </article>
+    <div class="detail-cta"><div class="container detail-cta-inner"><div><h2>Try GstarCAD 2027 with your own drawings.</h2><p>Test compatibility before planning a wider rollout.</p></div><div class="actions"><a class="btn btn-primary" href="#help" data-page="help">Download Trial</a><a class="btn btn-store" href="#reseller" data-page="reseller">Find a Reseller</a></div></div></div>
+  </section>
+</main>
+
+<script src="assets/detail-suite.js"></script>
+</body>
+</html>
