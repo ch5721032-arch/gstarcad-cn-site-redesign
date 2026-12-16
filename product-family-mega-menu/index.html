@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gstarsoft Product Family Mega Menu Prototype</title>
+<title>Gstarsoft Global Product Navigation Prototype</title>
 <style>
   :root{
     --ink:#0B1729;
@@ -270,6 +270,35 @@
     letter-spacing:1.3px;
     text-transform:uppercase;
   }
+  .mode-switch{
+    display:grid;
+    grid-template-columns:1.32fr .88fr;
+    gap:4px;
+    margin-bottom:16px;
+    padding:3px;
+    border:1px solid #DDE7F3;
+    border-radius:8px;
+    background:#EEF3F9;
+  }
+  .mode-tab{
+    min-height:34px;
+    padding:5px 4px;
+    border-radius:5px;
+    color:#62748B;
+    font-size:9.5px;
+    font-weight:800;
+    line-height:1.2;
+    text-align:center;
+    transition:background .15s,color .15s,box-shadow .15s;
+  }
+  .mode-tab:hover{
+    color:var(--brand-dark);
+  }
+  .mode-tab[aria-selected="true"]{
+    background:#fff;
+    color:var(--brand-dark);
+    box-shadow:0 2px 8px rgba(21,83,214,.12);
+  }
   .family-list{
     display:flex;
     flex-direction:column;
@@ -288,6 +317,9 @@
     text-align:left;
     color:var(--ink-2);
     transition:background .15s,border-color .15s,color .15s,transform .15s;
+  }
+  .family-tab > span:not(.family-icon){
+    min-width:0;
   }
   .family-tab:hover,
   .family-tab[aria-selected="true"]{
@@ -332,6 +364,24 @@
   }
   .family-tab[aria-selected="true"] .arrow{
     color:var(--brand);
+  }
+  .rail-note{
+    margin-top:14px;
+    padding:10px;
+    border:1px solid #E3EAF4;
+    border-radius:7px;
+    background:#F6F8FC;
+    color:#718198;
+    font-size:9.5px;
+    line-height:1.5;
+  }
+  .rail-note strong{
+    display:block;
+    margin-bottom:2px;
+    color:#465D78;
+    font-size:9px;
+    letter-spacing:.7px;
+    text-transform:uppercase;
   }
 
   .product-panel{
@@ -441,6 +491,7 @@
   .product-title{
     display:flex;
     align-items:center;
+    flex-wrap:wrap;
     gap:6px;
     min-height:18px;
   }
@@ -474,6 +525,18 @@
     color:var(--muted);
     font-size:10.5px;
     line-height:1.48;
+  }
+  .family-chip{
+    display:inline-flex;
+    align-items:center;
+    margin-top:5px;
+    padding:2px 6px;
+    border-radius:3px;
+    background:#F2F5FA;
+    color:#5E718A;
+    font-size:9px;
+    font-weight:750;
+    line-height:1.35;
   }
   .product-row .go{
     margin-top:2px;
@@ -639,8 +702,11 @@
   @media(max-width:1180px){
     .nav-link{padding:0 7px;font-size:12.5px}
     .signin{display:none}
-    .mega-body{grid-template-columns:210px minmax(0,1fr) 260px;gap:16px}
-    .product-list.two-col{grid-template-columns:1fr}
+    .mega-body{grid-template-columns:210px minmax(0,1fr) 260px;gap:14px;padding:18px}
+    .product-list{gap:5px}
+    .product-row{padding:9px 10px}
+    .feature-card{padding:18px}
+    .feature-art{height:70px;margin-top:12px}
   }
 
   @media(max-width:991px){
@@ -727,7 +793,9 @@
 
   @media(max-width:639px){
     .proto-label{display:none}
-    .proto-hint{font-size:10.5px}
+    .proto-hint{display:none}
+    .proto-state{margin-left:0;min-width:0;max-width:100%;overflow:hidden}
+    .proto-state span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .logo-text span{display:none}
     .mega-body{padding-top:10px}
     .panel-heading{display:block}
@@ -766,8 +834,8 @@
 
 <div class="proto-bar">
   <div class="proto-inner">
-    <span class="proto-label">PRODUCT FAMILY MEGA MENU</span>
-    <span class="proto-hint">Hover a family to switch products</span>
+    <span class="proto-label">GLOBAL PRODUCT NAVIGATION</span>
+    <span class="proto-hint">Switch view &middot; Hover a category</span>
     <span class="proto-state"><i></i><span id="protoState">2D CAD</span></span>
   </div>
 </div>
@@ -789,30 +857,14 @@
         <div class="mega" id="productsMega">
           <div class="mega-panel">
             <div class="mega-body">
-              <aside class="family-rail" aria-label="Product families">
-                <div class="eyebrow">By Product Family</div>
-                <div class="family-list" role="tablist" aria-label="Product families">
-                  <button class="family-tab" type="button" role="tab" aria-selected="true" data-family="2d-cad">
-                    <span class="family-icon"><svg class="icon"><use href="#i-grid"/></svg></span>
-                    <span><strong>2D CAD</strong><small>Platform &amp; professional drafting</small></span>
-                    <svg class="icon icon-sm arrow"><use href="#i-arrow"/></svg>
-                  </button>
-                  <button class="family-tab" type="button" role="tab" aria-selected="false" data-family="3d-bim">
-                    <span class="family-icon"><svg class="icon"><use href="#i-cube"/></svg></span>
-                    <span><strong>3D &amp; BIM</strong><small>Modelling &amp; coordination</small></span>
-                    <svg class="icon icon-sm arrow"><use href="#i-arrow"/></svg>
-                  </button>
-                  <button class="family-tab" type="button" role="tab" aria-selected="false" data-family="viewer-cloud">
-                    <span class="family-icon"><svg class="icon"><use href="#i-cloud"/></svg></span>
-                    <span><strong>Viewer &amp; Cloud</strong><small>View, mark up &amp; collaborate</small></span>
-                    <svg class="icon icon-sm arrow"><use href="#i-arrow"/></svg>
-                  </button>
-                  <button class="family-tab" type="button" role="tab" aria-selected="false" data-family="ai">
-                    <span class="family-icon"><svg class="icon"><use href="#i-spark"/></svg></span>
-                    <span><strong>AI Applications</strong><small>Design, drafting &amp; rendering</small></span>
-                    <svg class="icon icon-sm arrow"><use href="#i-arrow"/></svg>
-                  </button>
+              <aside class="family-rail" aria-label="Product navigation">
+                <div class="eyebrow">Explore by</div>
+                <div class="mode-switch" id="modeSwitch" role="tablist" aria-label="Product navigation mode">
+                  <button class="mode-tab" type="button" role="tab" aria-selected="true" aria-controls="familyList" data-mode="family">By Product Family</button>
+                  <button class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="familyList" data-mode="workflow">By Workflow</button>
                 </div>
+                <div class="family-list" id="familyList" role="tablist" aria-label="Product categories"></div>
+                <div class="rail-note" id="railNote"></div>
               </aside>
 
               <section class="product-panel" aria-live="polite">
@@ -840,10 +892,9 @@
             </div>
 
             <div class="mega-foot">
-              <a class="hot" href="#"><svg class="icon icon-sm"><use href="#i-grid"/></svg>3-Step Product Selector</a>
-              <a href="#">All Products</a>
-              <a href="#">Pricing &amp; Licensing</a>
-              <a href="#"><svg class="icon icon-sm"><use href="#i-download"/></svg>Download Center</a>
+              <a class="hot" href="https://www.gstarcad.net/"><svg class="icon icon-sm"><use href="#i-grid"/></svg>Global Product Menu</a>
+              <a href="https://www.gstarcad.net/Eshop">Online Store</a>
+              <a href="https://www.gstarcad.net/download/"><svg class="icon icon-sm"><use href="#i-download"/></svg>Download Center</a>
             </div>
           </div>
         </div>
@@ -872,119 +923,255 @@
   <section class="demo-hero">
     <div class="container demo-hero-inner">
       <h1>Serious CAD.<br>Buy it once.<br>Own it forever.</h1>
-      <p>This sample page sits behind the navigation so the product-family hover behavior can be evaluated in context.</p>
+      <p>This sample page sits behind the navigation so the product-family and workflow behavior can be evaluated in context.</p>
     </div>
   </section>
 </main>
 
 <script>
 (function(){
-  var families = {
-    "2d-cad": {
-      label: "2D CAD",
-      title: "2D CAD",
-      intro: "A general-purpose DWG platform plus professional 2D software for architecture and mechanical design.",
-      groups: [
-        {
-          label: "Platform software",
-          items: [
-            {name:"GstarCAD 2027", desc:"Flagship DWG-native CAD platform with familiar commands, APIs and flexible licensing.", tag:"Platform", hot:true, icon:"grid", href:"#"}
-          ]
+  var products = {
+    "gstarcad-2027": {
+      name: "GstarCAD 2027",
+      desc: "DWG-native 2D CAD platform for drafting, editing and collaboration.",
+      tag: "Platform",
+      family: "2d-cad",
+      familyLabel: "2D CAD",
+      icon: "grid",
+      hot: true,
+      href: "#"
+    },
+    "gstarcad-mechanical-2027": {
+      name: "GstarCAD Mechanical 2027",
+      desc: "Mechanical drafting, standard parts, annotations and production drawings.",
+      tag: "Mechanical",
+      family: "2d-cad",
+      familyLabel: "2D CAD",
+      icon: "factory",
+      pro: true,
+      href: "#"
+    },
+    "gstarcad-point-cloud-2027": {
+      name: "GstarCAD Point Cloud 2027",
+      desc: "Bring point-cloud data into CAD drafting and as-built documentation.",
+      tag: "Point Cloud",
+      family: "2d-cad",
+      familyLabel: "2D CAD",
+      icon: "layers",
+      pro: true,
+      href: "#"
+    },
+    "gstarcad-cloud": {
+      name: "GstarCAD Cloud",
+      desc: "Cloud-connected drawing access, storage and collaboration.",
+      tag: "Cloud",
+      family: "2d-cad",
+      familyLabel: "2D CAD",
+      icon: "cloud",
+      href: "#"
+    },
+    "gstarbim-2027": {
+      name: "GstarBIM 2027",
+      desc: "BIM modelling and multi-discipline design coordination.",
+      tag: "BIM",
+      family: "3d-bim",
+      familyLabel: "3D & BIM",
+      icon: "building",
+      pro: true,
+      href: "#"
+    },
+    "houseplan-2": {
+      name: "Houseplan 2.0",
+      desc: "Residential floor-plan design and documentation.",
+      tag: "Houseplan",
+      family: "3d-bim",
+      familyLabel: "3D & BIM",
+      icon: "building",
+      href: "#"
+    },
+    "gstar3d-cloud": {
+      name: "Gstar3D Cloud",
+      desc: "Cloud-based 3D model viewing, sharing and collaboration.",
+      tag: "3D Cloud",
+      family: "3d-bim",
+      familyLabel: "3D & BIM",
+      icon: "cube",
+      href: "#"
+    },
+    "dwg-fastview": {
+      name: "DWG FastView",
+      desc: "Fast DWG viewing, editing and markup on desktop and mobile.",
+      tag: "Viewer",
+      family: "viewer-cloud",
+      familyLabel: "Viewer & Cloud Collaboration",
+      icon: "monitor",
+      href: "#"
+    },
+    "dwg-fastview-plus": {
+      name: "DWG FastView Plus",
+      desc: "Extended DWG viewing and collaboration tools for project teams.",
+      tag: "Viewer Plus",
+      family: "viewer-cloud",
+      familyLabel: "Viewer & Cloud Collaboration",
+      icon: "monitor",
+      href: "#"
+    },
+    "3d-fastview": {
+      name: "3D FastView",
+      desc: "Lightweight 3D CAD and BIM model review.",
+      tag: "3D Viewer",
+      family: "viewer-cloud",
+      familyLabel: "Viewer & Cloud Collaboration",
+      icon: "cube",
+      href: "#"
+    },
+    "gstarcad-365": {
+      name: "GstarCAD 365",
+      desc: "Subscription CAD with cloud access and cross-device workflows.",
+      tag: "Subscription",
+      family: "viewer-cloud",
+      familyLabel: "Viewer & Cloud Collaboration",
+      icon: "cloud",
+      pro: true,
+      href: "#"
+    },
+    "gstarrender": {
+      name: "GstarRender",
+      desc: "Turn CAD and BIM models into presentation-ready visuals.",
+      tag: "Rendering",
+      family: "ai",
+      familyLabel: "AI Applications",
+      icon: "image",
+      ai: true,
+      href: "#"
+    }
+  };
+
+  var navigation = {
+    family: {
+      noteTitle: "One family per product",
+      note: "Each product belongs to one product family. Select a family to see its products.",
+      order: ["2d-cad", "3d-bim", "viewer-cloud", "ai"],
+      categories: {
+        "2d-cad": {
+          label: "2D CAD",
+          subtitle: "Core CAD, specialist tools & cloud",
+          icon: "grid",
+          intro: "Core 2D CAD software, professional drafting tools and cloud-connected workflows.",
+          productIds: ["gstarcad-2027", "gstarcad-mechanical-2027", "gstarcad-point-cloud-2027", "gstarcad-cloud"],
+          featured: {
+            title: "GstarCAD 2027",
+            desc: "The main drafting platform, connected to specialist 2D and cloud products.",
+            points: ["Core 2D drafting platform", "DWG compatibility", "Specialist and cloud add-ons"],
+            cta: "Explore GstarCAD 2027",
+            art: "cad"
+          }
         },
-        {
-          label: "2D professional design software",
-          items: [
-            {name:"GstarCAD Architecture", desc:"2D architectural drafting, documentation and design workflows for AEC teams.", tag:"Architecture", icon:"building", pro:true, href:"#"},
-            {name:"GstarCAD Mechanical", desc:"2D mechanical drafting, standard parts and production-ready engineering drawings.", tag:"Mechanical", icon:"factory", pro:true, href:"#"}
-          ]
+        "3d-bim": {
+          label: "3D & BIM",
+          subtitle: "BIM, residential design & 3D cloud",
+          icon: "cube",
+          intro: "BIM, residential floor-plan and cloud-based 3D products in one family.",
+          productIds: ["gstarbim-2027", "houseplan-2", "gstar3d-cloud"],
+          featured: {
+            title: "GstarBIM 2027",
+            desc: "Bring multi-discipline coordination into a connected BIM workflow.",
+            points: ["BIM modelling & coordination", "Connected DWG workflows", "Houseplan and 3D Cloud options"],
+            cta: "Explore GstarBIM 2027",
+            art: "bim"
+          }
+        },
+        "viewer-cloud": {
+          label: "Viewer & Cloud Collaboration",
+          subtitle: "DWG, 3D review & cloud access",
+          icon: "cloud",
+          intro: "DWG and 3D viewing, editing and cloud collaboration across devices.",
+          productIds: ["dwg-fastview", "dwg-fastview-plus", "3d-fastview", "gstarcad-365"],
+          featured: {
+            title: "DWG FastView + GstarCAD 365",
+            desc: "Keep field teams and office designers working from the same drawing.",
+            points: ["Desktop, web and mobile viewing", "Markup and collaboration", "Cloud access through GstarCAD 365"],
+            cta: "Explore Viewer & Cloud Collaboration",
+            art: "cloud"
+          }
+        },
+        "ai": {
+          label: "AI Applications",
+          subtitle: "Rendering & visual workflows",
+          icon: "spark",
+          intro: "GstarRender turns CAD and BIM models into presentation-ready visuals.",
+          productIds: ["gstarrender"],
+          featured: {
+            title: "GstarRender",
+            desc: "Move from technical model to presentation-ready visual output.",
+            points: ["CAD and BIM model rendering", "Presentation-ready visuals", "AI Applications product family"],
+            cta: "Explore GstarRender",
+            art: "ai"
+          }
         }
-      ],
-      featured: {
-        title: "GstarCAD 2027 Pro",
-        desc: "One platform for professional drafting, compatibility and extensibility.",
-        points: ["Full DWG compatibility", "Familiar commands & APIs", "Perpetual license option"],
-        cta: "Explore GstarCAD 2027",
-        art: "cad"
       }
     },
-    "3d-bim": {
-      label: "3D & BIM",
-      title: "3D & BIM",
-      intro: "Parametric modelling and BIM collaboration connected to the same DWG foundation.",
-      groups: [
-        {
-          label: "3D modelling",
-          items: [
-            {name:"GstarCAD 3D", desc:"Parametric 3D modelling, assemblies and engineering drawing output.", tag:"3D CAD", icon:"cube", href:"#"}
-          ]
+    workflow: {
+      noteTitle: "Products can be reused",
+      note: "Each product belongs to one product family and may appear in multiple workflows.",
+      order: ["drafting-documentation", "aec-mep", "manufacturing-mechanical", "drawing-review-markup"],
+      categories: {
+        "drafting-documentation": {
+          label: "Drafting & Documentation",
+          subtitle: "Create, access & share drawings",
+          icon: "grid",
+          intro: "Products mapped to drawing creation, editing, storage and cross-device access.",
+          productIds: ["gstarcad-2027", "gstarcad-cloud", "gstarcad-365", "dwg-fastview"],
+          featured: {
+            title: "GstarCAD 2027",
+            desc: "The main drafting anchor across native CAD, cloud access and drawing review.",
+            points: ["Native 2D drafting", "Cloud-connected access", "Mobile and desktop review"],
+            cta: "Explore Drafting & Documentation",
+            art: "cad"
+          }
         },
-        {
-          label: "BIM collaboration",
-          items: [
-            {name:"GstarBIM", desc:"Collaborative BIM coordination for multi-discipline project teams.", tag:"BIM", icon:"building", pro:true, href:"#"}
-          ]
-        }
-      ],
-      featured: {
-        title: "GstarBIM",
-        desc: "Bring multi-discipline coordination into a connected BIM workflow.",
-        points: ["Cloud collaboration", "DWG + IFC coordination", "Model review & issue tracking"],
-        cta: "Explore GstarBIM",
-        art: "bim"
-      }
-    },
-    "viewer-cloud": {
-      label: "Viewer & Cloud",
-      title: "Viewer & Cloud Collaboration",
-      intro: "View, mark up, share and manage drawings across desktop, web and mobile.",
-      groups: [
-        {
-          label: "Mobile & web viewer",
-          items: [
-            {name:"DWG FastView", desc:"Fast DWG viewing and editing across mobile and desktop devices.", tag:"Viewer", icon:"monitor", href:"#"}
-          ]
+        "aec-mep": {
+          label: "AEC / MEP Design",
+          subtitle: "Building, MEP & AEC coordination",
+          icon: "building",
+          intro: "A coordinated set of tools spanning BIM, CAD, point-cloud and residential design.",
+          productIds: ["gstarbim-2027", "gstarcad-2027", "gstarcad-point-cloud-2027", "houseplan-2", "gstarrender", "gstarcad-365"],
+          featured: {
+            title: "GstarBIM 2027",
+            desc: "Coordinate building and MEP work across BIM and connected CAD products.",
+            points: ["BIM coordination", "Point-cloud as-built context", "Residential and cloud workflows"],
+            cta: "Explore AEC / MEP Design",
+            art: "bim"
+          }
         },
-        {
-          label: "Cloud workspace",
-          items: [
-            {name:"GstarCAD 365", desc:"Cloud storage, real-time markup and team collaboration from any device.", tag:"Cloud", icon:"cloud", pro:true, href:"#"}
-          ]
-        }
-      ],
-      featured: {
-        title: "DWG FastView + GstarCAD 365",
-        desc: "Keep field teams and office designers working from the same drawing.",
-        points: ["View any DWG", "Real-time markup", "Cloud access anywhere"],
-        cta: "Explore Viewer & Cloud",
-        art: "cloud"
-      }
-    },
-    "ai": {
-      label: "AI Applications",
-      title: "AI Applications",
-      intro: "A compact AI layer embedded into real CAD work, from concept to editable drawings and visuals.",
-      groups: [
-        {
-          label: "AI design & drafting",
-          items: [
-            {name:"AI Design Agent", desc:"Turn project requirements into structured concept layouts.", tag:"Design", icon:"spark", ai:true, href:"#"},
-            {name:"Image to CAD", desc:"Convert scans, blueprints and sketches into editable DWG files.", tag:"Vision", icon:"image", ai:true, href:"#"},
-            {name:"AI Assistant", desc:"Natural-language drafting help and workflow guidance inside CAD.", tag:"Assistant", icon:"message", ai:true, href:"#"}
-          ]
+        "manufacturing-mechanical": {
+          label: "Manufacturing & Mechanical",
+          subtitle: "Mechanical drafting & production",
+          icon: "factory",
+          intro: "Mechanical drafting and 3D review connected to the GstarCAD platform.",
+          productIds: ["gstarcad-mechanical-2027", "gstarcad-2027", "3d-fastview", "gstarcad-365", "gstar3d-cloud"],
+          featured: {
+            title: "GstarCAD Mechanical 2027",
+            desc: "Mechanical drafting tools connected to the wider GstarCAD and 3D review stack.",
+            points: ["Mechanical drafting", "Production-ready drawings", "3D review and cloud access"],
+            cta: "Explore Manufacturing & Mechanical",
+            art: "cad"
+          }
         },
-        {
-          label: "AI visualisation",
-          items: [
-            {name:"GstarRender", desc:"Turn CAD and BIM models into presentation-ready visuals.", tag:"Rendering", icon:"image", ai:true, href:"#"}
-          ]
+        "drawing-review-markup": {
+          label: "Drawing Review & Markup",
+          subtitle: "Inspect, comment & approve models",
+          icon: "monitor",
+          intro: "View, inspect and annotate DWG, 3D and BIM deliverables.",
+          productIds: ["dwg-fastview", "dwg-fastview-plus", "3d-fastview", "gstarcad-365"],
+          featured: {
+            title: "DWG FastView Plus",
+            desc: "Bring drawing review and markup into a connected desktop, web and mobile flow.",
+            points: ["DWG and 3D viewing", "Markup and review", "Cloud access through GstarCAD 365"],
+            cta: "Explore Drawing Review & Markup",
+            art: "cloud"
+          }
         }
-      ],
-      featured: {
-        title: "AI inside CAD",
-        desc: "AI supports the engineer instead of creating a separate product maze.",
-        points: ["Concept to layout", "Scan to editable DWG", "Model to presentation visual"],
-        cta: "Explore AI Applications",
-        art: "ai"
       }
     }
   };
@@ -999,7 +1186,10 @@
   var navItem = document.getElementById("productsItem");
   var trigger = document.getElementById("productsTrigger");
   var mobileToggle = document.getElementById("mobileToggle");
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".family-tab"));
+  var productsMega = document.getElementById("productsMega");
+  var modeTabs = Array.prototype.slice.call(document.querySelectorAll(".mode-tab"));
+  var categoryList = document.getElementById("familyList");
+  var railNote = document.getElementById("railNote");
   var title = document.getElementById("familyTitle");
   var intro = document.getElementById("familyIntro");
   var count = document.getElementById("familyCount");
@@ -1010,74 +1200,140 @@
   var featureArt = document.getElementById("featureArt");
   var featureCta = document.getElementById("featureCta");
   var protoState = document.getElementById("protoState");
+  var activeMode = "family";
+  var selectedCategory = {
+    family: navigation.family.order[0],
+    workflow: navigation.workflow.order[0]
+  };
   var hoverTimer = null;
 
   function icon(name){
     return '<svg class="icon"><use href="#i-' + name + '"/></svg>';
   }
 
-  function renderFamily(id){
-    var family = families[id];
-    if(!family) return;
-    tabs.forEach(function(tab){
-      tab.setAttribute("aria-selected", tab.getAttribute("data-family") === id ? "true" : "false");
-    });
-    title.textContent = family.title;
-    intro.textContent = family.intro;
-    count.textContent = "Hover to switch";
-    protoState.textContent = family.label;
+  function productRow(productId, workflowMode){
+    var item = products[productId];
+    if(!item) return "";
+    var rowClass = "product-row" + (item.pro ? " pro" : "") + (item.ai ? " ai" : "");
+    var tagClass = "tag" + (item.hot ? " hot" : "") + (item.ai ? " new" : "");
+    var familyChip = workflowMode
+      ? '<span class="family-chip">Family: ' + item.familyLabel + '</span>'
+      : "";
+    return '<a class="' + rowClass + '" href="' + item.href + '" data-product-id="' + productId + '" data-family="' + item.family + '">' +
+      '<span class="product-icon">' + icon(item.icon) + '</span>' +
+      '<span class="product-copy"><span class="product-title"><h4>' + item.name + '</h4><span class="' + tagClass + '">' + item.tag + '</span></span>' +
+      '<p>' + item.desc + '</p>' + familyChip + '</span>' +
+      '<svg class="icon icon-sm go"><use href="#i-arrow"/></svg>' +
+      '</a>';
+  }
 
-    var total = 0;
-    var html = "";
-    family.groups.forEach(function(group){
-      total += group.items.length;
-      var twoCol = group.items.length >= 2;
-      html += '<div class="product-group">';
-      html += '<div class="product-group-label">' + group.label + '</div>';
-      html += '<div class="product-list' + (twoCol ? ' two-col' : '') + '">';
-      group.items.forEach(function(item){
-        html += '<a class="product-row' + (item.pro ? ' pro' : '') + (item.ai ? ' ai' : '') + '" href="' + item.href + '">';
-        html += '<span class="product-icon">' + icon(item.icon) + '</span>';
-        html += '<span class="product-copy"><span class="product-title"><h4>' + item.name + '</h4><span class="tag' + (item.hot ? ' hot' : '') + (item.ai ? ' new' : '') + '">' + item.tag + '</span></span><p>' + item.desc + '</p></span>';
-        html += '<svg class="icon icon-sm go"><use href="#i-arrow"/></svg>';
-        html += '</a>';
-      });
-      html += '</div></div>';
+  function renderCategory(id){
+    var mode = navigation[activeMode];
+    var categoryId = mode.categories[id] ? id : mode.order[0];
+    var category = mode.categories[categoryId];
+    selectedCategory[activeMode] = categoryId;
+
+    Array.prototype.slice.call(categoryList.querySelectorAll(".family-tab")).forEach(function(tab){
+      tab.setAttribute("aria-selected", tab.getAttribute("data-category") === categoryId ? "true" : "false");
     });
+
+    title.textContent = category.label;
+    intro.textContent = category.intro;
+    protoState.textContent = (activeMode === "family" ? "By Product Family" : "By Workflow") + " | " + category.label;
+    productsMega.setAttribute("data-mode", activeMode);
+
+    var isWorkflow = activeMode === "workflow";
+    var html = '<div class="product-group">';
+    html += '<div class="product-group-label">Products</div>';
+    html += '<div class="product-list' + (category.productIds.length >= 2 ? ' two-col' : '') + '">';
+    category.productIds.forEach(function(productId){
+      html += productRow(productId, isWorkflow);
+    });
+    html += '</div></div>';
     groupsEl.innerHTML = html;
+
+    var total = category.productIds.length;
     count.textContent = total + (total === 1 ? " product" : " products");
 
-    featureTitle.textContent = family.featured.title;
-    featureDesc.textContent = family.featured.desc;
-    featurePoints.innerHTML = family.featured.points.map(function(point){
+    featureTitle.textContent = category.featured.title;
+    featureDesc.textContent = category.featured.desc;
+    featurePoints.innerHTML = category.featured.points.map(function(point){
       return '<li><svg class="icon"><use href="#i-check"/></svg>' + point + '</li>';
     }).join("");
-    featureArt.innerHTML = artMap[family.featured.art] || "";
-    featureCta.textContent = family.featured.cta;
+    featureArt.innerHTML = artMap[category.featured.art] || "";
+    featureCta.textContent = category.featured.cta;
   }
 
-  function activateFamily(id){
-    renderFamily(id);
-  }
-
-  tabs.forEach(function(tab, index){
-    var id = tab.getAttribute("data-family");
-    tab.addEventListener("mouseenter", function(){
-      if(window.innerWidth <= 991) return;
-      clearTimeout(hoverTimer);
-      hoverTimer = setTimeout(function(){ activateFamily(id); }, 55);
+  function bindCategoryTabs(){
+    var tabs = Array.prototype.slice.call(categoryList.querySelectorAll(".family-tab"));
+    tabs.forEach(function(tab, index){
+      var id = tab.getAttribute("data-category");
+      tab.addEventListener("mouseenter", function(){
+        if(window.innerWidth <= 991) return;
+        clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(function(){ renderCategory(id); }, 55);
+      });
+      tab.addEventListener("click", function(){
+        clearTimeout(hoverTimer);
+        renderCategory(id);
+      });
+      tab.addEventListener("focus", function(){
+        clearTimeout(hoverTimer);
+        renderCategory(id);
+      });
+      tab.addEventListener("keydown", function(event){
+        var keys = ["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft"];
+        if(keys.indexOf(event.key) === -1) return;
+        event.preventDefault();
+        var direction = (event.key === "ArrowDown" || event.key === "ArrowRight") ? 1 : -1;
+        var next = (index + direction + tabs.length) % tabs.length;
+        tabs[next].focus();
+      });
     });
+  }
+
+  function renderCategoryTabs(){
+    var mode = navigation[activeMode];
+    var html = "";
+    mode.order.forEach(function(id){
+      var category = mode.categories[id];
+      var selected = selectedCategory[activeMode] === id ? "true" : "false";
+      html += '<button class="family-tab" type="button" role="tab" aria-selected="' + selected + '" aria-controls="productGroups" data-category="' + id + '">' +
+        '<span class="family-icon">' + icon(category.icon) + '</span>' +
+        '<span><strong>' + category.label + '</strong><small>' + category.subtitle + '</small></span>' +
+        '<svg class="icon icon-sm arrow"><use href="#i-arrow"/></svg>' +
+        '</button>';
+    });
+    categoryList.innerHTML = html;
+    bindCategoryTabs();
+  }
+
+  function setMode(modeId){
+    if(!navigation[modeId]) return;
+    clearTimeout(hoverTimer);
+    activeMode = modeId;
+    var mode = navigation[modeId];
+    modeTabs.forEach(function(tab){
+      tab.setAttribute("aria-selected", tab.getAttribute("data-mode") === modeId ? "true" : "false");
+    });
+    railNote.innerHTML = '<strong>' + mode.noteTitle + '</strong>' + mode.note;
+    renderCategoryTabs();
+    renderCategory(selectedCategory[modeId]);
+  }
+
+  modeTabs.forEach(function(tab, index){
+    var modeId = tab.getAttribute("data-mode");
     tab.addEventListener("click", function(){
-      activateFamily(id);
-    });
-    tab.addEventListener("focus", function(){
-      activateFamily(id);
+      setMode(modeId);
     });
     tab.addEventListener("keydown", function(event){
-      if(event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      if(event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
-      var next = (index + (event.key === "ArrowDown" ? 1 : -1) + tabs.length) % tabs.length;
-      tabs[next].focus();
+      var direction = event.key === "ArrowRight" ? 1 : -1;
+      var next = (index + direction + modeTabs.length) % modeTabs.length;
+      var nextMode = modeTabs[next].getAttribute("data-mode");
+      setMode(nextMode);
+      modeTabs[next].focus();
     });
   });
 
@@ -1088,10 +1344,6 @@
 
   trigger.addEventListener("click", function(event){
     event.preventDefault();
-    if(window.innerWidth <= 991){
-      setMenuOpen(!navItem.classList.contains("open"));
-      return;
-    }
     setMenuOpen(!navItem.classList.contains("open"));
   });
 
@@ -1123,13 +1375,8 @@
     }
   });
 
-  if(window.innerWidth <= 991){
-    setMenuOpen(false);
-    renderFamily("2d-cad");
-  }else{
-    setMenuOpen(true);
-    renderFamily("2d-cad");
-  }
+  setMode("family");
+  setMenuOpen(window.innerWidth > 991);
 })();
 </script>
 </body>
