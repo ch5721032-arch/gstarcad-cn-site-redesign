@@ -235,7 +235,7 @@
     opacity:0;
     visibility:hidden;
     pointer-events:none;
-    transition:opacity .16s ease,transform .16s ease,visibility .16s;
+    transition:opacity .16s ease,transform .16s ease;
     z-index:220;
   }
   .nav-item.open .mega{
@@ -654,6 +654,441 @@
     background:var(--brand-soft);
     color:var(--brand-dark);
   }
+  .mega-compact{
+    width:min(1080px,calc(100vw - 32px));
+  }
+  .menu-panel{
+    padding:22px;
+  }
+  .menu-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:18px;
+  }
+  .menu-column{
+    min-width:0;
+    padding:16px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:#FBFCFE;
+  }
+  .menu-column-head{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    margin-bottom:11px;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--line);
+  }
+  .menu-column-icon{
+    width:32px;
+    height:32px;
+    display:grid;
+    place-items:center;
+    border-radius:7px;
+    background:var(--brand-soft);
+    color:var(--brand);
+    flex:none;
+  }
+  .menu-column.tool .menu-column-icon{
+    background:#E9F7EF;
+    color:#1B7A43;
+  }
+  .menu-column.ai .menu-column-icon{
+    background:var(--orange-soft);
+    color:#CF5418;
+  }
+  .menu-column-head h3{
+    margin:0;
+    color:#31465F;
+    font-size:10px;
+    font-weight:850;
+    line-height:1.45;
+    letter-spacing:.55px;
+    text-transform:uppercase;
+  }
+  .menu-links{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+  }
+  .menu-link{
+    min-width:0;
+    min-height:44px;
+    padding:8px 10px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    border:1px solid #E2E9F2;
+    border-radius:6px;
+    background:#fff;
+    transition:border-color .15s,background .15s,transform .15s,box-shadow .15s;
+  }
+  .menu-link:hover,
+  .menu-link:focus-visible{
+    border-color:#B5CCFF;
+    background:#F7FAFF;
+    transform:translateX(2px);
+    box-shadow:0 7px 18px rgba(11,23,41,.05);
+  }
+  .menu-link strong{
+    display:block;
+    color:#203651;
+    font-size:11.5px;
+    line-height:1.4;
+  }
+  .menu-link small{
+    display:block;
+    margin-top:2px;
+    color:#8190A4;
+    font-size:9.5px;
+    line-height:1.35;
+  }
+  .menu-link .icon{
+    width:13px;
+    height:13px;
+    color:#9BACBF;
+    flex:none;
+  }
+  .menu-link:hover .icon{
+    color:var(--brand);
+  }
+  .menu-link.tool{
+    border-color:#CFE8D8;
+    background:#F5FBF7;
+  }
+  .menu-link.tool strong{
+    color:#1B6B42;
+  }
+  .menu-link.tool:hover{
+    border-color:#91D4AA;
+    background:#EEF9F2;
+  }
+  .products-overview[hidden],
+  .product-explorer[hidden]{
+    display:none;
+  }
+  .products-overview{
+    padding:22px;
+  }
+  .overview-grid{
+    display:grid;
+    grid-template-columns:238px minmax(0,1fr) 282px;
+    gap:20px;
+    align-items:start;
+  }
+  .overview-rail{
+    min-width:0;
+    padding-right:18px;
+    border-right:1px solid var(--line);
+  }
+  .overview-heading-btn{
+    width:100%;
+    margin:0 0 9px;
+    padding:0 0 6px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    border-bottom:1px solid var(--line);
+    color:#6B7D94;
+    font-size:9.5px;
+    font-weight:850;
+    letter-spacing:1.05px;
+    text-align:left;
+    text-transform:uppercase;
+  }
+  .overview-heading-btn:hover{
+    color:var(--brand);
+  }
+  .overview-heading-btn .icon{
+    width:13px;
+    height:13px;
+    flex:none;
+  }
+  .overview-links{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin-bottom:15px;
+  }
+  .overview-link{
+    width:100%;
+    min-height:39px;
+    padding:8px 10px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    border:1px solid #E1E9F3;
+    border-radius:6px;
+    background:#F8FAFD;
+    color:#203651;
+    font-size:11px;
+    font-weight:700;
+    line-height:1.35;
+    text-align:left;
+    transition:border-color .15s,background .15s,color .15s,transform .15s;
+  }
+  .overview-link:hover{
+    border-color:#B4CCFF;
+    background:#F2F6FF;
+    color:var(--brand-dark);
+    transform:translateX(2px);
+  }
+  .overview-link.ai{
+    border-color:#F8C8AC;
+    background:#FFF6EF;
+    color:#9A4218;
+  }
+  .overview-link .icon{
+    width:13px;
+    height:13px;
+    flex:none;
+  }
+  .overview-selector{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    color:var(--brand);
+    font-size:10.5px;
+    font-weight:800;
+  }
+  .overview-center{
+    min-width:0;
+  }
+  .ai-band{
+    margin-bottom:14px;
+    padding:13px 14px;
+    border:1px solid #F8C49F;
+    border-radius:8px;
+    background:#FFF7F1;
+  }
+  .overview-section-title{
+    margin:0;
+    color:#73849A;
+    font-size:9.5px;
+    font-weight:850;
+    letter-spacing:.95px;
+    text-transform:uppercase;
+  }
+  .ai-band .overview-section-title{
+    padding-bottom:6px;
+    border-bottom:1px solid #F8D8C3;
+    color:#9A4218;
+  }
+  .ai-band-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:8px;
+    margin-top:8px;
+  }
+  .ai-card{
+    min-width:0;
+    padding:9px 10px;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    border:1px solid #F7C29C;
+    border-radius:6px;
+    background:#fff;
+    transition:border-color .15s,transform .15s,box-shadow .15s;
+  }
+  .ai-card:hover{
+    border-color:#E99A68;
+    transform:translateY(-1px);
+    box-shadow:0 7px 18px rgba(138,62,20,.08);
+  }
+  .ai-card .product-icon{
+    width:30px;
+    height:30px;
+    background:#FFF0E7;
+    color:#CF5418;
+  }
+  .ai-card strong{
+    display:block;
+    color:#8D3510;
+    font-size:11px;
+    line-height:1.35;
+  }
+  .ai-card small{
+    display:block;
+    margin-top:1px;
+    color:#A66544;
+    font-size:9.5px;
+    line-height:1.35;
+  }
+  .overview-matrix-heading{
+    margin-bottom:7px;
+    padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .matrix-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:7px;
+  }
+  .matrix-card{
+    min-width:0;
+    min-height:58px;
+    padding:8px 9px;
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+    border:1px solid #E3EAF3;
+    border-radius:6px;
+    background:#fff;
+    transition:border-color .15s,background .15s,transform .15s,box-shadow .15s;
+  }
+  .matrix-card:hover{
+    border-color:#B6CEFF;
+    background:#F8FAFF;
+    transform:translateY(-1px);
+    box-shadow:0 7px 18px rgba(11,23,41,.05);
+  }
+  .matrix-card strong{
+    color:#203651;
+    font-size:10.5px;
+    line-height:1.3;
+  }
+  .matrix-card small{
+    color:#7889A0;
+    font-size:9px;
+    line-height:1.35;
+    display:-webkit-box;
+    overflow:hidden;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+  }
+  .overview-quicklinks{
+    margin-top:12px;
+    padding-top:10px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    border-top:1px solid var(--line);
+  }
+  .overview-quicklinks a{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    color:var(--brand);
+    font-size:10px;
+    font-weight:800;
+  }
+  .overview-feature{
+    position:relative;
+    overflow:hidden;
+    min-height:100%;
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    border-radius:8px;
+    background:#081B31;
+    color:#fff;
+  }
+  .overview-feature:before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:24px 24px;
+    pointer-events:none;
+  }
+  .overview-feature > *{
+    position:relative;
+    z-index:1;
+  }
+  .overview-feature .feature-kicker{
+    color:var(--cyan);
+    font-size:9px;
+    font-weight:850;
+    letter-spacing:1.3px;
+    text-transform:uppercase;
+  }
+  .overview-art{
+    height:82px;
+    margin:11px 0 13px;
+    display:grid;
+    place-items:center;
+    border:1px solid rgba(127,212,245,.22);
+    border-radius:6px;
+    background:rgba(127,212,245,.05);
+  }
+  .overview-art svg{
+    width:100%;
+    height:100%;
+  }
+  .overview-feature h3{
+    margin:0;
+    font-size:19px;
+    line-height:1.25;
+  }
+  .overview-feature p{
+    margin:7px 0 0;
+    color:#B7C8DD;
+    font-size:10px;
+    line-height:1.6;
+  }
+  .overview-actions{
+    margin-top:auto;
+    padding-top:14px;
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+  }
+  .mini-btn{
+    min-height:31px;
+    padding:6px 10px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid transparent;
+    border-radius:5px;
+    font-size:10px;
+    font-weight:800;
+  }
+  .mini-btn.primary{
+    background:var(--brand);
+    color:#fff;
+  }
+  .mini-btn.outline{
+    border-color:rgba(255,255,255,.32);
+    color:#fff;
+  }
+  .explorer-bar{
+    min-height:42px;
+    padding:0 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    border-bottom:1px solid var(--line);
+    background:#F9FBFE;
+  }
+  .back-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    color:var(--brand-dark);
+    font-size:10.5px;
+    font-weight:800;
+  }
+  .back-btn .icon{
+    width:13px;
+    height:13px;
+    transform:rotate(180deg);
+  }
+  .explorer-crumb{
+    color:#7D8DA3;
+    font-size:10px;
+    font-weight:700;
+    text-align:right;
+  }
 
   /* Page beneath menu */
   .page-stage{
@@ -707,6 +1142,16 @@
     .product-row{padding:9px 10px}
     .feature-card{padding:18px}
     .feature-art{height:70px;margin-top:12px}
+    .products-overview{padding:18px}
+    .overview-grid{grid-template-columns:200px minmax(0,1fr) 240px;gap:14px}
+    .overview-rail{padding-right:14px}
+    .overview-feature{padding:16px}
+    .overview-art{height:68px}
+    .menu-panel{padding:18px}
+    .menu-grid{gap:12px}
+    .menu-column{padding:13px}
+    .explorer-bar{min-height:36px;padding:0 18px}
+    .product-explorer .mega-body{padding:14px 18px 16px}
   }
 
   @media(max-width:991px){
@@ -758,6 +1203,30 @@
     }
     .nav-item.open .mega{display:block;transform:none}
     .mega-panel{border:0;box-shadow:none}
+    .menu-panel{padding:12px 0 16px}
+    .menu-grid{grid-template-columns:1fr;gap:10px}
+    .menu-column{padding:13px}
+    .products-overview{padding:12px 0 16px}
+    .overview-grid{display:block}
+    .overview-rail{
+      padding:0 0 12px;
+      border-right:0;
+      border-bottom:1px solid var(--line);
+    }
+    .overview-links{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:6px;
+      margin-bottom:14px;
+    }
+    .overview-center{padding-top:14px}
+    .matrix-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .overview-feature{margin-top:14px;min-height:0}
+    .explorer-bar{
+      min-height:38px;
+      padding:0 4px 8px;
+      background:transparent;
+    }
     .mega-body{
       display:block;
       min-height:0;
@@ -797,6 +1266,10 @@
     .proto-state{margin-left:0;min-width:0;max-width:100%;overflow:hidden}
     .proto-state span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .logo-text span{display:none}
+    .overview-links,
+    .matrix-grid{grid-template-columns:1fr}
+    .ai-band-grid{grid-template-columns:1fr}
+    .explorer-crumb{display:none}
     .mega-body{padding-top:10px}
     .panel-heading{display:block}
     .panel-count{margin-top:6px}
@@ -827,6 +1300,10 @@
   <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
   <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
@@ -834,9 +1311,9 @@
 
 <div class="proto-bar">
   <div class="proto-inner">
-    <span class="proto-label">GLOBAL PRODUCT NAVIGATION</span>
-    <span class="proto-hint">Switch view &middot; Hover a category</span>
-    <span class="proto-state"><i></i><span id="protoState">2D CAD</span></span>
+    <span class="proto-label">GLOBAL NAVIGATION PROTOTYPE</span>
+    <span class="proto-hint">Hover or click a top-level menu</span>
+    <span class="proto-state"><i></i><span id="protoState">Products | Overview</span></span>
   </div>
 </div>
 
@@ -849,62 +1326,151 @@
 
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
       <div class="nav-item has-mega open" id="productsItem">
-        <button class="nav-link" id="productsTrigger" type="button" aria-expanded="true" aria-controls="productsMega">
+        <button class="nav-link nav-trigger" id="productsTrigger" type="button" aria-haspopup="true" aria-expanded="true" aria-controls="productsMega">
           Products
           <svg class="icon chev"><use href="#i-chevron"/></svg>
         </button>
 
-        <div class="mega" id="productsMega">
+        <div class="mega" id="productsMega" data-stage="overview">
           <div class="mega-panel">
-            <div class="mega-body">
-              <aside class="family-rail" aria-label="Product navigation">
-                <div class="eyebrow">Explore by</div>
-                <div class="mode-switch" id="modeSwitch" role="tablist" aria-label="Product navigation mode">
-                  <button class="mode-tab" type="button" role="tab" aria-selected="true" aria-controls="familyList" data-mode="family">By Product Family</button>
-                  <button class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="familyList" data-mode="workflow">By Workflow</button>
-                </div>
-                <div class="family-list" id="familyList" role="tablist" aria-label="Product categories"></div>
-                <div class="rail-note" id="railNote"></div>
-              </aside>
+            <div class="products-overview" id="productsOverview">
+              <div class="overview-grid">
+                <aside class="overview-rail" aria-label="Browse products">
+                  <button class="overview-heading-btn" type="button" data-explore-mode="family">
+                    <span>By Product Family</span>
+                    <svg class="icon"><use href="#i-arrow"/></svg>
+                  </button>
+                  <div class="overview-links" id="overviewFamilyLinks"></div>
 
-              <section class="product-panel" aria-live="polite">
-                <div class="panel-heading">
-                  <div>
-                    <h3 id="familyTitle">2D CAD</h3>
-                    <p id="familyIntro"></p>
+                  <button class="overview-heading-btn" type="button" data-explore-mode="workflow">
+                    <span>By Workflow</span>
+                    <svg class="icon"><use href="#i-arrow"/></svg>
+                  </button>
+                  <div class="overview-links" id="overviewWorkflowLinks"></div>
+
+                  <a class="overview-selector" href="#/products/selector">
+                    <svg class="icon icon-sm"><use href="#i-spark"/></svg>
+                    3-Step Product Selector
+                    <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+                  </a>
+                </aside>
+
+                <section class="overview-center" aria-label="Featured products">
+                  <div class="ai-band">
+                    <div class="overview-section-title">AI Applications (Top Compact Layer)</div>
+                    <div class="ai-band-grid" id="overviewAiGrid"></div>
                   </div>
-                  <span class="panel-count" id="familyCount"></span>
-                </div>
-                <div class="product-groups" id="productGroups"></div>
-              </section>
 
-              <aside class="feature-card" id="featureCard">
-                <div class="feature-kicker">FEATURED</div>
-                <h3 id="featureTitle"></h3>
-                <p id="featureDesc"></p>
-                <ul class="feature-points" id="featurePoints"></ul>
-                <div class="feature-art" id="featureArt"></div>
-                <a class="feature-cta" href="#">
-                  <span id="featureCta"></span>
-                  <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
-                </a>
-              </aside>
+                  <div class="overview-section-title overview-matrix-heading">CAD / BIM Product Matrix</div>
+                  <div class="matrix-grid" id="overviewMatrix"></div>
+
+                  <div class="overview-quicklinks">
+                    <a href="#/products">All Products <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+                    <a href="#/pricing">Pricing &amp; Licensing <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+                    <a href="https://www.gstarcad.net/download/">Download Center <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+                  </div>
+                </section>
+
+                <aside class="overview-feature" aria-label="Featured product">
+                  <div class="feature-kicker">FEATURED</div>
+                  <div class="overview-art" id="overviewFeatureArt"></div>
+                  <h3>GstarCAD 2027</h3>
+                  <p>Full DWG compatibility. Professional workflows. Buy it once. Own it forever.</p>
+                  <div class="overview-actions">
+                    <a class="mini-btn primary" href="#/products/gstarcad-2027">Explore GstarCAD</a>
+                    <a class="mini-btn outline" href="#/trial">Free Trial</a>
+                  </div>
+                </aside>
+              </div>
             </div>
 
-            <div class="mega-foot">
-              <a class="hot" href="https://www.gstarcad.net/"><svg class="icon icon-sm"><use href="#i-grid"/></svg>Global Product Menu</a>
-              <a href="https://www.gstarcad.net/Eshop">Online Store</a>
-              <a href="https://www.gstarcad.net/download/"><svg class="icon icon-sm"><use href="#i-download"/></svg>Download Center</a>
+            <div class="product-explorer" id="productExplorer" hidden>
+              <div class="explorer-bar">
+                <button class="back-btn" id="explorerBack" type="button">
+                  <svg class="icon"><use href="#i-arrow"/></svg>
+                  Back to Products
+                </button>
+                <span class="explorer-crumb" id="explorerCrumb">Product explorer</span>
+              </div>
+
+              <div class="mega-body">
+                <aside class="family-rail" aria-label="Product navigation">
+                  <div class="eyebrow">Explore by</div>
+                  <div class="mode-switch" id="modeSwitch" role="tablist" aria-label="Product navigation mode">
+                    <button class="mode-tab" type="button" role="tab" aria-selected="true" aria-controls="familyList" data-mode="family">By Product Family</button>
+                    <button class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="familyList" data-mode="workflow">By Workflow</button>
+                  </div>
+                  <div class="family-list" id="familyList" role="tablist" aria-label="Product categories"></div>
+                  <div class="rail-note" id="railNote"></div>
+                </aside>
+
+                <section class="product-panel" aria-live="polite">
+                  <div class="panel-heading">
+                    <div>
+                      <h3 id="familyTitle">2D CAD</h3>
+                      <p id="familyIntro"></p>
+                    </div>
+                    <span class="panel-count" id="familyCount"></span>
+                  </div>
+                  <div class="product-groups" id="productGroups"></div>
+                </section>
+
+                <aside class="feature-card" id="featureCard">
+                  <div class="feature-kicker">FEATURED</div>
+                  <h3 id="featureTitle"></h3>
+                  <p id="featureDesc"></p>
+                  <ul class="feature-points" id="featurePoints"></ul>
+                  <div class="feature-art" id="featureArt"></div>
+                  <a class="feature-cta" href="#">
+                    <span id="featureCta"></span>
+                    <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+                  </a>
+                </aside>
+              </div>
+
+              <div class="mega-foot">
+                <a class="hot" href="https://www.gstarcad.net/"><svg class="icon icon-sm"><use href="#i-grid"/></svg>Global Product Menu</a>
+                <a href="https://www.gstarcad.net/Eshop">Online Store</a>
+                <a href="https://www.gstarcad.net/download/"><svg class="icon icon-sm"><use href="#i-download"/></svg>Download Center</a>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="nav-item"><a class="nav-link" href="#">Industries</a></div>
-      <div class="nav-item"><a class="nav-link" href="#">Pricing</a></div>
-      <div class="nav-item"><a class="nav-link" href="#">Ecosystem</a></div>
-      <div class="nav-item"><a class="nav-link" href="#">Resources</a></div>
-      <div class="nav-item"><a class="nav-link" href="#">About</a></div>
+      <div class="nav-item has-mega" id="industriesItem">
+        <button class="nav-link nav-trigger" id="industriesTrigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="industriesMega">
+          Industries
+          <svg class="icon chev"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="mega mega-compact" id="industriesMega" data-standard-menu="industries"></div>
+      </div>
+
+      <div class="nav-item"><a class="nav-link" href="#/pricing">Pricing</a></div>
+
+      <div class="nav-item has-mega" id="ecosystemItem">
+        <button class="nav-link nav-trigger" id="ecosystemTrigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ecosystemMega">
+          Ecosystem
+          <svg class="icon chev"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="mega mega-compact" id="ecosystemMega" data-standard-menu="ecosystem"></div>
+      </div>
+
+      <div class="nav-item has-mega" id="resourcesItem">
+        <button class="nav-link nav-trigger" id="resourcesTrigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="resourcesMega">
+          Resources
+          <svg class="icon chev"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="mega mega-compact" id="resourcesMega" data-standard-menu="resources"></div>
+      </div>
+
+      <div class="nav-item has-mega" id="aboutItem">
+        <button class="nav-link nav-trigger" id="aboutTrigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="aboutMega">
+          About
+          <svg class="icon chev"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="mega mega-compact" id="aboutMega" data-standard-menu="about"></div>
+      </div>
     </nav>
 
     <div class="nav-actions">
@@ -923,7 +1489,7 @@
   <section class="demo-hero">
     <div class="container demo-hero-inner">
       <h1>Serious CAD.<br>Buy it once.<br>Own it forever.</h1>
-      <p>This sample page sits behind the navigation so the product-family and workflow behavior can be evaluated in context.</p>
+      <p>This sample page sits behind the navigation so every dropdown and the two-stage Products menu can be evaluated in context.</p>
     </div>
   </section>
 </main>
@@ -1183,10 +1749,143 @@
     ai: '<svg viewBox="0 0 240 86" fill="none"><g stroke="rgba(127,212,245,.7)" stroke-width="1.2"><rect x="84" y="23" width="72" height="40" rx="6"/><path d="M108 63v11M132 63v11M96 74h48M84 43H61M156 43h23M120 23V9"/></g><g fill="#F26522"><circle cx="120" cy="9" r="3"/><circle cx="61" cy="43" r="3"/><circle cx="179" cy="43" r="3"/></g><path d="m112 36 5 8 10-15" stroke="#7FD4F5" stroke-width="1.8"/></svg>'
   };
 
-  var navItem = document.getElementById("productsItem");
-  var trigger = document.getElementById("productsTrigger");
+  var secondaryMenus = {
+    industries: {
+      columns: [
+        {
+          title: "AEC (Architecture, Engineering & Construction)",
+          icon: "building",
+          items: [
+            {name:"Architecture & Building Design", note:"/solution/aec", href:"#/solution/aec"},
+            {name:"MEP & Plant Engineering", href:"#/solution/aec"},
+            {name:"Civil & Infrastructure", href:"#/solution/aec"}
+          ]
+        },
+        {
+          title: "Manufacturing",
+          icon: "factory",
+          items: [
+            {name:"Mechanical & Machinery", note:"/solution/manufacturing", href:"#/solution/manufacturing"},
+            {name:"Electrical & Automation", href:"#/solution/manufacturing"},
+            {name:"Mold, Tooling & Sheet Metal", href:"#/solution/manufacturing"}
+          ]
+        },
+        {
+          title: "Customer Proof",
+          icon: "message",
+          items: [
+            {name:"All Industries Overview", note:"/industries", href:"#/industries"},
+            {name:"Global Customer Case Studies", note:"/cases", href:"#/cases"}
+          ]
+        }
+      ]
+    },
+    ecosystem: {
+      columns: [
+        {
+          title: "Buy Locally (Resellers)",
+          icon: "map",
+          items: [
+            {name:"Find a Reseller", note:"/partner/resellers (Directory + Detail)", href:"#/partner/resellers"},
+            {name:"Become a Reseller", note:"/partner/join", href:"#/partner/join"},
+            {name:"Reseller Portal Login", href:"#/partner/resellers"}
+          ]
+        },
+        {
+          title: "Solution Apps (ISV Partners)",
+          icon: "layers",
+          items: [
+            {name:"Browse Solution Apps", note:"/partner/apps (ISV Marketplace)", href:"#/partner/apps"},
+            {name:"Application Directory", href:"#/partner/apps"},
+            {name:"Become an ISV Partner", href:"#/partner/apps"}
+          ]
+        },
+        {
+          title: "Developers (SDK / API)",
+          icon: "code",
+          items: [
+            {name:"Developer Center", note:"/developer", href:"#/developer"},
+            {name:"APIs & SDKs (GRX/.NET/COM/LISP/Python)", href:"#/developer"},
+            {name:"AutoCAD Plugin Migration Guide", href:"#/developer"}
+          ]
+        }
+      ]
+    },
+    resources: {
+      columns: [
+        {
+          title: "Free Online Tools (DWG FastView Engine)",
+          icon: "monitor",
+          tone: "tool",
+          items: [
+            {name:"PDF to DWG Converter", note:"/tools/pdf-to-dwg", href:"#/tools/pdf-to-dwg", tool:true},
+            {name:"DWG Version Converter", note:"/tools/dwg-converter", href:"#/tools/dwg-converter", tool:true},
+            {name:"Online DWG Viewer", note:"/tools/online-viewer", href:"#/tools/online-viewer", tool:true},
+            {name:"All Free Online Tools", note:"/tools", href:"#/tools", tool:true}
+          ]
+        },
+        {
+          title: "Support & Learning",
+          icon: "book",
+          items: [
+            {name:"Help Center & Documentation", note:"/support", href:"#/support"},
+            {name:"Video Tutorials & User Guides", href:"#/support"},
+            {name:"Training & Certification", href:"#/support"},
+            {name:"Download Center", note:"/download", href:"https://www.gstarcad.net/download/"}
+          ]
+        },
+        {
+          title: "Insights & Proof",
+          icon: "image",
+          items: [
+            {name:"Technical Blog & Release Notes", href:"#/blog"},
+            {name:"FAQ & Licensing Guide", href:"#/support"},
+            {name:"G2 Verified Reviews (&#9733; 4.5 / 5)", href:"#/reviews"}
+          ]
+        }
+      ]
+    },
+    about: {
+      columns: [
+        {
+          title: "Company",
+          icon: "building",
+          items: [
+            {name:"About Gstarsoft", note:"/about", href:"#/about"},
+            {name:"Global Presence", href:"#/about"},
+            {name:"Newsroom & Events", href:"#/news"}
+          ]
+        },
+        {
+          title: "Trust & Compliance",
+          icon: "check",
+          items: [
+            {name:"Customer Stories", href:"#/cases"},
+            {name:"Certifications & Awards", href:"#/about"},
+            {name:"Security & Privacy (GDPR)", href:"#/privacy"}
+          ]
+        },
+        {
+          title: "Contact",
+          icon: "message",
+          items: [
+            {name:"Contact Sales (Enterprise Quote)", href:"#/contact"},
+            {name:"Find a Reseller", href:"#/partner/resellers"},
+            {name:"Partner with Us", href:"#/partner/join"}
+          ]
+        }
+      ]
+    }
+  };
+
+  var productsItem = document.getElementById("productsItem");
+  var productsTrigger = document.getElementById("productsTrigger");
   var mobileToggle = document.getElementById("mobileToggle");
   var productsMega = document.getElementById("productsMega");
+  var productsOverview = document.getElementById("productsOverview");
+  var productExplorer = document.getElementById("productExplorer");
+  var explorerBack = document.getElementById("explorerBack");
+  var explorerCrumb = document.getElementById("explorerCrumb");
   var modeTabs = Array.prototype.slice.call(document.querySelectorAll(".mode-tab"));
   var categoryList = document.getElementById("familyList");
   var railNote = document.getElementById("railNote");
@@ -1200,15 +1899,84 @@
   var featureArt = document.getElementById("featureArt");
   var featureCta = document.getElementById("featureCta");
   var protoState = document.getElementById("protoState");
+  var megaNavItems = Array.prototype.slice.call(document.querySelectorAll(".nav-item.has-mega"));
   var activeMode = "family";
   var selectedCategory = {
     family: navigation.family.order[0],
     workflow: navigation.workflow.order[0]
   };
   var hoverTimer = null;
+  var navHoverTimer = null;
+  var suppressCategoryHoverUntil = 0;
 
   function icon(name){
     return '<svg class="icon"><use href="#i-' + name + '"/></svg>';
+  }
+
+  function productHref(productId){
+    var item = products[productId];
+    return item && item.href && item.href !== "#" ? item.href : "#/products/" + productId;
+  }
+
+  function renderStandardMenus(){
+    Array.prototype.slice.call(document.querySelectorAll("[data-standard-menu]")).forEach(function(host){
+      var menu = secondaryMenus[host.getAttribute("data-standard-menu")];
+      if(!menu) return;
+      var html = '<div class="mega-panel menu-panel"><div class="menu-grid">';
+      menu.columns.forEach(function(column){
+        var columnClass = "menu-column" + (column.tone ? " " + column.tone : "");
+        html += '<section class="' + columnClass + '">';
+        html += '<div class="menu-column-head"><span class="menu-column-icon">' + icon(column.icon) + '</span><h3>' + column.title + '</h3></div>';
+        html += '<div class="menu-links">';
+        column.items.forEach(function(item){
+          html += '<a class="menu-link' + (item.tool ? " tool" : "") + '" href="' + item.href + '">' +
+            '<span><strong>' + item.name + '</strong>' + (item.note ? '<small>' + item.note + '</small>' : '') + '</span>' +
+            '<svg class="icon"><use href="#i-arrow"/></svg>' +
+            '</a>';
+        });
+        html += '</div></section>';
+      });
+      html += '</div></div>';
+      host.innerHTML = html;
+    });
+  }
+
+  function renderProductsOverview(){
+    var familyLinks = document.getElementById("overviewFamilyLinks");
+    var workflowLinks = document.getElementById("overviewWorkflowLinks");
+    var aiGrid = document.getElementById("overviewAiGrid");
+    var matrix = document.getElementById("overviewMatrix");
+
+    ["family", "workflow"].forEach(function(modeId){
+      var mode = navigation[modeId];
+      var target = modeId === "family" ? familyLinks : workflowLinks;
+      target.innerHTML = mode.order.map(function(categoryId){
+        var category = mode.categories[categoryId];
+        var classNames = "overview-link" + (categoryId === "ai" ? " ai" : "");
+        return '<button class="' + classNames + '" type="button" data-explore-mode="' + modeId + '" data-explore-category="' + categoryId + '">' +
+          '<span>' + category.label + '</span>' + icon("arrow") +
+          '</button>';
+      }).join("");
+    });
+
+    aiGrid.innerHTML = Object.keys(products).filter(function(productId){
+      return products[productId].family === "ai";
+    }).map(function(productId){
+      var item = products[productId];
+      return '<a class="ai-card" href="' + productHref(productId) + '" data-product-id="' + productId + '">' +
+        '<span class="product-icon">' + icon(item.icon) + '</span>' +
+        '<span><strong>' + item.name + '</strong><small>' + item.tag + ' &middot; ' + item.familyLabel + '</small></span>' +
+        '</a>';
+    }).join("");
+
+    matrix.innerHTML = Object.keys(products).map(function(productId){
+      var item = products[productId];
+      return '<a class="matrix-card" href="' + productHref(productId) + '" data-product-id="' + productId + '">' +
+        '<strong>' + item.name + '</strong><small>' + item.desc + '</small>' +
+        '</a>';
+    }).join("");
+
+    document.getElementById("overviewFeatureArt").innerHTML = artMap.cad || "";
   }
 
   function productRow(productId, workflowMode){
@@ -1219,7 +1987,7 @@
     var familyChip = workflowMode
       ? '<span class="family-chip">Family: ' + item.familyLabel + '</span>'
       : "";
-    return '<a class="' + rowClass + '" href="' + item.href + '" data-product-id="' + productId + '" data-family="' + item.family + '">' +
+    return '<a class="' + rowClass + '" href="' + productHref(productId) + '" data-product-id="' + productId + '" data-family="' + item.family + '">' +
       '<span class="product-icon">' + icon(item.icon) + '</span>' +
       '<span class="product-copy"><span class="product-title"><h4>' + item.name + '</h4><span class="' + tagClass + '">' + item.tag + '</span></span>' +
       '<p>' + item.desc + '</p>' + familyChip + '</span>' +
@@ -1237,9 +2005,13 @@
       tab.setAttribute("aria-selected", tab.getAttribute("data-category") === categoryId ? "true" : "false");
     });
 
+    var modeLabel = activeMode === "family" ? "By Product Family" : "By Workflow";
     title.textContent = category.label;
     intro.textContent = category.intro;
-    protoState.textContent = (activeMode === "family" ? "By Product Family" : "By Workflow") + " | " + category.label;
+    explorerCrumb.textContent = modeLabel + " | " + category.label;
+    if(!productExplorer.hidden){
+      protoState.textContent = modeLabel + " | " + category.label;
+    }
     productsMega.setAttribute("data-mode", activeMode);
 
     var isWorkflow = activeMode === "workflow";
@@ -1269,7 +2041,7 @@
     tabs.forEach(function(tab, index){
       var id = tab.getAttribute("data-category");
       tab.addEventListener("mouseenter", function(){
-        if(window.innerWidth <= 991) return;
+        if(window.innerWidth <= 991 || Date.now() < suppressCategoryHoverUntil) return;
         clearTimeout(hoverTimer);
         hoverTimer = setTimeout(function(){ renderCategory(id); }, 55);
       });
@@ -1311,6 +2083,7 @@
   function setMode(modeId){
     if(!navigation[modeId]) return;
     clearTimeout(hoverTimer);
+    suppressCategoryHoverUntil = Date.now() + 180;
     activeMode = modeId;
     var mode = navigation[modeId];
     modeTabs.forEach(function(tab){
@@ -1319,6 +2092,24 @@
     railNote.innerHTML = '<strong>' + mode.noteTitle + '</strong>' + mode.note;
     renderCategoryTabs();
     renderCategory(selectedCategory[modeId]);
+  }
+
+  function showProductOverview(){
+    productsOverview.hidden = false;
+    productExplorer.hidden = true;
+    productsMega.setAttribute("data-stage", "overview");
+    protoState.textContent = "Products | Overview";
+  }
+
+  function openProductExplorer(modeId, categoryId){
+    var mode = navigation[modeId];
+    if(!mode) return;
+    suppressCategoryHoverUntil = Date.now() + 180;
+    selectedCategory[modeId] = categoryId && mode.categories[categoryId] ? categoryId : mode.order[0];
+    productsOverview.hidden = true;
+    productExplorer.hidden = false;
+    productsMega.setAttribute("data-stage", "explorer");
+    setMode(modeId);
   }
 
   modeTabs.forEach(function(tab, index){
@@ -1337,14 +2128,79 @@
     });
   });
 
-  function setMenuOpen(open){
-    navItem.classList.toggle("open", open);
-    trigger.setAttribute("aria-expanded", open ? "true" : "false");
+  productsOverview.addEventListener("click", function(event){
+    var control = event.target.closest("[data-explore-mode]");
+    if(!control) return;
+    event.preventDefault();
+    openProductExplorer(
+      control.getAttribute("data-explore-mode"),
+      control.getAttribute("data-explore-category") || ""
+    );
+  });
+
+  explorerBack.addEventListener("click", function(){
+    showProductOverview();
+    productsTrigger.focus();
+  });
+
+  function setNavItemOpen(item, open){
+    item.classList.toggle("open", open);
+    var trigger = item.querySelector(".nav-trigger");
+    if(trigger) trigger.setAttribute("aria-expanded", open ? "true" : "false");
   }
 
-  trigger.addEventListener("click", function(event){
-    event.preventDefault();
-    setMenuOpen(!navItem.classList.contains("open"));
+  function closeAllMegaMenus(except){
+    megaNavItems.forEach(function(item){
+      if(item !== except) setNavItemOpen(item, false);
+    });
+  }
+
+  function openMegaMenu(item){
+    closeAllMegaMenus(item);
+    setNavItemOpen(item, true);
+    if(item === productsItem){
+      showProductOverview();
+    }else{
+      var trigger = item.querySelector(".nav-trigger");
+      if(trigger) protoState.textContent = trigger.textContent.trim();
+    }
+  }
+
+  function focusFirstMenuControl(item){
+    var candidates = Array.prototype.slice.call(item.querySelectorAll(".mega button, .mega a"));
+    var first = candidates.filter(function(el){ return !el.closest("[hidden]"); })[0];
+    if(first) first.focus();
+  }
+
+  megaNavItems.forEach(function(item){
+    var trigger = item.querySelector(".nav-trigger");
+    item.addEventListener("mouseenter", function(){
+      if(window.innerWidth <= 991) return;
+      clearTimeout(navHoverTimer);
+      navHoverTimer = setTimeout(function(){
+        if(!item.classList.contains("open")) openMegaMenu(item);
+      }, 70);
+    });
+    item.addEventListener("mouseleave", function(){
+      clearTimeout(navHoverTimer);
+    });
+    trigger.addEventListener("click", function(event){
+      event.preventDefault();
+      clearTimeout(navHoverTimer);
+      if(item.classList.contains("open")){
+        setNavItemOpen(item, false);
+      }else{
+        openMegaMenu(item);
+      }
+    });
+    trigger.addEventListener("keydown", function(event){
+      if(event.key !== "ArrowDown") return;
+      event.preventDefault();
+      openMegaMenu(item);
+      var mega = item.querySelector(".mega");
+      if(mega) void mega.offsetWidth;
+      focusFirstMenuControl(item);
+    });
   });
 
   if(mobileToggle){
@@ -1353,30 +2209,64 @@
       mobileToggle.setAttribute("aria-expanded", open ? "true" : "false");
       var use = mobileToggle.querySelector("use");
       if(use) use.setAttribute("href", open ? "#i-close" : "#i-menu");
+      if(!open) closeAllMegaMenus();
     });
   }
 
   document.addEventListener("click", function(event){
     if(window.innerWidth <= 991) return;
-    if(!event.target.closest("#productsItem")){
-      setMenuOpen(false);
+    if(!event.target.closest("#siteHeader")){
+      closeAllMegaMenus();
+      return;
+    }
+    if(event.target.closest(".mega a")){
+      setTimeout(function(){ closeAllMegaMenus(); }, 0);
+    }
+    if(event.target.closest(".nav-item:not(.has-mega) .nav-link")){
+      closeAllMegaMenus();
     }
   });
 
   document.addEventListener("keydown", function(event){
-    if(event.key === "Escape"){
-      setMenuOpen(false);
-      document.body.classList.remove("nav-open");
-      if(mobileToggle){
-        mobileToggle.setAttribute("aria-expanded", "false");
-        var use = mobileToggle.querySelector("use");
-        if(use) use.setAttribute("href", "#i-menu");
-      }
+    if(event.key !== "Escape") return;
+    var openItem = megaNavItems.filter(function(item){ return item.classList.contains("open"); })[0];
+    closeAllMegaMenus();
+    document.body.classList.remove("nav-open");
+    if(mobileToggle){
+      mobileToggle.setAttribute("aria-expanded", "false");
+      var use = mobileToggle.querySelector("use");
+      if(use) use.setAttribute("href", "#i-menu");
+    }
+    if(openItem){
+      var trigger = openItem.querySelector(".nav-trigger");
+      if(trigger) trigger.focus();
     }
   });
 
+  var wasMobile = window.innerWidth <= 991;
+  window.addEventListener("resize", function(){
+    var isMobile = window.innerWidth <= 991;
+    if(isMobile === wasMobile) return;
+    wasMobile = isMobile;
+    clearTimeout(navHoverTimer);
+    closeAllMegaMenus();
+    document.body.classList.remove("nav-open");
+    if(mobileToggle){
+      mobileToggle.setAttribute("aria-expanded", "false");
+      var use = mobileToggle.querySelector("use");
+      if(use) use.setAttribute("href", "#i-menu");
+    }
+    if(!isMobile) openMegaMenu(productsItem);
+  });
+
+  renderStandardMenus();
+  renderProductsOverview();
   setMode("family");
-  setMenuOpen(window.innerWidth > 991);
+  if(window.innerWidth <= 991){
+    closeAllMegaMenus();
+  }else{
+    openMegaMenu(productsItem);
+  }
 })();
 </script>
 </body>
