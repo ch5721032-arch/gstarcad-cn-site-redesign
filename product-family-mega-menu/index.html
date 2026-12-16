@@ -1846,6 +1846,7 @@
   var overviewWorkflowLinks = document.getElementById("overviewWorkflowLinks");
   var overviewAiGrid = document.getElementById("overviewAiGrid");
   var overviewMatrix = document.getElementById("overviewMatrix");
+  var overviewMatrixTitle = document.getElementById("overviewMatrixTitle");
   var overviewActiveTag = document.getElementById("overviewActiveTag");
   var overviewFeatureTitle = document.getElementById("overviewFeatureTitle");
   var overviewFeatureDesc = document.getElementById("overviewFeatureDesc");
@@ -1948,8 +1949,9 @@
     });
     renderMatrix(items);
 
+    overviewMatrixTitle.textContent = category.label;
     overviewActiveTag.hidden = false;
-    overviewActiveTag.innerHTML = category.label + ' &middot; ' + items.length + (items.length === 1 ? ' product' : ' products');
+    overviewActiveTag.textContent = items.length + (items.length === 1 ? ' product' : ' products');
     overviewFeatureTitle.textContent = category.featured.title;
     overviewFeatureDesc.textContent = category.featured.desc;
     overviewFeatureArt.innerHTML = artMap[category.featured.art] || "";
@@ -1966,6 +1968,7 @@
     clearTimeout(overviewHoverTimer);
     overviewLinks.forEach(function(link){ link.setAttribute("aria-pressed", "false"); });
     renderMatrix(overviewDefaults.matrix);
+    overviewMatrixTitle.textContent = "CAD / BIM Product Matrix";
     overviewActiveTag.hidden = true;
     overviewActiveTag.textContent = "";
     overviewFeatureTitle.textContent = overviewDefaults.featured.title;
