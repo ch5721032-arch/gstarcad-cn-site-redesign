@@ -783,29 +783,17 @@
     padding-right:18px;
     border-right:1px solid var(--line);
   }
-  .overview-heading-btn{
+  .overview-heading-label{
     width:100%;
     margin:0 0 9px;
     padding:0 0 6px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:8px;
+    display:block;
     border-bottom:1px solid var(--line);
     color:#6B7D94;
     font-size:9.5px;
     font-weight:850;
     letter-spacing:1.05px;
-    text-align:left;
     text-transform:uppercase;
-  }
-  .overview-heading-btn:hover{
-    color:var(--brand);
-  }
-  .overview-heading-btn .icon{
-    width:13px;
-    height:13px;
-    flex:none;
   }
   .overview-links{
     display:flex;
@@ -831,7 +819,9 @@
     text-align:left;
     transition:border-color .15s,background .15s,color .15s,transform .15s;
   }
-  .overview-link:hover{
+  .overview-link:hover,
+  .overview-link:focus-visible,
+  .overview-link[aria-pressed="true"]{
     border-color:#B4CCFF;
     background:#F2F6FF;
     color:var(--brand-dark);
@@ -841,6 +831,11 @@
     border-color:#F8C8AC;
     background:#FFF6EF;
     color:#9A4218;
+  }
+  .overview-link.ai[aria-pressed="true"]{
+    border-color:#EDAA82;
+    background:#FFEEDF;
+    color:#8B3410;
   }
   .overview-link .icon{
     width:13px;
@@ -880,7 +875,7 @@
   }
   .ai-band-grid{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    grid-template-columns:repeat(4,minmax(0,1fr));
     gap:8px;
     margin-top:8px;
   }
@@ -922,12 +917,29 @@
   .overview-matrix-heading{
     margin-bottom:7px;
     padding-bottom:6px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
     border-bottom:1px solid var(--line);
+  }
+  .overview-active-tag{
+    padding:2px 7px;
+    border-radius:4px;
+    background:var(--brand-soft);
+    color:var(--brand-dark);
+    font-size:9px;
+    font-weight:800;
+    line-height:1.55;
+    white-space:nowrap;
   }
   .matrix-grid{
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
     gap:7px;
+  }
+  .matrix-grid.single-col{
+    grid-template-columns:1fr;
   }
   .matrix-card{
     min-width:0;
@@ -1147,6 +1159,7 @@
     .overview-rail{padding-right:14px}
     .overview-feature{padding:16px}
     .overview-art{height:68px}
+    .ai-band-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .menu-panel{padding:18px}
     .menu-grid{gap:12px}
     .menu-column{padding:13px}
@@ -1331,22 +1344,16 @@
           <svg class="icon chev"><use href="#i-chevron"/></svg>
         </button>
 
-        <div class="mega" id="productsMega" data-stage="overview">
+        <div class="mega" id="productsMega" data-view="default">
           <div class="mega-panel">
             <div class="products-overview" id="productsOverview">
               <div class="overview-grid">
                 <aside class="overview-rail" aria-label="Browse products">
-                  <button class="overview-heading-btn" type="button" data-explore-mode="family">
-                    <span>By Product Family</span>
-                    <svg class="icon"><use href="#i-arrow"/></svg>
-                  </button>
-                  <div class="overview-links" id="overviewFamilyLinks"></div>
+                  <div class="overview-heading-label">By Product Family</div>
+                  <div class="overview-links" id="overviewFamilyLinks" role="group" aria-label="By Product Family"></div>
 
-                  <button class="overview-heading-btn" type="button" data-explore-mode="workflow">
-                    <span>By Workflow</span>
-                    <svg class="icon"><use href="#i-arrow"/></svg>
-                  </button>
-                  <div class="overview-links" id="overviewWorkflowLinks"></div>
+                  <div class="overview-heading-label">By Workflow</div>
+                  <div class="overview-links" id="overviewWorkflowLinks" role="group" aria-label="By Workflow"></div>
 
                   <a class="overview-selector" href="#/products/selector">
                     <svg class="icon icon-sm"><use href="#i-spark"/></svg>
@@ -1361,7 +1368,10 @@
                     <div class="ai-band-grid" id="overviewAiGrid"></div>
                   </div>
 
-                  <div class="overview-section-title overview-matrix-heading">CAD / BIM Product Matrix</div>
+                  <div class="overview-matrix-heading">
+                    <span class="overview-section-title" id="overviewMatrixTitle">CAD / BIM Product Matrix</span>
+                    <span class="overview-active-tag" id="overviewActiveTag" hidden></span>
+                  </div>
                   <div class="matrix-grid" id="overviewMatrix"></div>
 
                   <div class="overview-quicklinks">
@@ -1374,64 +1384,13 @@
                 <aside class="overview-feature" aria-label="Featured product">
                   <div class="feature-kicker">FEATURED</div>
                   <div class="overview-art" id="overviewFeatureArt"></div>
-                  <h3>GstarCAD 2027</h3>
-                  <p>Full DWG compatibility. Professional workflows. Buy it once. Own it forever.</p>
+                  <h3 id="overviewFeatureTitle">GstarCAD 2027 Pro</h3>
+                  <p id="overviewFeatureDesc">Full DWG compatibility. Professional workflows. Buy it once. Own it forever.</p>
                   <div class="overview-actions">
-                    <a class="mini-btn primary" href="#/products/gstarcad-2027">Explore GstarCAD</a>
+                    <a class="mini-btn primary" id="overviewFeatureCta" href="#/products/gstarcad-2027">Explore GstarCAD</a>
                     <a class="mini-btn outline" href="#/trial">Free Trial</a>
                   </div>
                 </aside>
-              </div>
-            </div>
-
-            <div class="product-explorer" id="productExplorer" hidden>
-              <div class="explorer-bar">
-                <button class="back-btn" id="explorerBack" type="button">
-                  <svg class="icon"><use href="#i-arrow"/></svg>
-                  Back to Products
-                </button>
-                <span class="explorer-crumb" id="explorerCrumb">Product explorer</span>
-              </div>
-
-              <div class="mega-body">
-                <aside class="family-rail" aria-label="Product navigation">
-                  <div class="eyebrow">Explore by</div>
-                  <div class="mode-switch" id="modeSwitch" role="tablist" aria-label="Product navigation mode">
-                    <button class="mode-tab" type="button" role="tab" aria-selected="true" aria-controls="familyList" data-mode="family">By Product Family</button>
-                    <button class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="familyList" data-mode="workflow">By Workflow</button>
-                  </div>
-                  <div class="family-list" id="familyList" role="tablist" aria-label="Product categories"></div>
-                  <div class="rail-note" id="railNote"></div>
-                </aside>
-
-                <section class="product-panel" aria-live="polite">
-                  <div class="panel-heading">
-                    <div>
-                      <h3 id="familyTitle">2D CAD</h3>
-                      <p id="familyIntro"></p>
-                    </div>
-                    <span class="panel-count" id="familyCount"></span>
-                  </div>
-                  <div class="product-groups" id="productGroups"></div>
-                </section>
-
-                <aside class="feature-card" id="featureCard">
-                  <div class="feature-kicker">FEATURED</div>
-                  <h3 id="featureTitle"></h3>
-                  <p id="featureDesc"></p>
-                  <ul class="feature-points" id="featurePoints"></ul>
-                  <div class="feature-art" id="featureArt"></div>
-                  <a class="feature-cta" href="#">
-                    <span id="featureCta"></span>
-                    <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
-                  </a>
-                </aside>
-              </div>
-
-              <div class="mega-foot">
-                <a class="hot" href="https://www.gstarcad.net/"><svg class="icon icon-sm"><use href="#i-grid"/></svg>Global Product Menu</a>
-                <a href="https://www.gstarcad.net/Eshop">Online Store</a>
-                <a href="https://www.gstarcad.net/download/"><svg class="icon icon-sm"><use href="#i-download"/></svg>Download Center</a>
               </div>
             </div>
           </div>
@@ -1883,31 +1842,44 @@
   var mobileToggle = document.getElementById("mobileToggle");
   var productsMega = document.getElementById("productsMega");
   var productsOverview = document.getElementById("productsOverview");
-  var productExplorer = document.getElementById("productExplorer");
-  var explorerBack = document.getElementById("explorerBack");
-  var explorerCrumb = document.getElementById("explorerCrumb");
-  var modeTabs = Array.prototype.slice.call(document.querySelectorAll(".mode-tab"));
-  var categoryList = document.getElementById("familyList");
-  var railNote = document.getElementById("railNote");
-  var title = document.getElementById("familyTitle");
-  var intro = document.getElementById("familyIntro");
-  var count = document.getElementById("familyCount");
-  var groupsEl = document.getElementById("productGroups");
-  var featureTitle = document.getElementById("featureTitle");
-  var featureDesc = document.getElementById("featureDesc");
-  var featurePoints = document.getElementById("featurePoints");
-  var featureArt = document.getElementById("featureArt");
-  var featureCta = document.getElementById("featureCta");
+  var overviewFamilyLinks = document.getElementById("overviewFamilyLinks");
+  var overviewWorkflowLinks = document.getElementById("overviewWorkflowLinks");
+  var overviewAiGrid = document.getElementById("overviewAiGrid");
+  var overviewMatrix = document.getElementById("overviewMatrix");
+  var overviewActiveTag = document.getElementById("overviewActiveTag");
+  var overviewFeatureTitle = document.getElementById("overviewFeatureTitle");
+  var overviewFeatureDesc = document.getElementById("overviewFeatureDesc");
+  var overviewFeatureArt = document.getElementById("overviewFeatureArt");
+  var overviewFeatureCta = document.getElementById("overviewFeatureCta");
   var protoState = document.getElementById("protoState");
   var megaNavItems = Array.prototype.slice.call(document.querySelectorAll(".nav-item.has-mega"));
-  var activeMode = "family";
-  var selectedCategory = {
-    family: navigation.family.order[0],
-    workflow: navigation.workflow.order[0]
-  };
-  var hoverTimer = null;
   var navHoverTimer = null;
-  var suppressCategoryHoverUntil = 0;
+  var overviewHoverTimer = null;
+  var overviewLinks = [];
+
+  var overviewDefaults = {
+    ai: [
+      {name:"AI Design Agent", note:"Concept layouts", icon:"spark", href:"#/products/ai-design-agent"},
+      {name:"Image to CAD", note:"Editable DWG", icon:"image", href:"#/products/image-to-cad"},
+      {name:"AI Assistant", note:"Drafting help", icon:"message", href:"#/products/ai-assistant"},
+      {name:"GstarRender", note:"AI rendering", icon:"image", href:"#/products/gstarrender"}
+    ],
+    matrix: [
+      {name:"GstarCAD 2027", desc:"Flagship 2D/3D DWG CAD", href:"#/products/gstarcad-2027", productId:"gstarcad-2027"},
+      {name:"GstarCAD Architecture", desc:"Architectural design", href:"#/products/gstarcad-architecture"},
+      {name:"GstarCAD Mechanical", desc:"Mechanical drafting", href:"#/products/gstarcad-mechanical"},
+      {name:"GstarCAD 3D", desc:"3D parametric modeling", href:"#/products/gstarcad-3d"},
+      {name:"GstarBIM", desc:"Collaborative BIM platform", href:"#/products/gstarbim"},
+      {name:"DWG FastView & 365", desc:"Cross-device viewer & cloud", href:"#/products/dwg-fastview-365"}
+    ],
+    featured: {
+      title: "GstarCAD 2027 Pro",
+      desc: "Full DWG compatibility. Professional workflows. Buy it once. Own it forever.",
+      cta: "Explore GstarCAD",
+      href: "#/products/gstarcad-2027",
+      art: "cad"
+    }
+  };
 
   function icon(name){
     return '<svg class="icon"><use href="#i-' + name + '"/></svg>';
@@ -1941,207 +1913,121 @@
     });
   }
 
-  function renderProductsOverview(){
-    var familyLinks = document.getElementById("overviewFamilyLinks");
-    var workflowLinks = document.getElementById("overviewWorkflowLinks");
-    var aiGrid = document.getElementById("overviewAiGrid");
-    var matrix = document.getElementById("overviewMatrix");
+  function matrixCard(item){
+    var productAttr = item.productId ? ' data-product-id="' + item.productId + '"' : "";
+    return '<a class="matrix-card" href="' + item.href + '"' + productAttr + '>' +
+      '<strong>' + item.name + '</strong><small>' + item.desc + '</small>' +
+      '</a>';
+  }
 
+  function renderMatrix(items){
+    overviewMatrix.className = "matrix-grid" + (items.length === 1 ? " single-col" : "");
+    overviewMatrix.innerHTML = items.map(matrixCard).join("");
+  }
+
+  function renderOverviewCategory(modeId, categoryId){
+    var mode = navigation[modeId];
+    if(!mode) return;
+    var category = mode.categories[categoryId];
+    if(!category) return;
+    clearTimeout(overviewHoverTimer);
+
+    overviewLinks.forEach(function(link){
+      var selected = link.getAttribute("data-mode") === modeId && link.getAttribute("data-category") === categoryId;
+      link.setAttribute("aria-pressed", selected ? "true" : "false");
+    });
+
+    var items = category.productIds.map(function(productId){
+      var item = products[productId];
+      return {
+        name: item.name,
+        desc: item.desc,
+        href: productHref(productId),
+        productId: productId
+      };
+    });
+    renderMatrix(items);
+
+    overviewActiveTag.hidden = false;
+    overviewActiveTag.innerHTML = category.label + ' &middot; ' + items.length + (items.length === 1 ? ' product' : ' products');
+    overviewFeatureTitle.textContent = category.featured.title;
+    overviewFeatureDesc.textContent = category.featured.desc;
+    overviewFeatureArt.innerHTML = artMap[category.featured.art] || "";
+    overviewFeatureCta.textContent = category.featured.cta;
+    overviewFeatureCta.href = productHref(category.productIds[0]);
+
+    productsMega.setAttribute("data-view", "category");
+    productsMega.setAttribute("data-mode", modeId);
+    productsMega.setAttribute("data-category", categoryId);
+    protoState.textContent = category.label;
+  }
+
+  function showOverviewDefault(){
+    clearTimeout(overviewHoverTimer);
+    overviewLinks.forEach(function(link){ link.setAttribute("aria-pressed", "false"); });
+    renderMatrix(overviewDefaults.matrix);
+    overviewActiveTag.hidden = true;
+    overviewActiveTag.textContent = "";
+    overviewFeatureTitle.textContent = overviewDefaults.featured.title;
+    overviewFeatureDesc.textContent = overviewDefaults.featured.desc;
+    overviewFeatureArt.innerHTML = artMap[overviewDefaults.featured.art] || "";
+    overviewFeatureCta.textContent = overviewDefaults.featured.cta;
+    overviewFeatureCta.href = overviewDefaults.featured.href;
+    productsMega.setAttribute("data-view", "default");
+    productsMega.removeAttribute("data-mode");
+    productsMega.removeAttribute("data-category");
+    protoState.textContent = "Products | Overview";
+  }
+
+  function renderProductsOverview(){
     ["family", "workflow"].forEach(function(modeId){
       var mode = navigation[modeId];
-      var target = modeId === "family" ? familyLinks : workflowLinks;
+      var target = modeId === "family" ? overviewFamilyLinks : overviewWorkflowLinks;
       target.innerHTML = mode.order.map(function(categoryId){
         var category = mode.categories[categoryId];
         var classNames = "overview-link" + (categoryId === "ai" ? " ai" : "");
-        return '<button class="' + classNames + '" type="button" data-explore-mode="' + modeId + '" data-explore-category="' + categoryId + '">' +
+        return '<button class="' + classNames + '" type="button" aria-pressed="false" data-mode="' + modeId + '" data-category="' + categoryId + '">' +
           '<span>' + category.label + '</span>' + icon("arrow") +
           '</button>';
       }).join("");
     });
 
-    aiGrid.innerHTML = Object.keys(products).filter(function(productId){
-      return products[productId].family === "ai";
-    }).map(function(productId){
-      var item = products[productId];
-      return '<a class="ai-card" href="' + productHref(productId) + '" data-product-id="' + productId + '">' +
+    overviewAiGrid.innerHTML = overviewDefaults.ai.map(function(item){
+      return '<a class="ai-card" href="' + item.href + '">' +
         '<span class="product-icon">' + icon(item.icon) + '</span>' +
-        '<span><strong>' + item.name + '</strong><small>' + item.tag + ' &middot; ' + item.familyLabel + '</small></span>' +
+        '<span><strong>' + item.name + '</strong><small>' + item.note + '</small></span>' +
         '</a>';
     }).join("");
 
-    matrix.innerHTML = Object.keys(products).map(function(productId){
-      var item = products[productId];
-      return '<a class="matrix-card" href="' + productHref(productId) + '" data-product-id="' + productId + '">' +
-        '<strong>' + item.name + '</strong><small>' + item.desc + '</small>' +
-        '</a>';
-    }).join("");
-
-    document.getElementById("overviewFeatureArt").innerHTML = artMap.cad || "";
-  }
-
-  function productRow(productId, workflowMode){
-    var item = products[productId];
-    if(!item) return "";
-    var rowClass = "product-row" + (item.pro ? " pro" : "") + (item.ai ? " ai" : "");
-    var tagClass = "tag" + (item.hot ? " hot" : "") + (item.ai ? " new" : "");
-    var familyChip = workflowMode
-      ? '<span class="family-chip">Family: ' + item.familyLabel + '</span>'
-      : "";
-    return '<a class="' + rowClass + '" href="' + productHref(productId) + '" data-product-id="' + productId + '" data-family="' + item.family + '">' +
-      '<span class="product-icon">' + icon(item.icon) + '</span>' +
-      '<span class="product-copy"><span class="product-title"><h4>' + item.name + '</h4><span class="' + tagClass + '">' + item.tag + '</span></span>' +
-      '<p>' + item.desc + '</p>' + familyChip + '</span>' +
-      '<svg class="icon icon-sm go"><use href="#i-arrow"/></svg>' +
-      '</a>';
-  }
-
-  function renderCategory(id){
-    var mode = navigation[activeMode];
-    var categoryId = mode.categories[id] ? id : mode.order[0];
-    var category = mode.categories[categoryId];
-    selectedCategory[activeMode] = categoryId;
-
-    Array.prototype.slice.call(categoryList.querySelectorAll(".family-tab")).forEach(function(tab){
-      tab.setAttribute("aria-selected", tab.getAttribute("data-category") === categoryId ? "true" : "false");
-    });
-
-    var modeLabel = activeMode === "family" ? "By Product Family" : "By Workflow";
-    title.textContent = category.label;
-    intro.textContent = category.intro;
-    explorerCrumb.textContent = modeLabel + " | " + category.label;
-    if(!productExplorer.hidden){
-      protoState.textContent = modeLabel + " | " + category.label;
-    }
-    productsMega.setAttribute("data-mode", activeMode);
-
-    var isWorkflow = activeMode === "workflow";
-    var html = '<div class="product-group">';
-    html += '<div class="product-group-label">Products</div>';
-    html += '<div class="product-list' + (category.productIds.length >= 2 ? ' two-col' : '') + '">';
-    category.productIds.forEach(function(productId){
-      html += productRow(productId, isWorkflow);
-    });
-    html += '</div></div>';
-    groupsEl.innerHTML = html;
-
-    var total = category.productIds.length;
-    count.textContent = total + (total === 1 ? " product" : " products");
-
-    featureTitle.textContent = category.featured.title;
-    featureDesc.textContent = category.featured.desc;
-    featurePoints.innerHTML = category.featured.points.map(function(point){
-      return '<li><svg class="icon"><use href="#i-check"/></svg>' + point + '</li>';
-    }).join("");
-    featureArt.innerHTML = artMap[category.featured.art] || "";
-    featureCta.textContent = category.featured.cta;
-  }
-
-  function bindCategoryTabs(){
-    var tabs = Array.prototype.slice.call(categoryList.querySelectorAll(".family-tab"));
-    tabs.forEach(function(tab, index){
-      var id = tab.getAttribute("data-category");
-      tab.addEventListener("mouseenter", function(){
-        if(window.innerWidth <= 991 || Date.now() < suppressCategoryHoverUntil) return;
-        clearTimeout(hoverTimer);
-        hoverTimer = setTimeout(function(){ renderCategory(id); }, 55);
+    overviewLinks = Array.prototype.slice.call(productsOverview.querySelectorAll(".overview-link"));
+    overviewLinks.forEach(function(link, index){
+      var modeId = link.getAttribute("data-mode");
+      var categoryId = link.getAttribute("data-category");
+      link.addEventListener("mouseenter", function(){
+        if(window.innerWidth <= 991) return;
+        clearTimeout(overviewHoverTimer);
+        overviewHoverTimer = setTimeout(function(){
+          renderOverviewCategory(modeId, categoryId);
+        }, 55);
       });
-      tab.addEventListener("click", function(){
-        clearTimeout(hoverTimer);
-        renderCategory(id);
+      link.addEventListener("click", function(){
+        renderOverviewCategory(modeId, categoryId);
       });
-      tab.addEventListener("focus", function(){
-        clearTimeout(hoverTimer);
-        renderCategory(id);
+      link.addEventListener("focus", function(){
+        renderOverviewCategory(modeId, categoryId);
       });
-      tab.addEventListener("keydown", function(event){
+      link.addEventListener("keydown", function(event){
         var keys = ["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft"];
         if(keys.indexOf(event.key) === -1) return;
         event.preventDefault();
         var direction = (event.key === "ArrowDown" || event.key === "ArrowRight") ? 1 : -1;
-        var next = (index + direction + tabs.length) % tabs.length;
-        tabs[next].focus();
+        var next = (index + direction + overviewLinks.length) % overviewLinks.length;
+        overviewLinks[next].focus();
       });
     });
+
+    showOverviewDefault();
   }
-
-  function renderCategoryTabs(){
-    var mode = navigation[activeMode];
-    var html = "";
-    mode.order.forEach(function(id){
-      var category = mode.categories[id];
-      var selected = selectedCategory[activeMode] === id ? "true" : "false";
-      html += '<button class="family-tab" type="button" role="tab" aria-selected="' + selected + '" aria-controls="productGroups" data-category="' + id + '">' +
-        '<span class="family-icon">' + icon(category.icon) + '</span>' +
-        '<span><strong>' + category.label + '</strong><small>' + category.subtitle + '</small></span>' +
-        '<svg class="icon icon-sm arrow"><use href="#i-arrow"/></svg>' +
-        '</button>';
-    });
-    categoryList.innerHTML = html;
-    bindCategoryTabs();
-  }
-
-  function setMode(modeId){
-    if(!navigation[modeId]) return;
-    clearTimeout(hoverTimer);
-    suppressCategoryHoverUntil = Date.now() + 180;
-    activeMode = modeId;
-    var mode = navigation[modeId];
-    modeTabs.forEach(function(tab){
-      tab.setAttribute("aria-selected", tab.getAttribute("data-mode") === modeId ? "true" : "false");
-    });
-    railNote.innerHTML = '<strong>' + mode.noteTitle + '</strong>' + mode.note;
-    renderCategoryTabs();
-    renderCategory(selectedCategory[modeId]);
-  }
-
-  function showProductOverview(){
-    productsOverview.hidden = false;
-    productExplorer.hidden = true;
-    productsMega.setAttribute("data-stage", "overview");
-    protoState.textContent = "Products | Overview";
-  }
-
-  function openProductExplorer(modeId, categoryId){
-    var mode = navigation[modeId];
-    if(!mode) return;
-    suppressCategoryHoverUntil = Date.now() + 180;
-    selectedCategory[modeId] = categoryId && mode.categories[categoryId] ? categoryId : mode.order[0];
-    productsOverview.hidden = true;
-    productExplorer.hidden = false;
-    productsMega.setAttribute("data-stage", "explorer");
-    setMode(modeId);
-  }
-
-  modeTabs.forEach(function(tab, index){
-    var modeId = tab.getAttribute("data-mode");
-    tab.addEventListener("click", function(){
-      setMode(modeId);
-    });
-    tab.addEventListener("keydown", function(event){
-      if(event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-      event.preventDefault();
-      var direction = event.key === "ArrowRight" ? 1 : -1;
-      var next = (index + direction + modeTabs.length) % modeTabs.length;
-      var nextMode = modeTabs[next].getAttribute("data-mode");
-      setMode(nextMode);
-      modeTabs[next].focus();
-    });
-  });
-
-  productsOverview.addEventListener("click", function(event){
-    var control = event.target.closest("[data-explore-mode]");
-    if(!control) return;
-    event.preventDefault();
-    openProductExplorer(
-      control.getAttribute("data-explore-mode"),
-      control.getAttribute("data-explore-category") || ""
-    );
-  });
-
-  explorerBack.addEventListener("click", function(){
-    showProductOverview();
-    productsTrigger.focus();
-  });
 
   function setNavItemOpen(item, open){
     item.classList.toggle("open", open);
@@ -2159,7 +2045,7 @@
     closeAllMegaMenus(item);
     setNavItemOpen(item, true);
     if(item === productsItem){
-      showProductOverview();
+      showOverviewDefault();
     }else{
       var trigger = item.querySelector(".nav-trigger");
       if(trigger) protoState.textContent = trigger.textContent.trim();
@@ -2261,7 +2147,6 @@
 
   renderStandardMenus();
   renderProductsOverview();
-  setMode("family");
   if(window.innerWidth <= 991){
     closeAllMegaMenus();
   }else{
