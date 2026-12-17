@@ -232,7 +232,7 @@
           </div>
         </div>
 
-        <div class="results-bar"><span id="resultCount">Showing 9 of 9 stories</span><span>All cards are sample layouts for checking structure and filters.</span></div>
+        <div class="results-bar"><span id="resultCount" aria-live="polite">Showing 1–6 of 9 stories</span><span>All cards are sample layouts for checking structure and filters.</span></div>
 
         <div class="collection-grid" id="collectionGrid">
           <article class="collection-card" data-industry="architecture" data-products="gstarcad gstarbim" data-region="europe" data-search="revision plan model bim architecture coordination">
@@ -280,6 +280,18 @@
             <div class="collection-body"><div class="story-meta"><span>Europe</span><i>Mechanical components</i></div><h3>Reducing repetitive detailing with a shared mechanical library</h3><p>Reusable part details and standardized notes cut repeated setup and keep drawing quality consistent across projects.</p><div class="story-tags"><span>GstarCAD Mechanical</span><span>Parts library</span></div><a class="text-link" href="../manufacturing-industry-prototype-v1/#stories">Read story <svg class="icon"><use href="#i-arrow"/></svg></a></div>
           </article>
         </div>
+
+        <nav class="pagination" id="pagination" aria-label="Customer stories pagination" hidden>
+          <div class="page-summary">
+            <strong id="pageSummary">Page 1 of 2</strong>
+            <span>6 stories per page</span>
+          </div>
+          <div class="page-controls">
+            <button class="page-btn arrow prev" id="prevPage" type="button" aria-label="Previous page"><svg class="icon"><use href="#i-chevron"/></svg></button>
+            <div class="page-numbers" id="pageNumbers"></div>
+            <button class="page-btn arrow next" id="nextPage" type="button" aria-label="Next page"><svg class="icon"><use href="#i-chevron"/></svg></button>
+          </div>
+        </nav>
 
         <div class="empty-state" id="emptyState" hidden>
           <div class="card-icon"><svg class="icon"><use href="#i-search"/></svg></div>

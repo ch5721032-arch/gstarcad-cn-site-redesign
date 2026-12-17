@@ -110,29 +110,92 @@
   const emptyReset = document.getElementById("emptyReset");
   const resultCount = document.getElementById("resultCount");
   const emptyState = document.getElementById("emptyState");
+  const pagination = document.getElementById("pagination");
+  const pageNumbers = document.getElementById("pageNumbers");
+  const prevPage = document.getElementById("prevPage");
+  const nextPage = document.getElementById("nextPage");
+  const pageSummary = document.getElementById("pageSummary");
   const cards = [...document.querySelectorAll(".collection-card")];
+  const pageSize = 6;
   let activeIndustry = "all";
+  let currentPage = 1;
+  let matchedCards = [];
 
-  function applyFilters() {
+  function getPageItems(total, current) {
+    if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+    if (current <= 4) return [1, 2, 3, 4, 5, "ellipsis", total];
+    if (current >= total - 3) return [1, "ellipsis", total - 4, total - 3, total - 2, total - 1, total];
+    return [1, "ellipsis", current - 1, current, current + 1, "ellipsis", total];
+  }
+
+  function renderPagination(matchedCount) {
+    const totalPages = Math.max(1, Math.ceil(matchedCount / pageSize));
+    currentPage = Math.min(currentPage, totalPages);
+    pagination.hidden = matchedCount === 0 || totalPages <= 1;
+    pageSummary.textContent = `Page ${currentPage} of ${totalPages}`;
+    prevPage.disabled = currentPage === 1;
+    nextPage.disabled = currentPage === totalPages || matchedCount === 0;
+    pageNumbers.innerHTML = "";
+
+    getPageItems(totalPages, currentPage).forEach((item) => {
+      if (item === "ellipsis") {
+        const span = document.createElement("span");
+        span.className = "page-ellipsis";
+        span.textContent = "…";
+        pageNumbers.appendChild(span);
+        return;
+      }
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `page-btn${item === currentPage ? " on" : ""}`;
+      button.dataset.page = String(item);
+      button.textContent = String(item);
+      button.setAttribute("aria-current", item === currentPage ? "page" : "false");
+      pageNumbers.appendChild(button);
+    });
+  }
+
+  function applyFilters(resetPage = true) {
     const product = productFilter.value;
     const region = regionFilter.value;
     const query = storySearch.value.trim().toLowerCase();
-    let visible = 0;
-
-    cards.forEach((card) => {
+    const hasFilters = activeIndustry !== "all" || product !== "all" || region !== "all" || query !== "";
+    matchedCards = cards.filter((card) => {
       const products = (card.dataset.products || "").split(/\s+/);
       const matchesIndustry = activeIndustry === "all" || card.dataset.industry === activeIndustry;
       const matchesProduct = product === "all" || products.includes(product);
       const matchesRegion = region === "all" || card.dataset.region === region;
       const haystack = `${card.dataset.search || ""} ${card.innerText}`.toLowerCase();
       const matchesQuery = !query || haystack.includes(query);
-      const show = matchesIndustry && matchesProduct && matchesRegion && matchesQuery;
-      card.classList.toggle("is-hidden", !show);
-      if (show) visible += 1;
+      return matchesIndustry && matchesProduct && matchesRegion && matchesQuery;
     });
 
-    resultCount.textContent = `Showing ${visible} of ${cards.length} stories`;
-    emptyState.hidden = visible !== 0;
+    if (resetPage) currentPage = 1;
+    const totalPages = Math.max(1, Math.ceil(matchedCards.length / pageSize));
+    currentPage = Math.min(currentPage, totalPages);
+    const start = (currentPage - 1) * pageSize;
+    const end = Math.min(start + pageSize, matchedCards.length);
+    const pageSet = new Set(matchedCards.slice(start, end));
+
+    cards.forEach((card) => card.classList.toggle("is-hidden", !pageSet.has(card)));
+    emptyState.hidden = matchedCards.length !== 0;
+
+    if (matchedCards.length === 0) {
+      resultCount.textContent = "Showing 0 of 9 stories";
+    } else if (hasFilters) {
+      resultCount.textContent = `Showing ${start + 1}–${end} of ${matchedCards.length} matching stories`;
+    } else {
+      resultCount.textContent = `Showing ${start + 1}–${end} of ${cards.length} stories`;
+    }
+    renderPagination(matchedCards.length);
+  }
+
+  function goToPage(page) {
+    const totalPages = Math.max(1, Math.ceil(matchedCards.length / pageSize));
+    if (page < 1 || page > totalPages || page === currentPage) return;
+    currentPage = page;
+    applyFilters(false);
+    document.getElementById("stories").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function resetFilters() {
@@ -141,22 +204,29 @@
     productFilter.value = "all";
     regionFilter.value = "all";
     storySearch.value = "";
-    applyFilters();
+    currentPage = 1;
+    applyFilters(true);
   }
 
   industryTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       activeIndustry = tab.dataset.industryFilter;
       industryTabs.forEach((item) => item.classList.toggle("on", item === tab));
-      applyFilters();
+      applyFilters(true);
     });
   });
-  productFilter.addEventListener("change", applyFilters);
-  regionFilter.addEventListener("change", applyFilters);
-  storySearch.addEventListener("input", applyFilters);
+  productFilter.addEventListener("change", () => applyFilters(true));
+  regionFilter.addEventListener("change", () => applyFilters(true));
+  storySearch.addEventListener("input", () => applyFilters(true));
   clearFilters.addEventListener("click", resetFilters);
   emptyReset.addEventListener("click", resetFilters);
-  applyFilters();
+  prevPage.addEventListener("click", () => goToPage(currentPage - 1));
+  nextPage.addEventListener("click", () => goToPage(currentPage + 1));
+  pageNumbers.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-page]");
+    if (button) goToPage(Number(button.dataset.page));
+  });
+  applyFilters(true);
 
   function updateHeader() {
     header.classList.toggle("is-scrolled", window.scrollY > 8);
