@@ -665,6 +665,9 @@
     grid-template-columns:repeat(3,minmax(0,1fr));
     gap:18px;
   }
+  .menu-grid.two-col{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
   .menu-column{
     min-width:0;
     padding:16px;
@@ -1209,7 +1212,8 @@
     .nav-item.open .mega{display:block;transform:none}
     .mega-panel{border:0;box-shadow:none}
     .menu-panel{padding:12px 0 16px}
-    .menu-grid{grid-template-columns:1fr;gap:10px}
+    .menu-grid,
+    .menu-grid.two-col{grid-template-columns:1fr;gap:10px}
     .menu-column{padding:13px}
     .products-overview{padding:12px 0 16px}
     .overview-grid{display:block}
@@ -1803,15 +1807,6 @@
           ]
         },
         {
-          title: "Trust & Compliance",
-          icon: "check",
-          items: [
-            {name:"Customer Stories", href:"#/cases"},
-            {name:"Certifications & Awards", href:"#/about"},
-            {name:"Security & Privacy (GDPR)", href:"#/privacy"}
-          ]
-        },
-        {
           title: "Contact",
           icon: "message",
           items: [
@@ -1883,7 +1878,8 @@
     Array.prototype.slice.call(document.querySelectorAll("[data-standard-menu]")).forEach(function(host){
       var menu = secondaryMenus[host.getAttribute("data-standard-menu")];
       if(!menu) return;
-      var html = '<div class="mega-panel menu-panel"><div class="menu-grid">';
+      var gridClass = "menu-grid" + (menu.columns.length === 2 ? " two-col" : "");
+      var html = '<div class="mega-panel menu-panel"><div class="' + gridClass + '">';
       menu.columns.forEach(function(column){
         var columnClass = "menu-column" + (column.tone ? " " + column.tone : "");
         html += '<section class="' + columnClass + '">';
