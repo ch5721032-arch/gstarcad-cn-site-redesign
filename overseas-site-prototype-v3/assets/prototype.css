@@ -272,46 +272,11 @@ svg{display:block}
 .mega-panel.active{display:block}
 .mega-products{
   display:grid;
-  grid-template-columns:220px minmax(0,1fr) 240px;
+  grid-template-columns:minmax(0,1fr) 240px;
   gap:20px;
   padding:22px;
   min-height:440px;
 }
-.mega-side{
-  padding-right:17px;
-  border-right:1px solid var(--line);
-}
-.mega-label{
-  margin-bottom:9px;
-  color:#7A8BA1;
-  font-size:8.8px;
-  font-weight:850;
-  letter-spacing:1px;
-  text-transform:uppercase;
-}
-.intent-list{display:flex;flex-direction:column;gap:4px}
-.intent-link{
-  width:100%;
-  padding:8px 9px;
-  border:1px solid transparent;
-  border-radius:5px;
-  color:var(--ink-2);
-  font-size:10.5px;
-  font-weight:650;
-  line-height:1.35;
-  text-align:left;
-}
-.intent-link:hover{background:var(--blue-soft);border-color:#C8D8FB;color:var(--blue-dark)}
-.selector-callout{
-  margin-top:12px;
-  padding:10px;
-  border:1px solid #CFE5D6;
-  border-radius:6px;
-  background:var(--green-soft);
-  color:#1D6545;
-}
-.selector-callout strong{display:block;font-size:10.5px}
-.selector-callout span{display:block;margin-top:3px;color:#5E806E;font-size:9.2px;line-height:1.4}
 .mega-main{min-width:0}
 .ai-band{
   margin-bottom:13px;
@@ -534,8 +499,6 @@ body.drawer-open .mobile-drawer{opacity:1;visibility:visible;pointer-events:auto
 .mobile-panel{display:none;padding-bottom:12px}
 .mobile-panel.open{display:block}
 .mobile-panel .mega-products{display:block;padding:8px 0 12px;min-height:0}
-.mobile-panel .mega-side{padding:0 0 12px;border-right:0;border-bottom:1px solid var(--line)}
-.mobile-panel .intent-list{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 .mobile-panel .mega-main{padding-top:12px}
 .mobile-panel .product-groups,.mobile-panel .ai-full{grid-template-columns:1fr}
 .mobile-panel .mega-feature{display:none}
@@ -1382,7 +1345,7 @@ body[data-ai-mode="full"] .phone-box .ai-full{display:block!important;margin-top
   .header-inner{gap:12px}
   .home-hero h1{font-size:46px}
   .home-hero-inner{grid-template-columns:1fr .86fr;gap:32px}
-  .mega-products{grid-template-columns:200px minmax(0,1fr) 220px;gap:14px;padding:18px}
+  .mega-products{grid-template-columns:minmax(0,1fr) 220px;gap:14px;padding:18px}
   .mega-foot{margin:0 -18px -18px;padding:0 18px}
   .proto-note{display:none}
   .proto-select{max-width:250px}
