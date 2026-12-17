@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gstarsoft Global Product Navigation Prototype</title>
+<style>
+  :root{
+    --ink:#0B1729;
+    --ink-2:#26364D;
+    --muted:#64748B;
+    --line:#DFE7F1;
+    --bg:#F4F7FB;
+    --white:#FFFFFF;
+    --brand:#1553D6;
+    --brand-dark:#0D3FA8;
+    --brand-soft:#EAF0FF;
+    --orange:#F26522;
+    --orange-soft:#FFF1E9;
+    --cyan:#7FD4F5;
+    --proto-h:42px;
+    --header-h:70px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:#E9EEF6;
+    color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body.nav-open{overflow:hidden}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  svg{display:block}
+  .icon{
+    width:18px;
+    height:18px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    flex:none;
+  }
+  .icon-sm{width:14px;height:14px}
+  .container{width:min(1280px,calc(100% - 40px));margin:0 auto}
+
+  .proto-bar{
+    position:fixed;
+    inset:0 0 auto 0;
+    z-index:300;
+    height:var(--proto-h);
+    background:#06172B;
+    color:#fff;
+    border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .proto-inner{
+    width:min(1440px,calc(100% - 28px));
+    height:100%;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .proto-label{
+    color:var(--cyan);
+    font-size:10.5px;
+    font-weight:800;
+    letter-spacing:1.1px;
+    white-space:nowrap;
+  }
+  .proto-hint{
+    color:#AFC0D6;
+    font-size:11px;
+    white-space:nowrap;
+  }
+  .proto-state{
+    margin-left:auto;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    height:26px;
+    padding:0 9px;
+    border-radius:5px;
+    background:rgba(255,255,255,.08);
+    color:#D6E3F3;
+    font-size:10.5px;
+    font-weight:700;
+  }
+  .proto-state i{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#5FE0AE;
+  }
+
+  .site-header{
+    position:sticky;
+    top:var(--proto-h);
+    z-index:200;
+    height:var(--header-h);
+    background:rgba(255,255,255,.98);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 4px 20px rgba(11,23,41,.04);
+    backdrop-filter:blur(10px);
+  }
+  .nav-inner{
+    position:relative;
+    height:100%;
+    display:flex;
+    align-items:center;
+    gap:24px;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex:none;
+  }
+  .logo-mark{
+    width:32px;
+    height:32px;
+    display:grid;
+    place-items:center;
+    border-radius:7px;
+    background:var(--brand);
+    color:#fff;
+    font-size:15px;
+    font-weight:850;
+  }
+  .logo-text{
+    display:flex;
+    flex-direction:column;
+    line-height:1.07;
+  }
+  .logo-text strong{font-size:15px}
+  .logo-text span{
+    margin-top:3px;
+    color:var(--muted);
+    font-size:9.5px;
+    letter-spacing:1.25px;
+  }
+  .main-nav{
+    height:100%;
+    display:flex;
+    align-items:center;
+    gap:3px;
+  }
+  .nav-item{
+    position:static;
+    height:100%;
+    display:flex;
+    align-items:center;
+  }
+  .nav-link{
+    height:40px;
+    padding:0 11px;
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    border-radius:6px;
+    color:var(--ink-2);
+    font-size:13.5px;
+    font-weight:650;
+    white-space:nowrap;
+  }
+  .nav-link:hover,
+  .nav-item.open .nav-link{
+    background:var(--brand-soft);
+    color:var(--brand-dark);
+  }
+  .nav-item.open .nav-link .chev{transform:rotate(180deg)}
+  .nav-link .chev{transition:transform .18s}
+  .nav-actions{
+    margin-left:auto;
+    display:flex;
+    align-items:center;
+    gap:7px;
+  }
+  .lang{
+    padding:0 5px;
+    color:var(--ink-2);
+    font-size:12px;
+    font-weight:700;
+  }
+  .signin{
+    height:36px;
+    padding:0 9px;
+    display:inline-flex;
+    align-items:center;
+    color:var(--ink-2);
+    font-size:12px;
+    font-weight:650;
+  }
+  .btn{
+    height:37px;
+    padding:0 14px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:750;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--brand);
+    color:#fff;
+    box-shadow:0 7px 16px rgba(21,83,214,.22);
+  }
+  .btn-store{
+    background:var(--orange);
+    color:#fff;
+    box-shadow:0 7px 16px rgba(242,101,34,.22);
+  }
+  .mobile-toggle{
+    display:none;
+    width:40px;
+    height:40px;
+    place-items:center;
+    border-radius:6px;
+  }
+
+  /* Mega menu */
+  .mega{
+    position:absolute;
+    top:calc(100% - 1px);
+    left:50%;
+    width:min(1200px,calc(100vw - 32px));
+    transform:translate(-50%,8px);
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity .16s ease,transform .16s ease;
+    z-index:220;
+  }
+  .nav-item.open .mega{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    transform:translate(-50%,0);
+  }
+  .mega-panel{
+    overflow:hidden;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:10px;
+    box-shadow:0 28px 70px rgba(11,23,41,.18);
+  }
+  .mega-body{
+    display:grid;
+    grid-template-columns:230px minmax(0,1fr) 295px;
+    gap:22px;
+    min-height:400px;
+    padding:24px;
+  }
+  .family-rail{
+    padding-right:18px;
+    border-right:1px solid var(--line);
+  }
+  .eyebrow{
+    margin-bottom:10px;
+    color:#7B8BA1;
+    font-size:9.5px;
+    font-weight:850;
+    letter-spacing:1.3px;
+    text-transform:uppercase;
+  }
+  .mode-switch{
+    display:grid;
+    grid-template-columns:1.32fr .88fr;
+    gap:4px;
+    margin-bottom:16px;
+    padding:3px;
+    border:1px solid #DDE7F3;
+    border-radius:8px;
+    background:#EEF3F9;
+  }
+  .mode-tab{
+    min-height:34px;
+    padding:5px 4px;
+    border-radius:5px;
+    color:#62748B;
+    font-size:9.5px;
+    font-weight:800;
+    line-height:1.2;
+    text-align:center;
+    transition:background .15s,color .15s,box-shadow .15s;
+  }
+  .mode-tab:hover{
+    color:var(--brand-dark);
+  }
+  .mode-tab[aria-selected="true"]{
+    background:#fff;
+    color:var(--brand-dark);
+    box-shadow:0 2px 8px rgba(21,83,214,.12);
+  }
+  .family-list{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+  }
+  .family-tab{
+    position:relative;
+    width:100%;
+    min-height:52px;
+    padding:10px 12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    border:1px solid transparent;
+    border-radius:7px;
+    text-align:left;
+    color:var(--ink-2);
+    transition:background .15s,border-color .15s,color .15s,transform .15s;
+  }
+  .family-tab > span:not(.family-icon){
+    min-width:0;
+  }
+  .family-tab:hover,
+  .family-tab[aria-selected="true"]{
+    background:var(--brand-soft);
+    border-color:#C8D8FB;
+    color:var(--brand-dark);
+  }
+  .family-tab[aria-selected="true"]{
+    box-shadow:inset 3px 0 0 var(--brand);
+  }
+  .family-tab .family-icon{
+    width:30px;
+    height:30px;
+    display:grid;
+    place-items:center;
+    border-radius:6px;
+    background:#F0F4FA;
+    color:#50637D;
+    flex:none;
+  }
+  .family-tab:hover .family-icon,
+  .family-tab[aria-selected="true"] .family-icon{
+    background:#fff;
+    color:var(--brand);
+  }
+  .family-tab strong{
+    display:block;
+    font-size:12.5px;
+    line-height:1.3;
+  }
+  .family-tab small{
+    display:block;
+    margin-top:2px;
+    color:#8392A7;
+    font-size:9.5px;
+    line-height:1.35;
+    font-weight:500;
+  }
+  .family-tab .arrow{
+    margin-left:auto;
+    color:#9BACBF;
+  }
+  .family-tab[aria-selected="true"] .arrow{
+    color:var(--brand);
+  }
+  .rail-note{
+    margin-top:14px;
+    padding:10px;
+    border:1px solid #E3EAF4;
+    border-radius:7px;
+    background:#F6F8FC;
+    color:#718198;
+    font-size:9.5px;
+    line-height:1.5;
+  }
+  .rail-note strong{
+    display:block;
+    margin-bottom:2px;
+    color:#465D78;
+    font-size:9px;
+    letter-spacing:.7px;
+    text-transform:uppercase;
+  }
+
+  .product-panel{
+    min-width:0;
+  }
+  .panel-heading{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:13px;
+  }
+  .panel-heading h3{
+    margin:0;
+    font-size:19px;
+    line-height:1.25;
+  }
+  .panel-heading p{
+    max-width:520px;
+    margin:5px 0 0;
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.55;
+  }
+  .panel-count{
+    display:inline-flex;
+    align-items:center;
+    height:22px;
+    padding:0 8px;
+    border-radius:4px;
+    background:#F1F4F8;
+    color:#6C7C91;
+    font-size:9.5px;
+    font-weight:750;
+    white-space:nowrap;
+  }
+  .product-groups{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .product-group-label{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    margin-bottom:6px;
+    color:#7D8DA3;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:.9px;
+    text-transform:uppercase;
+  }
+  .product-group-label:after{
+    content:"";
+    height:1px;
+    flex:1;
+    background:var(--line);
+  }
+  .product-list{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:6px;
+  }
+  .product-list.two-col{
+    grid-template-columns:1fr 1fr;
+  }
+  .product-row{
+    min-width:0;
+    padding:11px 12px;
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    border:1px solid var(--line);
+    border-radius:7px;
+    background:#fff;
+    transition:border-color .15s,background .15s,transform .15s,box-shadow .15s;
+  }
+  .product-row:hover,
+  .product-row:focus-visible{
+    border-color:#AFCAFF;
+    background:#FAFCFF;
+    transform:translateY(-1px);
+    box-shadow:0 8px 20px rgba(11,23,41,.06);
+  }
+  .product-icon{
+    width:34px;
+    height:34px;
+    display:grid;
+    place-items:center;
+    border-radius:6px;
+    background:var(--brand-soft);
+    color:var(--brand);
+    flex:none;
+  }
+  .product-row.pro .product-icon{
+    background:var(--orange-soft);
+    color:var(--orange);
+  }
+  .product-row.ai .product-icon{
+    background:#F2EEFF;
+    color:#6D4FD6;
+  }
+  .product-copy{
+    min-width:0;
+    flex:1;
+  }
+  .product-title{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:6px;
+    min-height:18px;
+  }
+  .product-title h4{
+    margin:0;
+    font-size:12.5px;
+    line-height:1.3;
+  }
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    height:18px;
+    padding:0 6px;
+    border-radius:3px;
+    background:#EEF3FA;
+    color:#66768C;
+    font-size:8.5px;
+    font-weight:800;
+    white-space:nowrap;
+  }
+  .tag.hot{
+    background:var(--orange-soft);
+    color:#C94B13;
+  }
+  .tag.new{
+    background:#EDE8FF;
+    color:#6848C9;
+  }
+  .product-row p{
+    margin:3px 0 0;
+    color:var(--muted);
+    font-size:10.5px;
+    line-height:1.48;
+  }
+  .family-chip{
+    display:inline-flex;
+    align-items:center;
+    margin-top:5px;
+    padding:2px 6px;
+    border-radius:3px;
+    background:#F2F5FA;
+    color:#5E718A;
+    font-size:9px;
+    font-weight:750;
+    line-height:1.35;
+  }
+  .product-row .go{
+    margin-top:2px;
+    color:#96A5B8;
+  }
+  .product-row:hover .go{
+    color:var(--brand);
+  }
+
+  .feature-card{
+    position:relative;
+    overflow:hidden;
+    min-height:100%;
+    padding:21px;
+    border-radius:8px;
+    background:#081B31;
+    color:#fff;
+  }
+  .feature-card:before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:24px 24px;
+    pointer-events:none;
+  }
+  .feature-card > *{
+    position:relative;
+    z-index:1;
+  }
+  .feature-card .feature-kicker{
+    color:var(--cyan);
+    font-size:9px;
+    font-weight:850;
+    letter-spacing:1.3px;
+    text-transform:uppercase;
+  }
+  .feature-card h3{
+    margin:10px 0 0;
+    font-size:21px;
+    line-height:1.25;
+  }
+  .feature-card p{
+    margin:8px 0 0;
+    color:#B7C8DD;
+    font-size:10.5px;
+    line-height:1.65;
+  }
+  .feature-points{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin:15px 0 0;
+    padding:0;
+    list-style:none;
+  }
+  .feature-points li{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    color:#D9E5F3;
+    font-size:10px;
+  }
+  .feature-points .icon{
+    width:13px;
+    height:13px;
+    color:#7FD4F5;
+  }
+  .feature-art{
+    height:86px;
+    margin-top:16px;
+    display:grid;
+    place-items:center;
+    border:1px solid rgba(127,212,245,.22);
+    border-radius:6px;
+    background:rgba(127,212,245,.05);
+  }
+  .feature-art svg{
+    width:100%;
+    height:100%;
+  }
+  .feature-cta{
+    margin-top:14px;
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    color:#fff;
+    font-size:11px;
+    font-weight:750;
+  }
+  .mega-foot{
+    min-height:48px;
+    padding:0 24px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    border-top:1px solid var(--line);
+    background:#F9FBFE;
+  }
+  .mega-foot a{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    color:#596B82;
+    font-size:10.5px;
+    font-weight:700;
+  }
+  .mega-foot a:hover{color:var(--brand)}
+  .mega-foot .hot{
+    margin-right:auto;
+    padding:5px 8px;
+    border-radius:4px;
+    background:var(--brand-soft);
+    color:var(--brand-dark);
+  }
+  .mega-compact{
+    width:min(1080px,calc(100vw - 32px));
+  }
+  .menu-panel{
+    padding:22px;
+  }
+  .menu-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:18px;
+  }
+  .menu-column{
+    min-width:0;
+    padding:16px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:#FBFCFE;
+  }
+  .menu-column-head{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    margin-bottom:11px;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--line);
+  }
+  .menu-column-icon{
+    width:32px;
+    height:32px;
+    display:grid;
+    place-items:center;
+    border-radius:7px;
+    background:var(--brand-soft);
+    color:var(--brand);
+    flex:none;
+  }
+  .menu-column.tool .menu-column-icon{
+    background:#E9F7EF;
+    color:#1B7A43;
+  }
+  .menu-column.ai .menu-column-icon{
+    background:var(--orange-soft);
+    color:#CF5418;
+  }
+  .menu-column-head h3{
+    margin:0;
+    color:#31465F;
+    font-size:10px;
+    font-weight:850;
+    line-height:1.45;
+    letter-spacing:.55px;
+    text-transform:uppercase;
+  }
+  .menu-links{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+  }
+  .menu-link{
+    min-width:0;
+    min-height:44px;
+    padding:8px 10px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    border:1px solid #E2E9F2;
+    border-radius:6px;
+    background:#fff;
+    transition:border-color .15s,background .15s,transform .15s,box-shadow .15s;
+  }
+  .menu-link:hover,
+  .menu-link:focus-visible{
+    border-color:#B5CCFF;
+    background:#F7FAFF;
+    transform:translateX(2px);
+    box-shadow:0 7px 18px rgba(11,23,41,.05);
+  }
+  .menu-link strong{
+    display:block;
+    color:#203651;
+    font-size:11.5px;
+    line-height:1.4;
+  }
+  .menu-link small{
+    display:block;
+    margin-top:2px;
+    color:#8190A4;
+    font-size:9.5px;
+    line-height:1.35;
+  }
+  .menu-link .icon{
+    width:13px;
+    height:13px;
+    color:#9BACBF;
+    flex:none;
+  }
+  .menu-link:hover .icon{
+    color:var(--brand);
+  }
+  .menu-link.tool{
+    border-color:#CFE8D8;
+    background:#F5FBF7;
+  }
+  .menu-link.tool strong{
+    color:#1B6B42;
+  }
+  .menu-link.tool:hover{
+    border-color:#91D4AA;
+    background:#EEF9F2;
+  }
+  .products-overview[hidden],
+  .product-explorer[hidden]{
+    display:none;
+  }
+  .products-overview{
+    padding:22px;
+  }
+  .overview-grid{
+    display:grid;
+    grid-template-columns:238px minmax(0,1fr) 282px;
+    gap:20px;
+    align-items:start;
+  }
+  .overview-rail{
+    min-width:0;
+    padding-right:18px;
+    border-right:1px solid var(--line);
+  }
+  .overview-heading-label{
+    width:100%;
+    margin:0 0 9px;
+    padding:0 0 6px;
+    display:block;
+    border-bottom:1px solid var(--line);
+    color:#6B7D94;
+    font-size:9.5px;
+    font-weight:850;
+    letter-spacing:1.05px;
+    text-transform:uppercase;
+  }
+  .overview-links{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin-bottom:15px;
+  }
+  .overview-link{
+    width:100%;
+    min-height:39px;
+    padding:8px 10px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    border:1px solid #E1E9F3;
+    border-radius:6px;
+    background:#F8FAFD;
+    color:#203651;
+    font-size:11px;
+    font-weight:700;
+    line-height:1.35;
+    text-align:left;
+    transition:border-color .15s,background .15s,color .15s,transform .15s;
+  }
+  .overview-link:hover,
+  .overview-link:focus-visible,
+  .overview-link[aria-pressed="true"]{
+    border-color:#B4CCFF;
+    background:#F2F6FF;
+    color:var(--brand-dark);
+    transform:translateX(2px);
+  }
+  .overview-link.ai{
+    border-color:#F8C8AC;
+    background:#FFF6EF;
+    color:#9A4218;
+  }
+  .overview-link.ai[aria-pressed="true"]{
+    border-color:#EDAA82;
+    background:#FFEEDF;
+    color:#8B3410;
+  }
+  .overview-link .icon{
+    width:13px;
+    height:13px;
+    flex:none;
+  }
+  .overview-center{
+    min-width:0;
+  }
+  .ai-band{
+    margin-bottom:14px;
+    padding:13px 14px;
+    border:1px solid #F8C49F;
+    border-radius:8px;
+    background:#FFF7F1;
+  }
+  .overview-section-title{
+    margin:0;
+    color:#73849A;
+    font-size:9.5px;
+    font-weight:850;
+    letter-spacing:.95px;
+    text-transform:uppercase;
+  }
+  .ai-band .overview-section-title{
+    padding-bottom:6px;
+    border-bottom:1px solid #F8D8C3;
+    color:#9A4218;
+  }
+  .ai-band-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:8px;
+    margin-top:8px;
+  }
+  .ai-card{
+    min-width:0;
+    padding:9px 10px;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    border:1px solid #F7C29C;
+    border-radius:6px;
+    background:#fff;
+    transition:border-color .15s,transform .15s,box-shadow .15s;
+  }
+  .ai-card:hover{
+    border-color:#E99A68;
+    transform:translateY(-1px);
+    box-shadow:0 7px 18px rgba(138,62,20,.08);
+  }
+  .ai-card .product-icon{
+    width:30px;
+    height:30px;
+    background:#FFF0E7;
+    color:#CF5418;
+  }
+  .ai-card strong{
+    display:block;
+    color:#8D3510;
+    font-size:11px;
+    line-height:1.35;
+  }
+  .ai-card small{
+    display:block;
+    margin-top:1px;
+    color:#A66544;
+    font-size:9.5px;
+    line-height:1.35;
+  }
+  .overview-matrix-heading{
+    margin-bottom:7px;
+    padding-bottom:6px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    border-bottom:1px solid var(--line);
+  }
+  .overview-active-tag{
+    padding:2px 7px;
+    border-radius:4px;
+    background:var(--brand-soft);
+    color:var(--brand-dark);
+    font-size:9px;
+    font-weight:800;
+    line-height:1.55;
+    white-space:nowrap;
+  }
+  .matrix-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:7px;
+  }
+  .matrix-grid.single-col{
+    grid-template-columns:1fr;
+  }
+  .matrix-card{
+    min-width:0;
+    min-height:58px;
+    padding:8px 9px;
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+    border:1px solid #E3EAF3;
+    border-radius:6px;
+    background:#fff;
+    transition:border-color .15s,background .15s,transform .15s,box-shadow .15s;
+  }
+  .matrix-card:hover{
+    border-color:#B6CEFF;
+    background:#F8FAFF;
+    transform:translateY(-1px);
+    box-shadow:0 7px 18px rgba(11,23,41,.05);
+  }
+  .matrix-card strong{
+    color:#203651;
+    font-size:10.5px;
+    line-height:1.3;
+  }
+  .matrix-card small{
+    color:#7889A0;
+    font-size:9px;
+    line-height:1.35;
+    display:-webkit-box;
+    overflow:hidden;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+  }
+  .overview-quicklinks{
+    margin-top:12px;
+    padding-top:10px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    border-top:1px solid var(--line);
+  }
+  .overview-quicklinks a{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    color:var(--brand);
+    font-size:10px;
+    font-weight:800;
+  }
+  .overview-feature{
+    position:relative;
+    overflow:hidden;
+    min-height:100%;
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    border-radius:8px;
+    background:#081B31;
+    color:#fff;
+  }
+  .overview-feature:before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:24px 24px;
+    pointer-events:none;
+  }
+  .overview-feature > *{
+    position:relative;
+    z-index:1;
+  }
+  .overview-feature .feature-kicker{
+    color:var(--cyan);
+    font-size:9px;
+    font-weight:850;
+    letter-spacing:1.3px;
+    text-transform:uppercase;
+  }
+  .overview-art{
+    height:82px;
+    margin:11px 0 13px;
+    display:grid;
+    place-items:center;
+    border:1px solid rgba(127,212,245,.22);
+    border-radius:6px;
+    background:rgba(127,212,245,.05);
+  }
+  .overview-art svg{
+    width:100%;
+    height:100%;
+  }
+  .overview-feature h3{
+    margin:0;
+    font-size:19px;
+    line-height:1.25;
+  }
+  .overview-feature p{
+    margin:7px 0 0;
+    color:#B7C8DD;
+    font-size:10px;
+    line-height:1.6;
+  }
+  .overview-actions{
+    margin-top:auto;
+    padding-top:14px;
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+  }
+  .mini-btn{
+    min-height:31px;
+    padding:6px 10px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid transparent;
+    border-radius:5px;
+    font-size:10px;
+    font-weight:800;
+  }
+  .mini-btn.primary{
+    background:var(--brand);
+    color:#fff;
+  }
+  .mini-btn.outline{
+    border-color:rgba(255,255,255,.32);
+    color:#fff;
+  }
+  .explorer-bar{
+    min-height:42px;
+    padding:0 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    border-bottom:1px solid var(--line);
+    background:#F9FBFE;
+  }
+  .back-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    color:var(--brand-dark);
+    font-size:10.5px;
+    font-weight:800;
+  }
+  .back-btn .icon{
+    width:13px;
+    height:13px;
+    transform:rotate(180deg);
+  }
+  .explorer-crumb{
+    color:#7D8DA3;
+    font-size:10px;
+    font-weight:700;
+    text-align:right;
+  }
+
+  /* Page beneath menu */
+  .page-stage{
+    min-height:calc(100vh - var(--proto-h) - var(--header-h));
+    background:#F4F7FB;
+  }
+  .demo-hero{
+    position:relative;
+    overflow:hidden;
+    color:#fff;
+    background:linear-gradient(120deg,#06172B,#0B3451);
+  }
+  .demo-hero:after{
+    content:"";
+    position:absolute;
+    right:-80px;
+    bottom:-150px;
+    width:520px;
+    height:390px;
+    transform:rotate(-8deg);
+    border:1px solid rgba(127,212,245,.16);
+    background:
+      linear-gradient(rgba(127,212,245,.04) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(127,212,245,.04) 1px,transparent 1px);
+    background-size:28px 28px;
+  }
+  .demo-hero-inner{
+    position:relative;
+    z-index:1;
+    padding:64px 0 78px;
+  }
+  .demo-hero h1{
+    max-width:600px;
+    margin:0;
+    font-size:52px;
+    line-height:1.12;
+  }
+  .demo-hero p{
+    max-width:580px;
+    margin:16px 0 0;
+    color:#C5D5E7;
+    font-size:14px;
+    line-height:1.8;
+  }
+
+  @media(max-width:1180px){
+    .nav-link{padding:0 7px;font-size:12.5px}
+    .signin{display:none}
+    .mega-body{grid-template-columns:210px minmax(0,1fr) 260px;gap:14px;padding:18px}
+    .product-list{gap:5px}
+    .product-row{padding:9px 10px}
+    .feature-card{padding:18px}
+    .feature-art{height:70px;margin-top:12px}
+    .products-overview{padding:18px}
+    .overview-grid{grid-template-columns:200px minmax(0,1fr) 240px;gap:14px}
+    .overview-rail{padding-right:14px}
+    .overview-feature{padding:16px}
+    .overview-art{height:68px}
+    .ai-band-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .menu-panel{padding:18px}
+    .menu-grid{gap:12px}
+    .menu-column{padding:13px}
+    .explorer-bar{min-height:36px;padding:0 18px}
+    .product-explorer .mega-body{padding:14px 18px 16px}
+  }
+
+  @media(max-width:991px){
+    :root{--header-h:62px}
+    .container{width:calc(100% - 32px)}
+    .mobile-toggle{display:grid}
+    .main-nav{
+      position:fixed;
+      inset:calc(var(--proto-h) + var(--header-h)) 0 0 0;
+      z-index:240;
+      display:block;
+      padding:10px 18px 40px;
+      overflow:auto;
+      background:#fff;
+      opacity:0;
+      visibility:hidden;
+      pointer-events:none;
+      transform:translateY(-8px);
+      transition:.2s;
+    }
+    body.nav-open .main-nav{
+      opacity:1;
+      visibility:visible;
+      pointer-events:auto;
+      transform:none;
+    }
+    .nav-item{
+      display:block;
+      height:auto;
+      border-bottom:1px solid var(--line);
+    }
+    .nav-link{
+      width:100%;
+      height:50px;
+      padding:0 4px;
+      display:flex;
+      justify-content:space-between;
+      border-radius:0;
+    }
+    .nav-item.open .nav-link{background:transparent}
+    .mega{
+      position:static;
+      width:auto;
+      transform:none;
+      opacity:1;
+      visibility:visible;
+      pointer-events:auto;
+      display:none;
+    }
+    .nav-item.open .mega{display:block;transform:none}
+    .mega-panel{border:0;box-shadow:none}
+    .menu-panel{padding:12px 0 16px}
+    .menu-grid{grid-template-columns:1fr;gap:10px}
+    .menu-column{padding:13px}
+    .products-overview{padding:12px 0 16px}
+    .overview-grid{display:block}
+    .overview-rail{
+      padding:0 0 12px;
+      border-right:0;
+      border-bottom:1px solid var(--line);
+    }
+    .overview-links{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:6px;
+      margin-bottom:14px;
+    }
+    .overview-center{padding-top:14px}
+    .matrix-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .overview-feature{margin-top:14px;min-height:0}
+    .explorer-bar{
+      min-height:38px;
+      padding:0 4px 8px;
+      background:transparent;
+    }
+    .mega-body{
+      display:block;
+      min-height:0;
+      padding:12px 0 16px;
+    }
+    .family-rail{
+      padding:0 0 12px;
+      border-right:0;
+      border-bottom:1px solid var(--line);
+    }
+    .family-list{
+      flex-direction:row;
+      gap:6px;
+      overflow-x:auto;
+      padding-bottom:3px;
+      scrollbar-width:none;
+    }
+    .family-list::-webkit-scrollbar{display:none}
+    .family-tab{
+      width:auto;
+      min-width:150px;
+      min-height:48px;
+      flex:none;
+    }
+    .family-tab .arrow{display:none}
+    .product-panel{padding-top:14px}
+    .product-list.two-col{grid-template-columns:1fr}
+    .feature-card{margin-top:14px;min-height:0}
+    .mega-foot{display:none}
+    .signin,.lang,.btn-primary,.btn-store{display:none}
+    .nav-actions{gap:0}
+  }
+
+  @media(max-width:639px){
+    .proto-label{display:none}
+    .proto-hint{display:none}
+    .proto-state{margin-left:0;min-width:0;max-width:100%;overflow:hidden}
+    .proto-state span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .logo-text span{display:none}
+    .overview-links,
+    .matrix-grid{grid-template-columns:1fr}
+    .ai-band-grid{grid-template-columns:1fr}
+    .explorer-crumb{display:none}
+    .mega-body{padding-top:10px}
+    .panel-heading{display:block}
+    .panel-count{margin-top:6px}
+    .feature-card{padding:18px}
+    .demo-hero h1{font-size:38px}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    *,*:before,*:after{
+      transition-duration:.01ms !important;
+      animation-duration:.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 21h20M4 21V9l6 4V9l6 4V9l4 3v9"/><path d="M8 17h.01M12 17h.01M16 17h.01"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H6a4 4 0 0 1-.3-8 7 7 0 0 1 13.6 1.8A3.2 3.2 0 0 1 17.5 19z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7L12 3z"/><path d="M19 14l.7 1.9L21.6 17l-1.9.7L19 19.6l-.7-1.9L16.4 17l1.9-.7L19 14z"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 8 4.5v9L12 20l-8-4.5v-9L12 2z"/><path d="m4 6.5 8 4.5 8-4.5M12 11v9"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+</svg>
+
+<div class="proto-bar">
+  <div class="proto-inner">
+    <span class="proto-label">GLOBAL NAVIGATION PROTOTYPE</span>
+    <span class="proto-hint">Hover or click a top-level menu</span>
+    <span class="proto-state"><i></i><span id="protoState">Products | Overview</span></span>
+  </div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container nav-inner">
+    <a class="logo" href="#" aria-label="Gstarsoft home">
+      <span class="logo-mark">G</span>
+      <span class="logo-text"><strong>Gstarsoft</strong><span>GLOBAL</span></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <div class="nav-item has-mega open" id="productsItem">
+        <button class="nav-link nav-trigger" id="productsTrigger" type="button" aria-haspopup="true" aria-expanded="true" aria-controls="productsMega">
+          Products
+          <svg class="icon chev"><use href="#i-chevron"/></svg>
+        </button>
+
+        <div class="mega" id="productsMega" data-view="default">
+          <div class="mega-panel">
+            <div class="products-overview" id="productsOverview">
+              <div class="overview-grid">
+                <aside class="overview-rail" aria-label="Browse products">
+                  <div class="overview-heading-label">By Product Family</div>
+                  <div class="overview-links" id="overviewFamilyLinks" role="group" aria-label="By Product Family"></div>
+
+                  <div class="overview-heading-label">By Workflow</div>
+                  <div class="overview-links" id="overviewWorkflowLinks" role="group" aria-label="By Workflow"></div>
+
+                </aside>
+
+                <section class="overview-center" aria-label="Featured products">
+                  <div class="ai-band">
+                    <div class="overview-section-title">AI Applications (Top Compact Layer)</div>
+                    <div class="ai-band-grid" id="overviewAiGrid"></div>
+                  </div>
+
+                  <div class="overview-matrix-heading">
+                    <span class="overview-section-title" id="overviewMatrixTitle">CAD / BIM Product Matrix</span>
+                    <span class="overview-active-tag" id="overviewActiveTag" hidden></span>
+                  </div>
+                  <div class="matrix-grid" id="overviewMatrix"></div>
+
+                  <div class="overview-quicklinks">
+                    <a href="#/products">All Products <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+                    <a href="#/pricing">Pricing &amp; Licensing <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+                    <a href="https://www.gstarcad.net/download/">Download Center <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+                  </div>
+                </section>
+
+                <aside class="overview-feature" aria-label="Featured product">
+                  <div class="feature-kicker">FEATURED</div>
+                  <div class="overview-art" id="overviewFeatureArt"></div>
+                  <h3 id="overviewFeatureTitle">GstarCAD 2027 Pro</h3>
+                  <p id="overviewFeatureDesc">Full DWG compatibility. Professional workflows. Buy it once. Own it forever.</p>
+                  <div class="overview-actions">
+                    <a class="mini-btn primary" id="overviewFeatureCta" href="product-detail.html?product=gstarcad-2027">Explore GstarCAD</a>
+                    <a class="mini-btn outline" href="#/trial">Free Trial</a>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-item has-mega" id="industriesItem">
+        <button class="nav-link nav-trigger" id="industriesTrigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="industriesMega">
+          Industries
+          <svg class="icon chev"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="mega mega-compact" id="industriesMega" data-standard-menu="industries"></div>
+      </div>
+
+      <div class="nav-item"><a class="nav-link" href="#/pricing">Pricing</a></div>
+
+      <div class="nav-item has-mega" id="ecosystemItem">
+        <button class="nav-link nav-trigger" id="ecosystemTrigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ecosystemMega">
+          Ecosystem
+          <svg class="icon chev"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="mega mega-compact" id="ecosystemMega" data-standard-menu="ecosystem"></div>
+      </div>
+
+      <div class="nav-item has-mega" id="resourcesItem">
+        <button class="nav-link nav-trigger" id="resourcesTrigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="resourcesMega">
+          Resources
+          <svg class="icon chev"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="mega mega-compact" id="resourcesMega" data-standard-menu="resources"></div>
+      </div>
+
+      <div class="nav-item has-mega" id="aboutItem">
+        <button class="nav-link nav-trigger" id="aboutTrigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="aboutMega">
+          About
+          <svg class="icon chev"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="mega mega-compact" id="aboutMega" data-standard-menu="about"></div>
+      </div>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="lang" type="button">EN ▾</button>
+      <a class="signin" href="#">Sign In</a>
+      <a class="btn btn-primary" href="#">Free Trial</a>
+      <a class="btn btn-store" href="#">Store ↗</a>
+      <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="page-stage">
+  <section class="demo-hero">
+    <div class="container demo-hero-inner">
+      <h1>Serious CAD.<br>Buy it once.<br>Own it forever.</h1>
+      <p>This sample page sits behind the navigation so every dropdown and the two-stage Products menu can be evaluated in context.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var products = {
+    "gstarcad-2027": {
+      name: "GstarCAD 2027",
+      desc: "DWG-native 2D CAD platform for drafting, editing and collaboration.",
+      tag: "Platform",
+      family: "2d-cad",
+      familyLabel: "2D CAD",
+      icon: "grid",
+      hot: true,
+      href: "#"
+    },
+    "gstarcad-mechanical-2027": {
+      name: "GstarCAD Mechanical 2027",
+      desc: "Mechanical drafting, standard parts, annotations and production drawings.",
+      tag: "Mechanical",
+      family: "2d-cad",
+      familyLabel: "2D CAD",
+      icon: "factory",
+      pro: true,
+      href: "#"
+    },
+    "gstarcad-point-cloud-2027": {
+      name: "GstarCAD Point Cloud 2027",
+      desc: "Bring point-cloud data into CAD drafting and as-built documentation.",
+      tag: "Point Cloud",
+      family: "2d-cad",
+      familyLabel: "2D CAD",
+      icon: "layers",
+      pro: true,
+      href: "#"
+    },
+    "gstarcad-cloud": {
+      name: "GstarCAD Cloud",
+      desc: "Cloud-connected drawing access, storage and collaboration.",
+      tag: "Cloud",
+      family: "2d-cad",
+      familyLabel: "2D CAD",
+      icon: "cloud",
+      href: "#"
+    },
+    "gstarbim-2027": {
+      name: "GstarBIM 2027",
+      desc: "BIM modelling and multi-discipline design coordination.",
+      tag: "BIM",
+      family: "3d-bim",
+      familyLabel: "3D & BIM",
+      icon: "building",
+      pro: true,
+      href: "#"
+    },
+    "houseplan-2": {
+      name: "Houseplan 2.0",
+      desc: "Residential floor-plan design and documentation.",
+      tag: "Houseplan",
+      family: "3d-bim",
+      familyLabel: "3D & BIM",
+      icon: "building",
+      href: "#"
+    },
+    "gstar3d-cloud": {
+      name: "Gstar3D Cloud",
+      desc: "Cloud-based 3D model viewing, sharing and collaboration.",
+      tag: "3D Cloud",
+      family: "3d-bim",
+      familyLabel: "3D & BIM",
+      icon: "cube",
+      href: "#"
+    },
+    "dwg-fastview": {
+      name: "DWG FastView",
+      desc: "Fast DWG viewing, editing and markup on desktop and mobile.",
+      tag: "Viewer",
+      family: "viewer-cloud",
+      familyLabel: "Viewer & Cloud Collaboration",
+      icon: "monitor",
+      href: "#"
+    },
+    "dwg-fastview-plus": {
+      name: "DWG FastView Plus",
+      desc: "Extended DWG viewing and collaboration tools for project teams.",
+      tag: "Viewer Plus",
+      family: "viewer-cloud",
+      familyLabel: "Viewer & Cloud Collaboration",
+      icon: "monitor",
+      href: "#"
+    },
+    "3d-fastview": {
+      name: "3D FastView",
+      desc: "Lightweight 3D CAD and BIM model review.",
+      tag: "3D Viewer",
+      family: "viewer-cloud",
+      familyLabel: "Viewer & Cloud Collaboration",
+      icon: "cube",
+      href: "#"
+    },
+    "gstarcad-365": {
+      name: "GstarCAD 365",
+      desc: "Subscription CAD with cloud access and cross-device workflows.",
+      tag: "Subscription",
+      family: "viewer-cloud",
+      familyLabel: "Viewer & Cloud Collaboration",
+      icon: "cloud",
+      pro: true,
+      href: "#"
+    },
+    "gstarrender": {
+      name: "GstarRender",
+      desc: "Turn CAD and BIM models into presentation-ready visuals.",
+      tag: "Rendering",
+      family: "ai",
+      familyLabel: "AI Applications",
+      icon: "image",
+      ai: true,
+      href: "#"
+    }
+  };
+
+  var navigation = {
+    family: {
+      noteTitle: "One family per product",
+      note: "Each product belongs to one product family. Select a family to see its products.",
+      order: ["2d-cad", "3d-bim", "viewer-cloud", "ai"],
+      categories: {
+        "2d-cad": {
+          label: "2D CAD",
+          subtitle: "Core CAD, specialist tools & cloud",
+          icon: "grid",
+          intro: "Core 2D CAD software, professional drafting tools and cloud-connected workflows.",
+          productIds: ["gstarcad-2027", "gstarcad-mechanical-2027", "gstarcad-point-cloud-2027", "gstarcad-cloud"],
+          featured: {
+            title: "GstarCAD 2027",
+            desc: "The main drafting platform, connected to specialist 2D and cloud products.",
+            points: ["Core 2D drafting platform", "DWG compatibility", "Specialist and cloud add-ons"],
+            cta: "Explore GstarCAD 2027",
+            art: "cad"
+          }
+        },
+        "3d-bim": {
+          label: "3D & BIM",
+          subtitle: "BIM, residential design & 3D cloud",
+          icon: "cube",
+          intro: "BIM, residential floor-plan and cloud-based 3D products in one family.",
+          productIds: ["gstarbim-2027", "houseplan-2", "gstar3d-cloud"],
+          featured: {
+            title: "GstarBIM 2027",
+            desc: "Bring multi-discipline coordination into a connected BIM workflow.",
+            points: ["BIM modelling & coordination", "Connected DWG workflows", "Houseplan and 3D Cloud options"],
+            cta: "Explore GstarBIM 2027",
+            art: "bim"
+          }
+        },
+        "viewer-cloud": {
+          label: "Viewer & Cloud Collaboration",
+          subtitle: "DWG, 3D review & cloud access",
+          icon: "cloud",
+          intro: "DWG and 3D viewing, editing and cloud collaboration across devices.",
+          productIds: ["dwg-fastview", "dwg-fastview-plus", "3d-fastview", "gstarcad-365"],
+          featured: {
+            title: "DWG FastView + GstarCAD 365",
+            desc: "Keep field teams and office designers working from the same drawing.",
+            points: ["Desktop, web and mobile viewing", "Markup and collaboration", "Cloud access through GstarCAD 365"],
+            cta: "Explore Viewer & Cloud Collaboration",
+            art: "cloud"
+          }
+        },
+        "ai": {
+          label: "AI Applications",
+          subtitle: "Rendering & visual workflows",
+          icon: "spark",
+          intro: "GstarRender turns CAD and BIM models into presentation-ready visuals.",
+          productIds: ["gstarrender"],
+          featured: {
+            title: "GstarRender",
+            desc: "Move from technical model to presentation-ready visual output.",
+            points: ["CAD and BIM model rendering", "Presentation-ready visuals", "AI Applications product family"],
+            cta: "Explore GstarRender",
+            art: "ai"
+          }
+        }
+      }
+    },
+    workflow: {
+      noteTitle: "Products can be reused",
+      note: "Each product belongs to one product family and may appear in multiple workflows.",
+      order: ["drafting-documentation", "aec-mep", "manufacturing-mechanical", "drawing-review-markup"],
+      categories: {
+        "drafting-documentation": {
+          label: "Drafting & Documentation",
+          subtitle: "Create, access & share drawings",
+          icon: "grid",
+          intro: "Products mapped to drawing creation, editing, storage and cross-device access.",
+          productIds: ["gstarcad-2027", "gstarcad-cloud", "gstarcad-365", "dwg-fastview"],
+          featured: {
+            title: "GstarCAD 2027",
+            desc: "The main drafting anchor across native CAD, cloud access and drawing review.",
+            points: ["Native 2D drafting", "Cloud-connected access", "Mobile and desktop review"],
+            cta: "Explore Drafting & Documentation",
+            art: "cad"
+          }
+        },
+        "aec-mep": {
+          label: "AEC / MEP Design",
+          subtitle: "Building, MEP & AEC coordination",
+          icon: "building",
+          intro: "A coordinated set of tools spanning BIM, CAD, point-cloud and residential design.",
+          productIds: ["gstarbim-2027", "gstarcad-2027", "gstarcad-point-cloud-2027", "houseplan-2", "gstarrender", "gstarcad-365"],
+          featured: {
+            title: "GstarBIM 2027",
+            desc: "Coordinate building and MEP work across BIM and connected CAD products.",
+            points: ["BIM coordination", "Point-cloud as-built context", "Residential and cloud workflows"],
+            cta: "Explore AEC / MEP Design",
+            art: "bim"
+          }
+        },
+        "manufacturing-mechanical": {
+          label: "Manufacturing & Mechanical",
+          subtitle: "Mechanical drafting & production",
+          icon: "factory",
+          intro: "Mechanical drafting and 3D review connected to the GstarCAD platform.",
+          productIds: ["gstarcad-mechanical-2027", "gstarcad-2027", "3d-fastview", "gstarcad-365", "gstar3d-cloud"],
+          featured: {
+            title: "GstarCAD Mechanical 2027",
+            desc: "Mechanical drafting tools connected to the wider GstarCAD and 3D review stack.",
+            points: ["Mechanical drafting", "Production-ready drawings", "3D review and cloud access"],
+            cta: "Explore Manufacturing & Mechanical",
+            art: "cad"
+          }
+        },
+        "drawing-review-markup": {
+          label: "Drawing Review & Markup",
+          subtitle: "Inspect, comment & approve models",
+          icon: "monitor",
+          intro: "View, inspect and annotate DWG, 3D and BIM deliverables.",
+          productIds: ["dwg-fastview", "dwg-fastview-plus", "3d-fastview", "gstarcad-365"],
+          featured: {
+            title: "DWG FastView Plus",
+            desc: "Bring drawing review and markup into a connected desktop, web and mobile flow.",
+            points: ["DWG and 3D viewing", "Markup and review", "Cloud access through GstarCAD 365"],
+            cta: "Explore Drawing Review & Markup",
+            art: "cloud"
+          }
+        }
+      }
+    }
+  };
+
+  var artMap = {
+    cad: '<svg viewBox="0 0 240 86" fill="none"><g stroke="rgba(127,212,245,.65)" stroke-width="1.1"><path d="M20 18h87v48H20zM107 18h48v27h-48zM155 18h65v48h-65zM20 66h87v-27H20zM107 45h48v21h-48z"/><path d="M63 18V8M188 66v11"/></g><path d="M20 18h87v48H20zM107 45h48v21h-48z" stroke="#F26522" stroke-width="1.5"/></svg>',
+    bim: '<svg viewBox="0 0 240 86" fill="none"><g stroke="rgba(127,212,245,.68)" stroke-width="1.2"><path d="m86 14 54 30-54 30-54-30z"/><path d="m86 74 0-30 54-30"/><path d="M140 44v30H86"/></g><g stroke="rgba(255,255,255,.22)"><path d="M22 76h196M32 12v64M208 12v64"/></g></svg>',
+    cloud: '<svg viewBox="0 0 240 86" fill="none"><path d="M177 62H69a27 27 0 0 1-2-54 48 48 0 0 1 93 12 21 21 0 0 1 17 42z" stroke="rgba(127,212,245,.7)" stroke-width="1.4"/><path d="M88 47h64M120 31v32" stroke="#F26522" stroke-width="1.4"/><circle cx="120" cy="47" r="15" stroke="rgba(255,255,255,.45)" stroke-width="1"/></svg>',
+    ai: '<svg viewBox="0 0 240 86" fill="none"><g stroke="rgba(127,212,245,.7)" stroke-width="1.2"><rect x="84" y="23" width="72" height="40" rx="6"/><path d="M108 63v11M132 63v11M96 74h48M84 43H61M156 43h23M120 23V9"/></g><g fill="#F26522"><circle cx="120" cy="9" r="3"/><circle cx="61" cy="43" r="3"/><circle cx="179" cy="43" r="3"/></g><path d="m112 36 5 8 10-15" stroke="#7FD4F5" stroke-width="1.8"/></svg>'
+  };
+
+  var secondaryMenus = {
+    industries: {
+      columns: [
+        {
+          title: "AEC (Architecture, Engineering & Construction)",
+          icon: "building",
+          items: [
+            {name:"Architecture & Building Design", note:"/solution/aec", href:"#/solution/aec"},
+            {name:"MEP & Plant Engineering", href:"#/solution/aec"},
+            {name:"Civil & Infrastructure", href:"#/solution/aec"}
+          ]
+        },
+        {
+          title: "Manufacturing",
+          icon: "factory",
+          items: [
+            {name:"Mechanical & Machinery", note:"/solution/manufacturing", href:"#/solution/manufacturing"},
+            {name:"Electrical & Automation", href:"#/solution/manufacturing"},
+            {name:"Mold, Tooling & Sheet Metal", href:"#/solution/manufacturing"}
+          ]
+        },
+        {
+          title: "Customer Proof",
+          icon: "message",
+          items: [
+            {name:"All Industries Overview", note:"/industries", href:"#/industries"},
+            {name:"Global Customer Case Studies", note:"/cases", href:"#/cases"}
+          ]
+        }
+      ]
+    },
+    ecosystem: {
+      columns: [
+        {
+          title: "Buy Locally (Resellers)",
+          icon: "map",
+          items: [
+            {name:"Find a Reseller", note:"/partner/resellers (Directory + Detail)", href:"#/partner/resellers"},
+            {name:"Become a Reseller", note:"/partner/join", href:"#/partner/join"},
+            {name:"Reseller Portal Login", href:"#/partner/resellers"}
+          ]
+        },
+        {
+          title: "Solution Apps (ISV Partners)",
+          icon: "layers",
+          items: [
+            {name:"Browse Solution Apps", note:"/partner/apps (ISV Marketplace)", href:"#/partner/apps"},
+            {name:"Application Directory", href:"#/partner/apps"},
+            {name:"Become an ISV Partner", href:"#/partner/apps"}
+          ]
+        },
+        {
+          title: "Developers (SDK / API)",
+          icon: "code",
+          items: [
+            {name:"Developer Center", note:"/developer", href:"#/developer"},
+            {name:"APIs & SDKs (GRX/.NET/COM/LISP/Python)", href:"#/developer"},
+            {name:"AutoCAD Plugin Migration Guide", href:"#/developer"}
+          ]
+        }
+      ]
+    },
+    resources: {
+      columns: [
+        {
+          title: "Free Online Tools (DWG FastView Engine)",
+          icon: "monitor",
+          tone: "tool",
+          items: [
+            {name:"PDF to DWG Converter", note:"/tools/pdf-to-dwg", href:"#/tools/pdf-to-dwg", tool:true},
+            {name:"DWG Version Converter", note:"/tools/dwg-converter", href:"#/tools/dwg-converter", tool:true},
+            {name:"Online DWG Viewer", note:"/tools/online-viewer", href:"#/tools/online-viewer", tool:true},
+            {name:"All Free Online Tools", note:"/tools", href:"#/tools", tool:true}
+          ]
+        },
+        {
+          title: "Support & Learning",
+          icon: "book",
+          items: [
+            {name:"Help Center & Documentation", note:"/support", href:"#/support"},
+            {name:"Video Tutorials & User Guides", href:"#/support"},
+            {name:"Training & Certification", href:"#/support"},
+            {name:"Download Center", note:"/download", href:"https://www.gstarcad.net/download/"}
+          ]
+        },
+        {
+          title: "Insights & Proof",
+          icon: "image",
+          items: [
+            {name:"Technical Blog & Release Notes", href:"#/blog"},
+            {name:"FAQ & Licensing Guide", href:"#/support"},
+            {name:"G2 Verified Reviews (&#9733; 4.5 / 5)", href:"#/reviews"}
+          ]
+        }
+      ]
+    },
+    about: {
+      columns: [
+        {
+          title: "Company",
+          icon: "building",
+          items: [
+            {name:"About Gstarsoft", note:"/about", href:"#/about"},
+            {name:"Global Presence", href:"#/about"},
+            {name:"Newsroom & Events", href:"#/news"}
+          ]
+        },
+        {
+          title: "Trust & Compliance",
+          icon: "check",
+          items: [
+            {name:"Customer Stories", href:"#/cases"},
+            {name:"Certifications & Awards", href:"#/about"},
+            {name:"Security & Privacy (GDPR)", href:"#/privacy"}
+          ]
+        },
+        {
+          title: "Contact",
+          icon: "message",
+          items: [
+            {name:"Contact Sales (Enterprise Quote)", href:"#/contact"},
+            {name:"Find a Reseller", href:"#/partner/resellers"},
+            {name:"Partner with Us", href:"#/partner/join"}
+          ]
+        }
+      ]
+    }
+  };
+
+  var productsItem = document.getElementById("productsItem");
+  var productsTrigger = document.getElementById("productsTrigger");
+  var mobileToggle = document.getElementById("mobileToggle");
+  var productsMega = document.getElementById("productsMega");
+  var productsOverview = document.getElementById("productsOverview");
+  var overviewFamilyLinks = document.getElementById("overviewFamilyLinks");
+  var overviewWorkflowLinks = document.getElementById("overviewWorkflowLinks");
+  var overviewAiGrid = document.getElementById("overviewAiGrid");
+  var overviewMatrix = document.getElementById("overviewMatrix");
+  var overviewMatrixTitle = document.getElementById("overviewMatrixTitle");
+  var overviewActiveTag = document.getElementById("overviewActiveTag");
+  var overviewFeatureTitle = document.getElementById("overviewFeatureTitle");
+  var overviewFeatureDesc = document.getElementById("overviewFeatureDesc");
+  var overviewFeatureArt = document.getElementById("overviewFeatureArt");
+  var overviewFeatureCta = document.getElementById("overviewFeatureCta");
+  var protoState = document.getElementById("protoState");
+  var megaNavItems = Array.prototype.slice.call(document.querySelectorAll(".nav-item.has-mega"));
+  var navHoverTimer = null;
+  var overviewHoverTimer = null;
+  var overviewLinks = [];
+
+  var overviewDefaults = {
+    ai: [
+      {name:"AI Design Agent", note:"Concept layouts", icon:"spark", href:"product-detail.html?product=ai-design-agent"},
+      {name:"Image to CAD", note:"Editable DWG", icon:"image", href:"product-detail.html?product=image-to-cad"},
+      {name:"AI Assistant", note:"Drafting help", icon:"message", href:"product-detail.html?product=ai-assistant"},
+      {name:"GstarRender", note:"AI rendering", icon:"image", href:"product-detail.html?product=gstarrender"}
+    ],
+    matrix: [
+      {name:"GstarCAD 2027", desc:"Flagship 2D/3D DWG CAD", href:"product-detail.html?product=gstarcad-2027", productId:"gstarcad-2027"},
+      {name:"GstarCAD Architecture", desc:"Architectural design", href:"product-detail.html?product=gstarcad-architecture"},
+      {name:"GstarCAD Mechanical", desc:"Mechanical drafting", href:"product-detail.html?product=gstarcad-mechanical"},
+      {name:"GstarCAD 3D", desc:"3D parametric modeling", href:"product-detail.html?product=gstarcad-3d"},
+      {name:"GstarBIM", desc:"Collaborative BIM platform", href:"product-detail.html?product=gstarbim"},
+      {name:"DWG FastView & 365", desc:"Cross-device viewer & cloud", href:"product-detail.html?product=dwg-fastview-365"}
+    ],
+    featured: {
+      title: "GstarCAD 2027 Pro",
+      desc: "Full DWG compatibility. Professional workflows. Buy it once. Own it forever.",
+      cta: "Explore GstarCAD",
+      href: "product-detail.html?product=gstarcad-2027",
+      art: "cad"
+    }
+  };
+
+  function icon(name){
+    return '<svg class="icon"><use href="#i-' + name + '"/></svg>';
+  }
+
+  function productHref(productId){
+    var item = products[productId];
+    var detailSlug = productId === "houseplan-2" ? "houseplan-2-0" : productId;
+    return item && item.href && item.href !== "#" ? item.href : "product-detail.html?product=" + encodeURIComponent(detailSlug);
+  }
+
+  function renderStandardMenus(){
+    Array.prototype.slice.call(document.querySelectorAll("[data-standard-menu]")).forEach(function(host){
+      var menu = secondaryMenus[host.getAttribute("data-standard-menu")];
+      if(!menu) return;
+      var html = '<div class="mega-panel menu-panel"><div class="menu-grid">';
+      menu.columns.forEach(function(column){
+        var columnClass = "menu-column" + (column.tone ? " " + column.tone : "");
+        html += '<section class="' + columnClass + '">';
+        html += '<div class="menu-column-head"><span class="menu-column-icon">' + icon(column.icon) + '</span><h3>' + column.title + '</h3></div>';
+        html += '<div class="menu-links">';
+        column.items.forEach(function(item){
+          html += '<a class="menu-link' + (item.tool ? " tool" : "") + '" href="' + item.href + '">' +
+            '<span><strong>' + item.name + '</strong>' + (item.note ? '<small>' + item.note + '</small>' : '') + '</span>' +
+            '<svg class="icon"><use href="#i-arrow"/></svg>' +
+            '</a>';
+        });
+        html += '</div></section>';
+      });
+      html += '</div></div>';
+      host.innerHTML = html;
+    });
+  }
+
+  function matrixCard(item){
+    var productAttr = item.productId ? ' data-product-id="' + item.productId + '"' : "";
+    return '<a class="matrix-card" href="' + item.href + '"' + productAttr + '>' +
+      '<strong>' + item.name + '</strong><small>' + item.desc + '</small>' +
+      '</a>';
+  }
+
+  function renderMatrix(items){
+    overviewMatrix.className = "matrix-grid" + (items.length === 1 ? " single-col" : "");
+    overviewMatrix.innerHTML = items.map(matrixCard).join("");
+  }
+
+  function renderOverviewCategory(modeId, categoryId){
+    var mode = navigation[modeId];
+    if(!mode) return;
+    var category = mode.categories[categoryId];
+    if(!category) return;
+    clearTimeout(overviewHoverTimer);
+
+    overviewLinks.forEach(function(link){
+      var selected = link.getAttribute("data-mode") === modeId && link.getAttribute("data-category") === categoryId;
+      link.setAttribute("aria-pressed", selected ? "true" : "false");
+    });
+
+    var items = category.productIds.map(function(productId){
+      var item = products[productId];
+      return {
+        name: item.name,
+        desc: item.desc,
+        href: productHref(productId),
+        productId: productId
+      };
+    });
+    renderMatrix(items);
+
+    overviewMatrixTitle.textContent = category.label;
+    overviewActiveTag.hidden = false;
+    overviewActiveTag.textContent = items.length + (items.length === 1 ? ' product' : ' products');
+    overviewFeatureTitle.textContent = category.featured.title;
+    overviewFeatureDesc.textContent = category.featured.desc;
+    overviewFeatureArt.innerHTML = artMap[category.featured.art] || "";
+    overviewFeatureCta.textContent = category.featured.cta;
+    overviewFeatureCta.href = productHref(category.productIds[0]);
+
+    productsMega.setAttribute("data-view", "category");
+    productsMega.setAttribute("data-mode", modeId);
+    productsMega.setAttribute("data-category", categoryId);
+    protoState.textContent = category.label;
+  }
+
+  function showOverviewDefault(){
+    clearTimeout(overviewHoverTimer);
+    overviewLinks.forEach(function(link){ link.setAttribute("aria-pressed", "false"); });
+    renderMatrix(overviewDefaults.matrix);
+    overviewMatrixTitle.textContent = "CAD / BIM Product Matrix";
+    overviewActiveTag.hidden = true;
+    overviewActiveTag.textContent = "";
+    overviewFeatureTitle.textContent = overviewDefaults.featured.title;
+    overviewFeatureDesc.textContent = overviewDefaults.featured.desc;
+    overviewFeatureArt.innerHTML = artMap[overviewDefaults.featured.art] || "";
+    overviewFeatureCta.textContent = overviewDefaults.featured.cta;
+    overviewFeatureCta.href = overviewDefaults.featured.href;
+    productsMega.setAttribute("data-view", "default");
+    productsMega.removeAttribute("data-mode");
+    productsMega.removeAttribute("data-category");
+    protoState.textContent = "Products | Overview";
+  }
+
+  function renderProductsOverview(){
+    ["family", "workflow"].forEach(function(modeId){
+      var mode = navigation[modeId];
+      var target = modeId === "family" ? overviewFamilyLinks : overviewWorkflowLinks;
+      target.innerHTML = mode.order.map(function(categoryId){
+        var category = mode.categories[categoryId];
+        var classNames = "overview-link" + (categoryId === "ai" ? " ai" : "");
+        return '<button class="' + classNames + '" type="button" aria-pressed="false" data-mode="' + modeId + '" data-category="' + categoryId + '">' +
+          '<span>' + category.label + '</span>' + icon("arrow") +
+          '</button>';
+      }).join("");
+    });
+
+    overviewAiGrid.innerHTML = overviewDefaults.ai.map(function(item){
+      return '<a class="ai-card" href="' + item.href + '">' +
+        '<span class="product-icon">' + icon(item.icon) + '</span>' +
+        '<span><strong>' + item.name + '</strong><small>' + item.note + '</small></span>' +
+        '</a>';
+    }).join("");
+
+    overviewLinks = Array.prototype.slice.call(productsOverview.querySelectorAll(".overview-link"));
+    overviewLinks.forEach(function(link, index){
+      var modeId = link.getAttribute("data-mode");
+      var categoryId = link.getAttribute("data-category");
+      link.addEventListener("mouseenter", function(){
+        if(window.innerWidth <= 991) return;
+        clearTimeout(overviewHoverTimer);
+        overviewHoverTimer = setTimeout(function(){
+          renderOverviewCategory(modeId, categoryId);
+        }, 55);
+      });
+      link.addEventListener("click", function(){
+        renderOverviewCategory(modeId, categoryId);
+      });
+      link.addEventListener("focus", function(){
+        renderOverviewCategory(modeId, categoryId);
+      });
+      link.addEventListener("keydown", function(event){
+        var keys = ["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft"];
+        if(keys.indexOf(event.key) === -1) return;
+        event.preventDefault();
+        var direction = (event.key === "ArrowDown" || event.key === "ArrowRight") ? 1 : -1;
+        var next = (index + direction + overviewLinks.length) % overviewLinks.length;
+        overviewLinks[next].focus();
+      });
+    });
+
+    showOverviewDefault();
+  }
+
+  function setNavItemOpen(item, open){
+    item.classList.toggle("open", open);
+    var trigger = item.querySelector(".nav-trigger");
+    if(trigger) trigger.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function closeAllMegaMenus(except){
+    megaNavItems.forEach(function(item){
+      if(item !== except) setNavItemOpen(item, false);
+    });
+  }
+
+  function openMegaMenu(item){
+    closeAllMegaMenus(item);
+    setNavItemOpen(item, true);
+    if(item === productsItem){
+      showOverviewDefault();
+    }else{
+      var trigger = item.querySelector(".nav-trigger");
+      if(trigger) protoState.textContent = trigger.textContent.trim();
+    }
+  }
+
+  function focusFirstMenuControl(item){
+    var candidates = Array.prototype.slice.call(item.querySelectorAll(".mega button, .mega a"));
+    var first = candidates.filter(function(el){ return !el.closest("[hidden]"); })[0];
+    if(first) first.focus();
+  }
+
+  megaNavItems.forEach(function(item){
+    var trigger = item.querySelector(".nav-trigger");
+    item.addEventListener("mouseenter", function(){
+      if(window.innerWidth <= 991) return;
+      clearTimeout(navHoverTimer);
+      navHoverTimer = setTimeout(function(){
+        if(!item.classList.contains("open")) openMegaMenu(item);
+      }, 70);
+    });
+    item.addEventListener("mouseleave", function(){
+      clearTimeout(navHoverTimer);
+    });
+    trigger.addEventListener("click", function(event){
+      event.preventDefault();
+      clearTimeout(navHoverTimer);
+      if(item.classList.contains("open")){
+        setNavItemOpen(item, false);
+      }else{
+        openMegaMenu(item);
+      }
+    });
+    trigger.addEventListener("keydown", function(event){
+      if(event.key !== "ArrowDown") return;
+      event.preventDefault();
+      openMegaMenu(item);
+      var mega = item.querySelector(".mega");
+      if(mega) void mega.offsetWidth;
+      focusFirstMenuControl(item);
+    });
+  });
+
+  if(mobileToggle){
+    mobileToggle.addEventListener("click", function(){
+      var open = document.body.classList.toggle("nav-open");
+      mobileToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      var use = mobileToggle.querySelector("use");
+      if(use) use.setAttribute("href", open ? "#i-close" : "#i-menu");
+      if(!open) closeAllMegaMenus();
+    });
+  }
+
+  document.addEventListener("click", function(event){
+    if(window.innerWidth <= 991) return;
+    if(!event.target.closest("#siteHeader")){
+      closeAllMegaMenus();
+      return;
+    }
+    if(event.target.closest(".mega a")){
+      setTimeout(function(){ closeAllMegaMenus(); }, 0);
+    }
+    if(event.target.closest(".nav-item:not(.has-mega) .nav-link")){
+      closeAllMegaMenus();
+    }
+  });
+
+  document.addEventListener("keydown", function(event){
+    if(event.key !== "Escape") return;
+    var openItem = megaNavItems.filter(function(item){ return item.classList.contains("open"); })[0];
+    closeAllMegaMenus();
+    document.body.classList.remove("nav-open");
+    if(mobileToggle){
+      mobileToggle.setAttribute("aria-expanded", "false");
+      var use = mobileToggle.querySelector("use");
+      if(use) use.setAttribute("href", "#i-menu");
+    }
+    if(openItem){
+      var trigger = openItem.querySelector(".nav-trigger");
+      if(trigger) trigger.focus();
+    }
+  });
+
+  var wasMobile = window.innerWidth <= 991;
+  window.addEventListener("resize", function(){
+    var isMobile = window.innerWidth <= 991;
+    if(isMobile === wasMobile) return;
+    wasMobile = isMobile;
+    clearTimeout(navHoverTimer);
+    closeAllMegaMenus();
+    document.body.classList.remove("nav-open");
+    if(mobileToggle){
+      mobileToggle.setAttribute("aria-expanded", "false");
+      var use = mobileToggle.querySelector("use");
+      if(use) use.setAttribute("href", "#i-menu");
+    }
+    if(!isMobile) openMegaMenu(productsItem);
+  });
+
+  renderStandardMenus();
+  renderProductsOverview();
+  if(window.innerWidth <= 991){
+    closeAllMegaMenus();
+  }else{
+    openMegaMenu(productsItem);
+  }
+})();
+</script>
+</body>
+</html>
