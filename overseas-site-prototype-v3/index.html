@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gstarsoft Overseas Website Prototype V3</title>
+<meta name="description" content="Interactive overseas website prototype based on the revised OS v3 wireframe.">
+<link rel="stylesheet" href="assets/prototype.css">
+</head>
+<body data-screen="os02">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7L12 3z"/><path d="M19 14l.7 1.9L21.6 17l-1.9.7L19 19.6l-.7-1.9L16.4 17l1.9-.7L19 14z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 21h20M4 21V9l6 4V9l6 4V9l4 3v9"/><path d="M8 17h.01M12 17h.01M16 17h.01"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H6a4 4 0 0 1-.3-8 7 7 0 0 1 13.6 1.8A3.2 3.2 0 0 1 17.5 19z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1L12 2z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6z"/><path d="M9 3v15M15 6v15"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-.8.6-1.7 1.2-1.7 2.2"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7h-5V2"/><path d="M20 7a9 9 0 1 0 2 8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+</svg>
+
+<div class="proto-bar">
+  <div class="proto-inner">
+    <span class="proto-kicker">OVERSEAS WEBSITE PROTOTYPE · V3</span>
+    <label class="proto-page">
+      <span>页面</span>
+      <select class="proto-select" id="screenPicker" aria-label="Choose prototype screen">
+        <optgroup label="官网核心页面">
+          <option value="os01">OS-01 · 全局导航与信息架构</option>
+          <option value="os02">OS-02 · 英文站首页</option>
+          <option value="os03">OS-03 · Products &amp; Downloads</option>
+          <option value="os04">OS-04 · Download Center</option>
+          <option value="os05">OS-05 · 产品专题页</option>
+          <option value="os06">OS-06 · Pricing</option>
+        </optgroup>
+        <optgroup label="Store 与合作伙伴">
+          <option value="os07">OS-07 · Store 商品目录</option>
+          <option value="os08">OS-08 · Store 商品详情 / 报价</option>
+          <option value="os09">OS-09 · Find a Reseller</option>
+          <option value="os10">OS-10 · Solution Apps + Developers</option>
+          <option value="os14">OS-14 · Partners Overview</option>
+          <option value="os15">OS-15 · Become a Partner</option>
+        </optgroup>
+        <optgroup label="行业与移动端">
+          <option value="os11">OS-11 · 移动端导航与首页</option>
+          <option value="os12">OS-12 · Industries &amp; Customers</option>
+          <option value="os13">OS-13 · Architecture</option>
+        </optgroup>
+      </select>
+    </label>
+    <span class="proto-flag">V3 修订版</span>
+    <span class="proto-note">点击下拉菜单、卡片与按钮可交互</span>
+  </div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#os02" data-go="os02" aria-label="Gstarsoft home">
+      <span class="brand-mark">G</span>
+      <span class="brand-copy"><strong>Gstarsoft</strong><span>GLOBAL</span></span>
+    </a>
+    <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+      <div class="nav-item">
+        <button class="nav-trigger" type="button" data-menu="products" aria-expanded="false">
+          Products &amp; Downloads <svg class="icon chev"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-trigger" type="button" data-menu="industries" aria-expanded="false">
+          Industries &amp; Customers <svg class="icon chev"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-trigger" type="button" data-menu="partners" aria-expanded="false">
+          Partners <svg class="icon chev"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-trigger" type="button" data-menu="support" aria-expanded="false">
+          Support <svg class="icon chev"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-trigger" type="button" data-menu="about" aria-expanded="false">
+          About <svg class="icon chev"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <button class="lang-btn" id="langButton" type="button">EN ▾</button>
+      <button class="btn btn-ghost" type="button" data-go="os04">Free Trial</button>
+      <button class="btn btn-store" type="button" data-go="os07">Store ↗</button>
+      <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mega-host" id="megaHost" aria-hidden="true">
+    <section class="mega-panel" data-menu-panel="products">
+      <div class="mega-products">
+        <aside class="mega-side">
+          <div class="mega-label">Find what you need</div>
+          <div class="intent-list">
+            <button class="intent-link" type="button" data-go="os03">I need 2D drafting</button>
+            <button class="intent-link" type="button" data-go="os03">I need 3D design</button>
+            <button class="intent-link" type="button" data-go="os03">I need BIM</button>
+            <button class="intent-link" type="button" data-go="os03">I just need to view drawings</button>
+            <button class="intent-link" type="button" data-go="os03">I need team collaboration</button>
+          </div>
+          <div class="selector-callout">
+            <strong>Product Selector</strong>
+            <span>3 questions → recommended setup</span>
+          </div>
+        </aside>
+        <div class="mega-main">
+          <div class="ai-band">
+            <div class="ai-band-head">
+              <span class="ai-band-title"><svg class="icon icon-sm"><use href="#i-spark"/></svg> AI Applications</span>
+              <div class="segmented" aria-label="AI display mode">
+                <button type="button" data-ai-mode="single" aria-pressed="true">Single</button>
+                <button type="button" data-ai-mode="full" aria-pressed="false">Full matrix</button>
+              </div>
+            </div>
+            <div class="ai-single">
+              <div>
+                <strong style="font-size:11px;color:#81310E">GstarRender</strong>
+                <div style="margin-top:2px;color:#9D684A;font-size:9px">AI rendering for designers</div>
+              </div>
+              <span class="tag orange" style="margin-left:auto">NEW</span>
+            </div>
+            <div class="ai-full">
+              <button class="ai-tile" type="button" data-go="os05">
+                <span class="ai-tile-icon"><svg class="icon icon-sm"><use href="#i-spark"/></svg></span>
+                <span><strong>AI Design Agent</strong><span>Intent-aware drafting</span></span>
+              </button>
+              <button class="ai-tile" type="button" data-go="os05">
+                <span class="ai-tile-icon"><svg class="icon icon-sm"><use href="#i-grid"/></svg></span>
+                <span><strong>AI Pic2CAD</strong><span>Image / PDF → CAD</span></span>
+              </button>
+              <button class="ai-tile" type="button" data-go="os05">
+                <span class="ai-tile-icon"><svg class="icon icon-sm"><use href="#i-star"/></svg></span>
+                <span><strong>GstarRender</strong><span>AI rendering in minutes</span></span>
+              </button>
+            </div>
+          </div>
+          <div class="product-groups">
+            <div>
+              <div class="group-title">2D / 3D / BIM</div>
+              <div class="mega-link-list">
+                <button class="mega-product-link" type="button" data-go="os05"><span><strong>GstarCAD 2027</strong><small>2D platform · Windows · Linux · macOS</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="mega-product-link" type="button" data-go="os03"><span><strong>GstarCAD Cloud</strong><small>Cloud drawing access</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="mega-product-link" type="button" data-go="os03"><span><strong>GstarCAD 3D</strong><small>3D modelling</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="mega-product-link" type="button" data-go="os03"><span><strong>3D Cloud</strong><small>Cloud model review</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="mega-product-link" type="button" data-go="os03"><span><strong>GstarBIM</strong><small>BIM coordination</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+              </div>
+            </div>
+            <div>
+              <div class="group-title">Viewer &amp; Collaboration</div>
+              <div class="mega-link-list">
+                <button class="mega-product-link" type="button" data-go="os03"><span><strong>DWG FastView ↗</strong><small>100M users · mobile and web</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="mega-product-link" type="button" data-go="os03"><span><strong>GstarCAD 365</strong><small>Cross-device CAD</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="mega-product-link" type="button" data-go="os03"><span><strong>Viewer Enterprise SDK</strong><small>Embed viewing and collaboration</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+              </div>
+            </div>
+            <div>
+              <div class="group-title">Industry Products</div>
+              <div class="mega-link-list">
+                <button class="mega-product-link" type="button" data-go="os03"><span><strong>GstarCAD Mechanical</strong><small>Manufacturing drafting</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="mega-product-link" type="button" data-go="os03"><span><strong>GstarCAD Architecture</strong><small>Architectural drafting</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="mega-product-link" type="button" data-go="os03"><span><strong>MEP / Electrical</strong><small>Building systems</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="mega-product-link" type="button" data-go="os03"><span><strong>Point Cloud</strong><small>Scan to CAD workflow</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="mega-feature">
+          <div class="eyebrow">Featured</div>
+          <div class="mega-feature-art">
+            <svg viewBox="0 0 220 90" width="100%" height="100%" fill="none" aria-hidden="true">
+              <g stroke="rgba(127,212,245,.6)" stroke-width="1.2"><path d="M22 20h78v50H22zM100 20h42v26h-42zM142 20h54v50h-54zM22 70h78V46H22zM100 46h42v24h-42z"/></g>
+              <path d="M22 20h78v50H22zM100 46h42v24h-42z" stroke="#F26522" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <h3>GstarCAD 2027</h3>
+          <p>New release. Perpetual licence. Buy once, own it forever.</p>
+          <div class="feature-actions">
+            <button class="btn btn-primary btn-sm" type="button" data-go="os05">Explore</button>
+            <button class="btn btn-outline-light btn-sm" type="button" data-go="os04">Free Trial</button>
+          </div>
+        </aside>
+        <div class="mega-foot">
+          <a href="#os04" data-go="os04">↓ Download Center</a>
+          <a href="#os03" data-go="os03">All Products →</a>
+          <a href="#os06" data-go="os06">Pricing</a>
+          <a href="#os03" data-go="os03">Platform Support</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mega-panel" data-menu-panel="industries">
+      <div class="menu-columns">
+        <div class="menu-column">
+          <div class="menu-column-head"><span class="menu-column-icon"><svg class="icon"><use href="#i-building"/></svg></span><h3>AEC (Architecture, Engineering &amp; Construction)</h3></div>
+          <div class="menu-links">
+            <button class="menu-link" type="button" data-go="os13"><span><strong>Architecture</strong><small>Coordinate plans and BIM models</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="menu-link" type="button" data-go="os12"><span><strong>Infrastructure</strong><small>Manage revisions across project teams</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="menu-link" type="button" data-go="os12"><span><strong>MEP</strong><small>Coordinate building systems</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="menu-link" type="button" data-go="os12"><span><strong>Surveying</strong><small>Turn survey data into drawings</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="menu-column">
+          <div class="menu-column-head"><span class="menu-column-icon"><svg class="icon"><use href="#i-factory"/></svg></span><h3>Manufacturing</h3></div>
+          <div class="menu-links">
+            <button class="menu-link" type="button" data-go="os12"><span><strong>Mechanical</strong><small>Standardize mechanical drawings</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="menu-link" type="button" data-go="os12"><span><strong>Electrical</strong><small>Keep schematics consistent</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="menu-link" type="button" data-go="os12"><span><strong>Mold</strong><small>Review design changes</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="menu-column">
+          <div class="menu-column-head"><span class="menu-column-icon"><svg class="icon"><use href="#i-users"/></svg></span><h3>Customers</h3></div>
+          <div class="menu-links">
+            <button class="menu-link" type="button" data-go="os12"><span><strong>All customer stories</strong><small>Filter by industry, product and region</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="menu-link" type="button" data-go="os12"><span><strong>Korea · TopenTech</strong><small>Regional customer story</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="menu-link" type="button" data-go="os12"><span><strong>Europe · LATAM · SEA</strong><small>View regional proof</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mega-panel" data-menu-panel="partners">
+      <div class="menu-columns four-col">
+        <div class="menu-column">
+          <div class="menu-column-head"><span class="menu-column-icon"><svg class="icon"><use href="#i-pin"/></svg></span><h3>Find a Reseller</h3></div>
+          <div class="menu-links"><button class="menu-link" type="button" data-go="os09"><span><strong>Buy locally</strong><small>Buy &amp; get local support</small></span><svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        </div>
+        <div class="menu-column">
+          <div class="menu-column-head"><span class="menu-column-icon"><svg class="icon"><use href="#i-layers"/></svg></span><h3>Solution Apps</h3></div>
+          <div class="menu-links"><button class="menu-link" type="button" data-go="os10"><span><strong>Extend GstarCAD</strong><small>Apps built by ISV partners</small></span><svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        </div>
+        <div class="menu-column">
+          <div class="menu-column-head"><span class="menu-column-icon"><svg class="icon"><use href="#i-code"/></svg></span><h3>Developers</h3></div>
+          <div class="menu-links"><button class="menu-link" type="button" data-go="os10"><span><strong>APIs &amp; SDK docs</strong><small>GRX · .NET · COM · LISP · Python</small></span><svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        </div>
+        <div class="menu-column">
+          <div class="menu-column-head"><span class="menu-column-icon"><svg class="icon"><use href="#i-users"/></svg></span><h3>Become a Partner</h3></div>
+          <div class="menu-links"><button class="menu-link" type="button" data-go="os15"><span><strong>Join the network</strong><small>Reseller or solution partner</small></span><svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mega-panel" data-menu-panel="support">
+      <div class="menu-columns">
+        <div class="menu-column">
+          <div class="menu-column-head"><span class="menu-column-icon"><svg class="icon"><use href="#i-help"/></svg></span><h3>Support &amp; Learning</h3></div>
+          <div class="menu-links">
+            <button class="menu-link" type="button" data-go="os04"><span><strong>Help Docs &amp; Installation</strong><small>Guides, requirements and activation</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="menu-link" type="button" data-go="os10"><span><strong>Video Tutorials</strong><small>Short workflow guides</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="menu-link" type="button" data-go="os04"><span><strong>Knowledge Hub</strong><small>Licensing and troubleshooting</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="menu-column tool">
+          <div class="menu-column-head"><span class="menu-column-icon"><svg class="icon"><use href="#i-monitor"/></svg></span><h3>Free Online Tools</h3></div>
+          <div class="menu-links">
+            <button class="menu-link tool" type="button" data-go="os03"><span><strong>PDF to DWG Converter</strong><small>No install · browser-based</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="menu-link tool" type="button" data-go="os03"><span><strong>DWG Version Converter</strong><small>Save to an older release</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="menu-link tool" type="button" data-go="os03"><span><strong>Online DWG Viewer</strong><small>Open and inspect drawings</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="menu-column">
+          <div class="menu-column-head"><span class="menu-column-icon"><svg class="icon"><use href="#i-mail"/></svg></span><h3>Contact Support</h3></div>
+          <div class="menu-links">
+            <button class="menu-link" type="button" data-go="os09"><span><strong>Local partner support</strong><small>Find help in your region</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="menu-link" type="button" data-go="os15"><span><strong>Contact Gstarsoft</strong><small>Sales, licensing and deployment</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mega-panel" data-menu-panel="about">
+      <div class="menu-columns">
+        <div class="menu-column">
+          <div class="menu-column-head"><span class="menu-column-icon"><svg class="icon"><use href="#i-building"/></svg></span><h3>Company</h3></div>
+          <div class="menu-links">
+            <button class="menu-link" type="button" data-go="os02"><span><strong>About Gstarsoft</strong><small>Who we are and what we build</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="menu-link" type="button" data-go="os02"><span><strong>News</strong><small>Releases and company updates</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="menu-link" type="button" data-go="os15"><span><strong>Careers</strong><small>Join Gstarsoft</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="menu-column">
+          <div class="menu-column-head"><span class="menu-column-icon"><svg class="icon"><use href="#i-globe"/></svg></span><h3>Global Presence</h3></div>
+          <div class="menu-links">
+            <button class="menu-link" type="button" data-go="os09"><span><strong>Regional partners</strong><small>Europe · APAC · LATAM · MEA</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="menu-link" type="button" data-go="os14"><span><strong>Partner network</strong><small>Resellers, ISVs and developers</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="menu-column">
+          <div class="menu-column-head"><span class="menu-column-icon"><svg class="icon"><use href="#i-mail"/></svg></span><h3>Contact</h3></div>
+          <div class="menu-links">
+            <button class="menu-link" type="button" data-go="os09"><span><strong>Find a Reseller</strong><small>Local buying and support</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="menu-link" type="button" data-go="os15"><span><strong>Contact Sales</strong><small>Enterprise and team enquiry</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</header>
+
+<div class="lang-popover" id="langPopover" hidden>
+  <button type="button" data-lang="EN">English <span>✓</span></button>
+  <button type="button" data-lang="ES">Español (España)</button>
+  <button type="button" data-lang="LATAM">Español (LATAM)</button>
+  <button type="button" data-lang="PT-BR">Português (Brasil)</button>
+  <button type="button" data-lang="VI">Tiếng Việt</button>
+  <button type="button" data-lang="KR">한국어</button>
+  <button type="button" data-lang="TR">Türkçe</button>
+</div>
+
+<aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+  <div id="mobileMenuMount"></div>
+  <div style="padding:16px 4px;display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn btn-primary" type="button" data-go="os04">Free Trial</button>
+    <button class="btn btn-store" type="button" data-go="os07">Store ↗</button>
+    <button class="btn btn-ghost" type="button" data-go="os09">Find a Reseller</button>
+  </div>
+</aside>
+
+<main id="app">
+  <section class="screen" id="screen-os01" data-screen="os01" hidden>
+    <div class="page-hero light">
+      <div class="container">
+        <div class="eyebrow">OS-01 · Global navigation &amp; information architecture</div>
+        <h1>One navigation model for products, partners and support.</h1>
+        <p>Five top-level menus, Store as a persistent primary CTA, product intent entry points and a clear split between reseller, solution apps and developer roles.</p>
+        <div class="page-actions">
+          <button class="btn btn-primary" type="button" data-open-menu="products">Open Products &amp; Downloads menu</button>
+          <button class="btn btn-secondary" type="button" data-go="os03">Browse Products page</button>
+        </div>
+      </div>
+    </div>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <div class="eyebrow">Navigation map</div>
+            <h2>Five decisions, one consistent menu system.</h2>
+            <p>The overseas navigation keeps product discovery, local buying support, developer resources and free tools distinct. Store remains outside the content navigation.</p>
+          </div>
+        </div>
+        <div class="nav-map-grid">
+          <article class="nav-map-card">
+            <h3>Products &amp; Downloads</h3>
+            <ul><li>Intent shortcuts</li><li>Product Selector</li><li>AI Applications pinned</li><li>CAD / BIM / Viewer / Industry</li><li>Download, Pricing, Support</li></ul>
+          </article>
+          <article class="nav-map-card">
+            <h3>Industries &amp; Customers</h3>
+            <ul><li>AEC: Architecture, Infrastructure, MEP, Surveying</li><li>Manufacturing: Mechanical, Electrical, Mold</li><li>All customer stories</li></ul>
+          </article>
+          <article class="nav-map-card">
+            <h3>Partners</h3>
+            <ul><li>Find a Reseller</li><li>Solution Apps</li><li>Developers</li><li>Become a Partner</li></ul>
+          </article>
+          <article class="nav-map-card">
+            <h3>Support</h3>
+            <ul><li>Help Docs &amp; Installation</li><li>Video Tutorials</li><li>Free Online Tools</li><li>Knowledge Hub</li><li>Contact Support</li></ul>
+          </article>
+          <article class="nav-map-card">
+            <h3>About</h3>
+            <ul><li>Company</li><li>Global Presence</li><li>News</li><li>Careers</li><li>Contact</li></ul>
+          </article>
+        </div>
+        <div class="principles-strip">
+          <div class="principle"><b>AI pinned, not dominant</b><span>Single GstarRender entry by default; full matrix stays one click away.</span></div>
+          <div class="principle"><b>Store CTA above Free Trial</b><span>Orange Store button signals self-service purchase as the primary overseas path.</span></div>
+          <div class="principle"><b>Partners split by role</b><span>Resellers, ISVs, developers and applicants never share the same destination.</span></div>
+          <div class="principle"><b>Product-first language</b><span>No domestic-only narratives; global platform, licence and support facts.</span></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="screen" id="screen-os02" data-screen="os02">
+    <section class="home-hero">
+      <div class="container home-hero-inner">
+        <div>
+          <div class="eyebrow">Professional DWG CAD</div>
+          <h1>Professional DWG CAD. Buy it once. <em>Own it forever.</em></h1>
+          <p class="home-hero-lead">Full DWG read/write compatibility, familiar commands and shortcuts, and a perpetual licence option. Built for engineering teams who want performance without a permanent subscription.</p>
+          <div class="home-hero-actions">
+            <button class="btn btn-store btn-lg" type="button" data-go="os04">Download Free Trial</button>
+            <button class="btn btn-white btn-lg" type="button" data-go="os06">See Pricing</button>
+            <button class="btn btn-outline-light btn-lg" type="button" data-go="os09">Find a Reseller</button>
+          </div>
+          <div class="hero-note"><strong>30-day full-feature trial</strong> · No credit card · No registration required to download</div>
+          <div class="hero-proof-inline">
+            <span><svg class="icon"><use href="#i-monitor"/></svg>Windows · Linux · macOS</span>
+            <span><svg class="icon"><use href="#i-lock"/></svg>Perpetual &amp; subscription</span>
+            <span><svg class="icon"><use href="#i-shield"/></svg>Native DWG</span>
+          </div>
+        </div>
+        <div class="cad-mock" aria-label="GstarCAD interface preview">
+          <div class="cad-bar">
+            <span class="cad-dots"><i></i><i></i><i></i></span>
+            <span class="cad-file">office-tower-plan.dwg</span>
+            <span class="cad-status">DWG 2018 | 1:100</span>
+          </div>
+          <div class="cad-main">
+            <div class="cad-tools"><i class="active"></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="cad-canvas">
+              <div class="plan-art">
+                <svg viewBox="0 0 560 300" fill="none" aria-hidden="true">
+                  <g stroke="rgba(153,188,232,.75)" stroke-width="1.4">
+                    <path d="M44 38h190v122H44zM234 38h132v72H234zM366 38h148v122H366zM44 160h190v106H44zM234 110h132v156H234zM366 160h148v106H366z"/>
+                    <path d="M104 38V19M104 160h-34M440 38V19M440 266h34M300 126v26M366 126h-40M474 188v40"/>
+                    <circle cx="300" cy="207" r="27"/><path d="M273 207h-19M327 207h20M300 180v-18M300 234v19"/>
+                    <path d="M384 205h38v34h-38zM422 222h22"/>
+                  </g>
+                  <g stroke="#F26522" stroke-width="2"><path d="M44 38h190v122H44zM234 110h132v156H234z"/></g>
+                  <g fill="#7FD4F5"><rect x="40" y="34" width="8" height="8"/><rect x="230" y="34" width="8" height="8"/><rect x="40" y="156" width="8" height="8"/><rect x="230" y="156" width="8" height="8"/><rect x="230" y="262" width="8" height="8"/><rect x="362" y="262" width="8" height="8"/></g>
+                  <g fill="rgba(176,201,245,.9)" font-family="Consolas,monospace" font-size="10"><text x="105" y="31">8400</text><text x="466" y="31">3600</text><text x="10" y="143">4600</text><text x="286" y="250">R27</text></g>
+                </svg>
+              </div>
+            </div>
+            <div class="cad-props">
+              <b>LAYERS</b>
+              <div class="prop-row"><span>WALL</span><span>ON</span></div>
+              <div class="prop-row"><span>DOORS</span><span>ON</span></div>
+              <div class="prop-row"><span>DIMENSIONS</span><span>ON</span></div>
+              <div class="prop-row"><span>TEXT</span><span>ON</span></div>
+              <b style="margin-top:17px">PROPERTIES</b>
+              <div class="prop-row"><span>Color</span><span>BYLAYER</span></div>
+              <div class="prop-row"><span>Scale</span><span>1:100</span></div>
+              <div class="prop-row"><span>Lineweight</span><span>0.25</span></div>
+            </div>
+          </div>
+          <div class="cad-command"><b>Command:</b>&nbsp; _DIMLINEAR Specify first extension line origin</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-bar">
+      <div class="trust-inner container">
+        <div class="trust-metrics">
+          <div class="trust-item"><span class="stars">★★★★★</span><strong>G2 4.5</strong><span>300+ reviews</span></div>
+          <div class="trust-item"><svg class="icon icon-sm"><use href="#i-star"/></svg>Capterra</div>
+          <div class="trust-item"><svg class="icon icon-sm"><use href="#i-shield"/></svg>GS Certification (Korea)</div>
+          <div class="trust-item"><svg class="icon icon-sm"><use href="#i-check"/></svg>30-day full-feature trial</div>
+        </div>
+        <div class="trust-quote"><strong>“We moved the drafting team without rebuilding our drawing standards.”</strong> — CAD Manager, AEC firm · 120 seats</div>
+      </div>
+    </div>
+
+    <section class="section soft">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <div class="eyebrow">Product portfolio</div>
+            <h2>AI applications first. CAD, BIM and viewing under one roof.</h2>
+            <p>Start with the AI layer, then move into the drafting platform, BIM workflow or lightweight viewing tools.</p>
+          </div>
+          <button class="text-link" type="button" data-go="os03">All products <svg class="icon icon-sm"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="ai-showcase">
+          <div class="ai-showcase-main">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <div>
+                <span class="tag orange">AI Applications · pinned</span>
+                <h3 style="margin-top:10px">GstarRender</h3>
+                <p>AI rendering for designers. Turn CAD and BIM models into presentation-ready visuals.</p>
+              </div>
+              <div class="segmented" aria-label="AI display mode">
+                <button type="button" data-ai-mode="single" aria-pressed="true">Single</button>
+                <button type="button" data-ai-mode="full" aria-pressed="false">Full matrix</button>
+              </div>
+            </div>
+            <div class="ai-full" style="margin-top:16px">
+              <div class="ai-showcase-card"><b>AI Design Agent</b><span>Intent-aware drafting and concept layouts.</span></div>
+              <div class="ai-showcase-card"><b>AI Pic2CAD</b><span>Turn images and PDFs into editable CAD.</span></div>
+              <div class="ai-showcase-card"><b>GstarRender</b><span>AI rendering in minutes.</span></div>
+            </div>
+            <div class="page-actions"><button class="btn btn-primary" type="button" data-go="os05">Explore Gstar AI</button></div>
+          </div>
+          <div class="product-strip">
+            <button class="product-line" type="button" data-go="os05"><span class="product-line-copy"><h3>GstarCAD 2027</h3><p>Professional DWG CAD · Windows · Linux · macOS</p></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="product-line" type="button" data-go="os03"><span class="product-line-copy"><h3>GstarCAD 3D &amp; GstarBIM</h3><p>3D modelling and multi-discipline BIM coordination</p></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="product-line" type="button" data-go="os03"><span class="product-line-copy"><h3>DWG FastView ↗</h3><p>100M users · drawing viewing and review</p></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="product-line" type="button" data-go="os03"><span class="product-line-copy"><h3>GstarCAD 365</h3><p>Cloud CAD and cross-device collaboration</p></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <div class="eyebrow">Free online tools</div>
+            <h2>Useful tools, no registration, no install.</h2>
+            <p>Quick utilities built for real drawing tasks and high-intent search queries.</p>
+          </div>
+          <button class="text-link" type="button" data-go="os03">All online tools <svg class="icon icon-sm"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="tools-grid">
+          <button class="tool-card" type="button" data-go="os03"><span class="tool-icon"><svg class="icon"><use href="#i-file"/></svg></span><h3>PDF → DWG</h3><p>Convert vector PDF drawings into editable DWG files in the browser.</p><span class="tool-meta">Open converter →</span></button>
+          <button class="tool-card" type="button" data-go="os03"><span class="tool-icon"><svg class="icon"><use href="#i-refresh"/></svg></span><h3>DWG Version Converter</h3><p>Save a drawing to an older DWG release without installing CAD.</p><span class="tool-meta">Convert version →</span></button>
+          <button class="tool-card" type="button" data-go="os03"><span class="tool-icon"><svg class="icon"><use href="#i-monitor"/></svg></span><h3>Online DWG Viewer</h3><p>Open, inspect and share a drawing from any modern browser.</p><span class="tool-meta">Open viewer →</span></button>
+          <button class="tool-card" type="button" data-go="os03"><span class="tool-icon"><svg class="icon"><use href="#i-file"/></svg></span><h3>DWG → PDF</h3><p>Publish clear, shareable PDF output from DWG project files.</p><span class="tool-meta">Export PDF →</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <div class="eyebrow">Solutions by industry</div>
+            <h2>Start from the work you need to deliver.</h2>
+            <p>Choose an industry path, then move into the relevant workflow, products and local implementation options.</p>
+          </div>
+          <button class="text-link" type="button" data-go="os12">Industries &amp; customers <svg class="icon icon-sm"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="industry-stack">
+          <article class="industry-panel">
+            <span class="tag">AEC</span>
+            <h3 style="margin-top:12px">Architecture, Engineering &amp; Construction</h3>
+            <p>Keep plans, BIM models, revisions and project review connected across design and delivery teams.</p>
+            <div class="industry-links">
+              <button class="industry-chip" type="button" data-go="os13">Architecture</button>
+              <button class="industry-chip" type="button" data-go="os12">Infrastructure</button>
+              <button class="industry-chip" type="button" data-go="os12">MEP</button>
+              <button class="industry-chip" type="button" data-go="os12">Surveying</button>
+            </div>
+          </article>
+          <article class="industry-panel">
+            <span class="tag gray">Manufacturing</span>
+            <h3 style="margin-top:12px">Mechanical, Electrical &amp; Mold</h3>
+            <p>Standardize production drawings, keep schematics consistent and review design changes before tooling.</p>
+            <div class="industry-links">
+              <button class="industry-chip" type="button" data-go="os12">Mechanical</button>
+              <button class="industry-chip" type="button" data-go="os12">Electrical</button>
+              <button class="industry-chip" type="button" data-go="os12">Mold</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <div class="eyebrow">Customer stories</div>
+            <h2>Named teams. Specific outcomes. Local context.</h2>
+            <p>Customer proof focuses on overseas project context instead of anonymous testimonial tiles.</p>
+          </div>
+          <button class="text-link" type="button" data-go="os12">All customer stories <svg class="icon icon-sm"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="story-grid">
+          <article class="story-card">
+            <div class="story-visual"><b>Korea · TopenTech</b></div>
+            <div class="story-copy"><div class="story-meta"><span class="tag gray">AEC</span><span>Korea</span></div><h3>Keeping drawing standards intact through a team rollout.</h3><p>A phased migration pilot validated templates, plot styles and mixed DWG workflows.</p></div>
+          </article>
+          <article class="story-card">
+            <div class="story-visual" style="background:linear-gradient(135deg,#1A3346,#195D67)"><b>Europe · Manufacturing</b></div>
+            <div class="story-copy"><div class="story-meta"><span class="tag gray">Manufacturing</span><span>Europe</span></div><h3>Standardizing mechanical drawings across product teams.</h3><p>Parts libraries, dimensions and assembly documentation now follow one reusable standard.</p></div>
+          </article>
+          <article class="story-card">
+            <div class="story-visual" style="background:linear-gradient(135deg,#102B4A,#365D8E)"><b>LATAM · Engineering</b></div>
+            <div class="story-copy"><div class="story-meta"><span class="tag gray">Engineering</span><span>LATAM</span></div><h3>Moving field review and office drafting closer together.</h3><p>Desktop CAD and mobile drawing access reduced version confusion on active sites.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft">
+      <div class="container">
+        <div class="presence-band">
+          <div>
+            <div class="eyebrow">Global presence</div>
+            <h2>Local support is part of the product experience.</h2>
+            <p>Authorized partners provide local buying, implementation, training and technical support across major regions.</p>
+            <div class="presence-list">
+              <div class="presence-stat"><b>5</b><span>Partner regions</span></div>
+              <div class="presence-stat"><b>4</b><span>Service capabilities</span></div>
+              <div class="presence-stat"><b>1</b><span>Connected Gstarsoft network</span></div>
+            </div>
+            <div class="page-actions"><button class="btn btn-primary" type="button" data-go="os09">Find a Reseller</button></div>
+          </div>
+          <div class="presence-map" aria-label="Global partner network map" data-map-dots="108">
+            <div class="map-badge" style="left:20%;top:30%">North America</div>
+            <div class="map-badge" style="left:43%;top:22%">Europe</div>
+            <div class="map-badge" style="left:61%;top:42%">APAC</div>
+            <div class="map-badge" style="left:32%;top:55%">LATAM</div>
+            <div class="map-badge" style="left:54%;top:67%">MEA</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-compact">
+      <div class="container">
+        <div class="cta-band">
+          <div class="cta-band-inner">
+            <div><h2>Choose the next step that fits your workflow.</h2><p>Buy online, test the full product, find local support or join the partner network.</p></div>
+            <div class="cta-band-actions">
+              <button class="btn btn-store btn-lg" type="button" data-go="os07">Buy Online</button>
+              <button class="btn btn-white btn-lg" type="button" data-go="os04">Start Free Trial</button>
+              <button class="btn btn-outline-light btn-lg" type="button" data-go="os09">Find a Reseller</button>
+              <button class="btn btn-outline-light btn-lg" type="button" data-go="os15">Become a Partner</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="screen" id="screen-os03" data-screen="os03" hidden>
+    <div class="page-hero light">
+      <div class="container">
+        <div class="eyebrow">OS-03 · Products &amp; Downloads</div>
+        <h1>Find the right CAD, BIM, viewer or AI workflow.</h1>
+        <p>Start with your design task, industry and team size. Then compare the product family and move directly to a trial, Store purchase or local partner.</p>
+      </div>
+    </div>
+
+    <section class="section section-compact">
+      <div class="container">
+        <div class="selector-box">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap">
+            <div><div class="eyebrow">3-Step Product Selector</div><h2>What do you design?</h2></div>
+            <span class="tag green">Recommendation updates instantly</span>
+          </div>
+          <div class="selector-grid">
+            <div class="field"><label for="selectorDesign">What do you design?</label><select id="selectorDesign"><option value="2d">2D drafting and documentation</option><option value="3d">3D design and assemblies</option><option value="bim">BIM and building coordination</option><option value="view">Viewing and review</option></select></div>
+            <div class="field"><label for="selectorIndustry">Your industry</label><select id="selectorIndustry"><option value="aec">AEC</option><option value="mfg">Manufacturing</option><option value="other">Other engineering team</option></select></div>
+            <div class="field"><label for="selectorTeam">Team size</label><select id="selectorTeam"><option value="small">1–9 seats</option><option value="team">10–49 seats</option><option value="enterprise">50+ seats</option></select></div>
+            <button class="btn btn-primary" id="selectorButton" type="button">Get recommendation</button>
+          </div>
+          <div class="selector-result" id="selectorResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <div class="eyebrow">AI Applications · pinned</div>
+            <h2>AI works inside the CAD workflow.</h2>
+            <p>Start with the currently available single entry. The full product matrix previews the next release stage without pushing CAD/BIM below the fold.</p>
+          </div>
+          <div class="segmented" aria-label="AI display mode">
+            <button type="button" data-ai-mode="single" aria-pressed="true">Single</button>
+            <button type="button" data-ai-mode="full" aria-pressed="false">Full matrix</button>
+          </div>
+        </div>
+        <div class="ai-showcase-main">
+          <div class="ai-single" style="margin-top:0;padding:0;border:0;background:transparent">
+            <div><h3 style="margin:0;font-size:23px">GstarRender</h3><p style="margin:7px 0 0">AI rendering for designers. Turn CAD and BIM models into presentation-ready visuals.</p></div>
+            <button class="btn btn-primary" type="button" data-go="os05">Explore GstarRender</button>
+          </div>
+          <div class="ai-showcase-grid ai-full" style="margin-top:0">
+            <div class="ai-showcase-card"><b>AI Design Agent</b><span>Intent-aware drafting and concept layouts.</span><button class="text-link" style="margin-top:12px" type="button" data-go="os05">Explore →</button></div>
+            <div class="ai-showcase-card"><b>AI Pic2CAD</b><span>Image / PDF to editable CAD.</span><button class="text-link" style="margin-top:12px" type="button" data-go="os05">Explore →</button></div>
+            <div class="ai-showcase-card"><b>GstarRender</b><span>AI rendering in minutes.</span><button class="text-link" style="margin-top:12px" type="button" data-go="os05">Explore →</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <div class="eyebrow">CAD / BIM products</div>
+            <h2>Three product groups. One clear route to evaluation.</h2>
+            <p>Every card shows platform availability and a direct trial action. DWG FastView remains an external product path with its own scale and review workflow.</p>
+          </div>
+        </div>
+
+        <h3 style="margin:0 0 12px;font-size:19px">2D / 3D / BIM</h3>
+        <div class="product-category">
+          <article class="product-category-card">
+            <div class="platform-badges"><span class="platform-badge">Windows</span><span class="platform-badge">Linux</span><span class="platform-badge">macOS</span></div>
+            <h3>GstarCAD 2027</h3><p>The flagship DWG-native 2D/3D drafting platform with familiar commands and APIs.</p>
+            <div class="card-action"><button class="btn btn-secondary btn-sm" type="button" data-go="os05">View details</button><button class="btn btn-ghost btn-sm" type="button" data-go="os04">Free Trial</button></div>
+          </article>
+          <article class="product-category-card">
+            <div class="platform-badges"><span class="platform-badge">Web</span><span class="platform-badge">Desktop</span></div>
+            <h3>GstarCAD Cloud</h3><p>Cloud-connected drawing access, storage and collaboration across project teams.</p>
+            <div class="card-action"><button class="btn btn-secondary btn-sm" type="button" data-go="os05">View details</button><button class="btn btn-ghost btn-sm" type="button" data-go="os07">Buy in Store</button></div>
+          </article>
+          <article class="product-category-card">
+            <div class="platform-badges"><span class="platform-badge">Windows</span><span class="platform-badge">Linux</span><span class="platform-badge">macOS</span></div>
+            <h3>GstarCAD 3D</h3><p>Parametric parts, assemblies and engineering drawing output.</p>
+            <div class="card-action"><button class="btn btn-secondary btn-sm" type="button" data-go="os05">View details</button><button class="btn btn-ghost btn-sm" type="button" data-go="os04">Free Trial</button></div>
+          </article>
+          <article class="product-category-card">
+            <div class="platform-badges"><span class="platform-badge">Web</span><span class="platform-badge">Mobile</span><span class="platform-badge">Desktop</span></div>
+            <h3>3D Cloud</h3><p>Share, inspect and review 3D models without installing a desktop CAD station.</p>
+            <div class="card-action"><button class="btn btn-secondary btn-sm" type="button" data-go="os05">View details</button><button class="btn btn-ghost btn-sm" type="button" data-go="os07">See Store</button></div>
+          </article>
+          <article class="product-category-card">
+            <div class="platform-badges"><span class="platform-badge">Windows</span><span class="platform-badge">Web</span></div>
+            <h3>GstarBIM</h3><p>Multi-discipline BIM coordination connected to DWG workflows.</p>
+            <div class="card-action"><button class="btn btn-secondary btn-sm" type="button" data-go="os05">View details</button><button class="btn btn-ghost btn-sm" type="button" data-go="os04">Free Trial</button></div>
+          </article>
+          <article class="product-category-card">
+            <div class="platform-badges"><span class="platform-badge">Windows</span></div>
+            <h3>ARCHLine.XP</h3><p>Architectural design and BIM workflows for building teams.</p>
+            <div class="card-action"><button class="btn btn-secondary btn-sm" type="button" data-go="os05">View details</button><button class="btn btn-ghost btn-sm" type="button" data-go="os09">Find partner</button></div>
+          </article>
+        </div>
+
+        <h3 style="margin:36px 0 12px;font-size:19px">Viewer &amp; Collaboration</h3>
+        <div class="product-category">
+          <article class="product-category-card">
+            <div class="platform-badges"><span class="platform-badge">Windows</span><span class="platform-badge">Web</span><span class="platform-badge">iOS</span><span class="platform-badge">Android</span></div>
+            <h3>DWG FastView ↗ <span class="tag orange" style="margin-left:5px">100M users</span></h3><p>Fast DWG viewing and editing across mobile and desktop devices.</p>
+            <div class="card-action"><button class="btn btn-secondary btn-sm" type="button" data-go="os05">View details</button><button class="btn btn-ghost btn-sm" type="button" data-go="os04">Free Trial</button></div>
+          </article>
+          <article class="product-category-card">
+            <div class="platform-badges"><span class="platform-badge">Windows</span><span class="platform-badge">macOS</span><span class="platform-badge">Web</span><span class="platform-badge">Mobile</span></div>
+            <h3>GstarCAD 365</h3><p>Cross-device CAD with cloud project access and current subscription updates.</p>
+            <div class="card-action"><button class="btn btn-secondary btn-sm" type="button" data-go="os05">View details</button><button class="btn btn-ghost btn-sm" type="button" data-go="os07">Buy in Store</button></div>
+          </article>
+          <article class="product-category-card">
+            <div class="platform-badges"><span class="platform-badge">SDK</span><span class="platform-badge">Web</span><span class="platform-badge">Enterprise</span></div>
+            <h3>Viewer Enterprise SDK</h3><p>Embed DWG and 3D viewing, markup and review into your own product.</p>
+            <div class="card-action"><button class="btn btn-secondary btn-sm" type="button" data-go="os10">Developer docs</button><button class="btn btn-ghost btn-sm" type="button" data-go="os15">Contact sales</button></div>
+          </article>
+        </div>
+
+        <h3 style="margin:36px 0 12px;font-size:19px">Industry Products</h3>
+        <div class="product-category">
+          <article class="product-category-card">
+            <div class="platform-badges"><span class="platform-badge">Windows</span><span class="platform-badge">DWG</span></div>
+            <h3>GstarCAD Mechanical</h3><p>Parts, assemblies, standard symbols and production-ready drawings.</p>
+            <div class="card-action"><button class="btn btn-secondary btn-sm" type="button" data-go="os05">View details</button><button class="btn btn-ghost btn-sm" type="button" data-go="os04">Free Trial</button></div>
+          </article>
+          <article class="product-category-card">
+            <div class="platform-badges"><span class="platform-badge">Windows</span><span class="platform-badge">DWG</span></div>
+            <h3>GstarCAD Architecture</h3><p>Plans, elevations, sections and construction documentation for AEC teams.</p>
+            <div class="card-action"><button class="btn btn-secondary btn-sm" type="button" data-go="os05">View details</button><button class="btn btn-ghost btn-sm" type="button" data-go="os04">Free Trial</button></div>
+          </article>
+          <article class="product-category-card">
+            <div class="platform-badges"><span class="platform-badge">MEP</span><span class="platform-badge">Electrical</span></div>
+            <h3>MEP / Electrical</h3><p>Building systems, schematics and coordinated services documentation.</p>
+            <div class="card-action"><button class="btn btn-secondary btn-sm" type="button" data-go="os13">Industry workflow</button><button class="btn btn-ghost btn-sm" type="button" data-go="os09">Local partner</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft">
+      <div class="container">
+        <div class="core-tech">
+          <div>
+            <div class="eyebrow">Core technology</div>
+            <h2>Geometry, rendering, data and interaction engines.</h2>
+            <p>Open APIs and industry models support a native DWG workflow, extensibility and consistent performance across platforms.</p>
+            <div class="tech-pills"><span class="tech-pill">Geometry engine</span><span class="tech-pill">Rendering engine</span><span class="tech-pill">Data engine</span><span class="tech-pill">Interaction engine</span><span class="tech-pill">Open APIs</span><span class="tech-pill">AI &amp; industry models</span></div>
+          </div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap"><button class="btn btn-primary" type="button" data-go="os10">Download Whitepaper</button><button class="btn btn-secondary" type="button" data-go="os10">Developer Docs</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">Platform support</div><h2>Choose by platform, not by compatibility workaround.</h2><p>The matrix covers Windows, Linux, macOS, Web and Mobile.</p></div></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Product</th><th>Windows</th><th>Linux</th><th>macOS</th><th>Web</th><th>Mobile</th></tr></thead>
+            <tbody>
+              <tr><td><strong>GstarCAD 2027</strong></td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">—</td><td class="dash">—</td></tr>
+              <tr><td>GstarCAD 3D</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">—</td><td class="dash">—</td></tr>
+              <tr><td>GstarBIM</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">—</td></tr>
+              <tr><td>DWG FastView</td><td class="check">✓</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+              <tr><td>GstarCAD 365</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+              <tr><td>GstarRender</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="dash">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-compact section-soft">
+      <div class="container">
+        <div class="grid-2">
+          <article class="card card-blue"><div class="card-icon"><svg class="icon"><use href="#i-download"/></svg></div><h3>Download Center</h3><p>Installers, past versions and full-feature trials with no registration wall.</p><div class="page-actions"><button class="btn btn-primary" type="button" data-go="os04">Go to downloads</button></div></article>
+          <article class="card"><div class="card-icon"><svg class="icon"><use href="#i-lock"/></svg></div><h3>Pricing</h3><p>Compare perpetual and subscription options, editions and volume routes.</p><div class="page-actions"><button class="btn btn-secondary" type="button" data-go="os06">See pricing</button></div></article>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="screen" id="screen-os04" data-screen="os04" hidden>
+    <div class="page-hero light">
+      <div class="container">
+        <div class="eyebrow">OS-04 · Download Center</div>
+        <h1>Download the full-feature trial without a login wall.</h1>
+        <p>We support one clear action on the page: choose the right OS and start the download. Optional lead capture moves to the product experience or a later trial touchpoint.</p>
+        <div class="page-actions"><span class="tag green">No registration required to download</span><span class="tag">30-day full-feature trial</span><span class="tag">No credit card</span></div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="no-login-banner"><span><svg class="icon icon-sm" style="display:inline-block;vertical-align:-2px;margin-right:5px"><use href="#i-check"/></svg>Download directly. Optional sign-up appears after the download, inside the product or at day 7.</span><strong>P0 · fastest conversion fix</strong></div>
+      </div>
+    </section>
+
+    <section class="section section-compact" style="padding-top:0">
+      <div class="container">
+        <div class="download-shell">
+          <div class="download-card">
+            <div class="eyebrow">Detected platform</div>
+            <h2>Get GstarCAD 2027</h2>
+            <p>Start a 30-day full-feature trial on your current machine. No credit card and no download form.</p>
+            <div class="os-detect">We detected Windows 11 · 64-bit</div>
+            <div class="download-controls">
+              <div class="field"><label for="downloadProduct">Product</label><select id="downloadProduct"><option>GstarCAD 2027</option><option>GstarCAD 3D</option><option>GstarCAD Mechanical 2027</option><option>GstarBIM 2027</option></select></div>
+              <div class="field"><label for="downloadOS">Operating system</label><select id="downloadOS"><option>Windows 64-bit</option><option>Windows ARM64</option><option>Linux .deb / .rpm</option><option>macOS Intel / Apple silicon</option></select></div>
+            </div>
+            <button class="btn btn-store download-button" id="mainDownloadButton" type="button"><svg class="icon"><use href="#i-download"/></svg> Download GstarCAD 2027 (Windows 64-bit)</button>
+            <div class="download-meta"><span>Version 27.0</span><span>1.2 GB</span><span>Updated 17 Dec 2026</span><span>Full feature trial</span></div>
+            <div class="download-success" id="downloadSuccess">
+              <b>Your download has started.</b>
+              <span>Keep the installer file and continue with a getting-started guide while it downloads.</span>
+              <div class="actions">
+                <button class="btn btn-secondary btn-sm" type="button" data-go="os06">See Pricing</button>
+                <button class="btn btn-primary btn-sm" type="button" data-go="os07">Buy Online</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-go="os09">Find a Reseller</button>
+              </div>
+            </div>
+          </div>
+          <aside class="side-info">
+            <h3>What happens next</h3>
+            <p>Install first. If you want a longer trial or product guidance later, Gstarsoft can ask for contact details at a point where you already have context.</p>
+            <details class="accordion" open><summary>System requirements</summary><p>Windows 10/11 64-bit, 8 GB RAM minimum, 16 GB recommended, DirectX 11 graphics and 4 GB disk space.</p></details>
+            <details class="accordion"><summary>Installation steps</summary><p>Run the installer, accept the licence terms, choose a destination folder and start GstarCAD from the desktop or Start menu.</p></details>
+            <details class="accordion"><summary>Licence activation</summary><p>Enter a trial or purchased license ID in the product. Your trial can be converted to a perpetual or subscription license later.</p></details>
+            <details class="accordion"><summary>Installation failed?</summary><p>Check administrator permissions, temporarily disable download accelerators and review the installer log in the Help Center.</p></details>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div class="grid-2">
+          <div>
+            <div class="eyebrow">Past versions</div>
+            <h2 style="margin:0;font-size:27px">Installers and release archive.</h2>
+            <p style="margin:8px 0 16px;color:var(--muted);font-size:11.5px">Select a previous release when a project needs a specific version or OS build.</p>
+            <div class="version-list">
+              <div class="version-row"><span><strong>GstarCAD 2027</strong><br><span style="color:var(--muted)">Current release · 1.2 GB</span></span><button class="btn btn-ghost btn-sm" type="button" data-toast="Prototype: installer download started">Download</button></div>
+              <div class="version-row"><span><strong>GstarCAD 2026</strong><br><span style="color:var(--muted)">Previous release · 1.1 GB</span></span><button class="btn btn-ghost btn-sm" type="button" data-toast="Prototype: GstarCAD 2026 download started">Download</button></div>
+              <div class="version-row"><span><strong>GstarCAD 2025</strong><br><span style="color:var(--muted)">Legacy project support · 1.0 GB</span></span><button class="btn btn-ghost btn-sm" type="button" data-toast="Prototype: GstarCAD 2025 download started">Download</button></div>
+            </div>
+          </div>
+          <div>
+            <div class="eyebrow">Trial FAQ</div>
+            <h2 style="margin:0;font-size:27px">Questions before installation.</h2>
+            <div class="faq-list" style="margin-top:15px">
+              <div class="faq-item open"><button class="faq-question" type="button" aria-expanded="true">How long is the trial?<svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-answer">The trial runs for 30 days with the full feature set. No credit card is required.</div></div>
+              <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false">Can I keep my drawings after the trial?<svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-answer">Yes. Your DWG drawings remain yours. Buy a licence when you are ready to continue editing and saving new work.</div></div>
+              <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false">Can I convert the trial to a paid licence?<svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-answer">Yes. Buy online or contact a local reseller. Your product data and drawings remain in place.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="screen" id="screen-os05" data-screen="os05" hidden>
+    <div class="anchor-bar" aria-label="Product page sections">
+      <div class="anchor-inner">
+        <button class="anchor-link active" type="button" data-scroll-target="pd-compatibility">Compatibility</button>
+        <button class="anchor-link" type="button" data-scroll-target="pd-whats-new">What's New</button>
+        <button class="anchor-link" type="button" data-scroll-target="pd-features">Features</button>
+        <button class="anchor-link" type="button" data-scroll-target="pd-industries">Industries</button>
+        <button class="anchor-link" type="button" data-scroll-target="pd-pricing">Pricing</button>
+        <button class="anchor-link" type="button" data-scroll-target="pd-specs">System Req.</button>
+        <button class="anchor-link" type="button" data-scroll-target="pd-faq">FAQ</button>
+        <button class="btn btn-store btn-sm" type="button" data-go="os07">Buy in Store ↗</button>
+      </div>
+    </div>
+
+    <section class="pd-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="#os02" data-go="os02">Home</a><span>/</span><a href="#os03" data-go="os03">Products</a><span>/</span><span>GstarCAD 2027</span></div>
+        <div class="pd-hero-grid">
+          <div>
+            <div class="eyebrow">OS-05 · Product detail</div>
+            <h1>Professional DWG CAD. Buy it once. Own it forever.<span>GstarCAD 2027</span></h1>
+            <p class="pd-hero-lead">A full-featured DWG-native CAD workspace with familiar commands, extensible APIs and a perpetual licence option for teams that want predictable cost.</p>
+            <div class="hero-proof-inline"><span><svg class="icon"><use href="#i-monitor"/></svg>Windows · Linux · macOS</span><span><svg class="icon"><use href="#i-lock"/></svg>Perpetual &amp; Subscription</span><span><svg class="icon"><use href="#i-file"/></svg>Native DWG</span></div>
+            <div class="page-actions">
+              <button class="btn btn-primary btn-lg" type="button" data-go="os04">Download Free Trial</button>
+              <button class="btn btn-secondary btn-lg" type="button" data-scroll-target="pd-pricing">See Pricing</button>
+              <button class="btn btn-ghost btn-lg" type="button" data-go="os09">Find a Reseller</button>
+            </div>
+            <div class="hero-note">No credit card · No registration required to download</div>
+          </div>
+          <div class="cad-mock" aria-label="GstarCAD 2027 product interface">
+            <div class="cad-bar"><span class="cad-dots"><i></i><i></i><i></i></span><span class="cad-file">office-tower-plan.dwg</span><span class="cad-status">DWG 2018 | 1:100</span></div>
+            <div class="cad-main">
+              <div class="cad-tools"><i class="active"></i><i></i><i></i><i></i><i></i></div>
+              <div class="cad-canvas">
+                <div class="plan-art">
+                  <svg viewBox="0 0 560 300" fill="none" aria-hidden="true">
+                    <g stroke="rgba(153,188,232,.75)" stroke-width="1.4"><path d="M54 40h186v112H54zM240 40h124v70H240zM364 40h142v112H364zM54 152h186v108H54zM240 110h124v150H240zM364 152h142v108H364z"/><circle cx="302" cy="206" r="29"/><path d="M273 206h-18M331 206h19M302 177v-18M302 235v19"/></g>
+                    <g stroke="#F26522" stroke-width="2"><path d="M54 40h186v112H54zM240 110h124v150H240z"/></g>
+                    <g fill="rgba(176,201,245,.9)" font-family="Consolas,monospace" font-size="10"><text x="116" y="32">8400</text><text x="462" y="32">3600</text><text x="286" y="252">R29</text></g>
+                  </svg>
+                </div>
+              </div>
+              <div class="cad-props"><b>LAYERS</b><div class="prop-row"><span>WALL</span><span>ON</span></div><div class="prop-row"><span>DOORS</span><span>ON</span></div><div class="prop-row"><span>DIMENSIONS</span><span>ON</span></div><b style="margin-top:17px">PROPERTIES</b><div class="prop-row"><span>Scale</span><span>1:100</span></div><div class="prop-row"><span>Plot style</span><span>MONOCHROME</span></div></div>
+            </div>
+            <div class="cad-command"><b>Command:</b>&nbsp; _DIMLINEAR Specify first extension line origin</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="pd-proof">
+      <div class="container pd-proof-inner">
+        <div class="pd-proof-metrics"><span class="stars">★★★★★</span><span><strong>G2 4.5</strong></span><span>Capterra</span><span>GS Certification (Korea)</span></div>
+        <div class="pd-proof-quote"><strong>“Our existing LISP routines migrated without a rewrite.”</strong> — CAD Manager, AEC · 120 seats</div>
+      </div>
+    </div>
+
+    <section class="pd-section" id="pd-compatibility">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">Compatibility first</div><h2>Open the drawings you already have. Keep the workflow you already know.</h2><p>Compatibility is the entry point. The commercial proposition is permanent ownership and predictable cost.</p></div></div>
+        <div class="compat-grid">
+          <article class="compat-card"><svg class="icon"><use href="#i-file"/></svg><h3>Full DWG support</h3><p>Open, edit and save R11 to the latest mainstream DWG releases without conversion.</p></article>
+          <article class="compat-card"><svg class="icon"><use href="#i-layers"/></svg><h3>Dynamic blocks</h3><p>Xrefs, fields and annotative objects remain intact in project drawing sets.</p></article>
+          <article class="compat-card"><svg class="icon"><use href="#i-grid"/></svg><h3>Same commands</h3><p>Use familiar shortcuts, command aliases and drawing variables from day one.</p></article>
+          <article class="compat-card"><svg class="icon"><use href="#i-code"/></svg><h3>API compatible</h3><p>Extend and migrate with GRX, .NET, COM, LISP and Python support.</p></article>
+        </div>
+        <div class="tco-banner"><div><b>Compare GstarCAD with your current CAD</b><span>Side-by-side feature and 3/5-year total-cost comparison using public list prices.</span></div><button class="btn btn-secondary" type="button" data-go="os06">See the comparison</button></div>
+      </div>
+    </section>
+
+    <section class="pd-section soft" id="pd-whats-new">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">What's New</div><h2>Faster by core. Smarter by workflow.</h2><p>Six product-level updates for this release, written for global engineering teams.</p></div></div>
+        <div class="whats-grid">
+          <article class="whats-card"><span class="num">01 / PERFORMANCE</span><h3>Faster drawing operations</h3><p>Open, pan, zoom and regenerate large project drawings with less waiting.</p></article>
+          <article class="whats-card"><span class="num">02 / UI</span><h3>Clearer drawing control</h3><p>Refined navigation, layer control and properties panels for everyday drafting.</p></article>
+          <article class="whats-card"><span class="num">03 / AI</span><h3>AI inside CAD work</h3><p>AI-assisted design, image-to-CAD and rendering workflows connect to editable output.</p></article>
+          <article class="whats-card"><span class="num">04 / COLLABORATION</span><h3>Review across devices</h3><p>Share drawings with GstarCAD 365 and DWG FastView for markup and review.</p></article>
+          <article class="whats-card"><span class="num">05 / PLATFORMS</span><h3>Windows, Linux and macOS</h3><p>Keep a consistent platform choice across mixed engineering teams.</p></article>
+          <article class="whats-card"><span class="num">06 / EXTENSIBILITY</span><h3>APIs that keep working</h3><p>Use GRX, .NET, COM, LISP and Python to preserve and extend existing tools.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pd-section" id="pd-features">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">Features</div><h2>One platform from drawing creation to review and handover.</h2><p>Core CAD remains the centre of the product, supported by connected collaboration and extensibility.</p></div></div>
+        <div class="grid-3">
+          <article class="card"><div class="card-icon"><svg class="icon"><use href="#i-grid"/></svg></div><h3>Drafting &amp; documentation</h3><p>Layers, blocks, dimensions, tables, layouts and plotting tools support daily production drawing work.</p><div class="tag-list"><span class="tag">DWG</span><span class="tag">Blocks</span><span class="tag">Plot styles</span></div></article>
+          <article class="card"><div class="card-icon"><svg class="icon"><use href="#i-users"/></svg></div><h3>Review &amp; collaboration</h3><p>Compare revisions, publish drawing sets and extend review to mobile teams through connected products.</p><div class="tag-list"><span class="tag">Drawing compare</span><span class="tag">Markup</span><span class="tag">Cloud</span></div></article>
+          <article class="card"><div class="card-icon"><svg class="icon"><use href="#i-code"/></svg></div><h3>Extensibility</h3><p>Automate standards and custom workflows while keeping existing LISP and compiled add-ons close to the drawing.</p><div class="tag-list"><span class="tag">LISP</span><span class="tag">.NET</span><span class="tag">GRX</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pd-section soft" id="pd-industries">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">By industry</div><h2>Use the same platform in the context of your discipline.</h2><p>Move into industry-specific workflows for AEC and manufacturing teams.</p></div></div>
+        <div class="industry-cta-grid">
+          <article class="industry-cta"><span class="tag">AEC</span><h3 style="margin-top:11px">Architecture, Engineering &amp; Construction</h3><p>Coordinate plans, BIM models, revisions and project reviews across design teams.</p><button class="btn btn-secondary" type="button" data-go="os13">Explore Architecture</button></article>
+          <article class="industry-cta"><span class="tag gray">Manufacturing</span><h3 style="margin-top:11px">Mechanical drafting and manufacturing</h3><p>Standardize parts, assemblies, dimensions and production-ready drawings.</p><button class="btn btn-secondary" type="button" data-go="os12">Explore Manufacturing</button></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pd-section" id="pd-pricing">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">Pricing &amp; licensing</div><h2>Perpetual by default. Subscription when it fits.</h2><p>Prices are shown in public currency for evaluation. Final price and buying route follow the Store for your region.</p></div></div>
+        <div class="pricing-toggle-row">
+          <div class="license-toggle" aria-label="Licence mode"><button type="button" data-pricing-mode="perpetual" aria-pressed="true">Perpetual</button><button type="button" data-pricing-mode="subscription" aria-pressed="false">Subscription</button></div>
+          <div class="license-toggle" aria-label="Currency"><button type="button" data-currency="USD" aria-pressed="true">USD</button><button type="button" data-currency="EUR" aria-pressed="false">EUR</button><button type="button" data-currency="BRL" aria-pressed="false">BRL</button></div>
+        </div>
+        <div class="plan-grid">
+          <article class="plan-card"><span class="tag gray">Standard</span><h3 style="margin-top:11px">For everyday drafting</h3><div class="plan-price" data-plan="standard">$<span class="price-value">349</span><small class="price-term">one-time · perpetual</small></div><ul class="plan-list"><li>Native DWG read and write</li><li>Familiar commands and shortcuts</li><li>Layers, blocks, xrefs and layouts</li><li>PDF and plot output</li></ul><button class="btn btn-primary" type="button" data-go="os07">Buy online</button></article>
+          <article class="plan-card featured"><span class="tag">Professional · most popular</span><h3 style="margin-top:11px">For complete CAD work</h3><div class="plan-price" data-plan="professional">$<span class="price-value">524</span><small class="price-term">one-time · perpetual</small></div><ul class="plan-list"><li>Everything in Standard</li><li>3D modelling and visualisation</li><li>LISP, .NET, GRX and COM APIs</li><li>Sheet sets and batch plotting</li></ul><button class="btn btn-store" type="button" data-go="os07">Buy online</button></article>
+          <article class="plan-card"><span class="tag dark" style="background:#EEF2F7;color:#65758A">Network / Enterprise</span><h3 style="margin-top:11px">For teams and deployment</h3><div class="plan-price">Custom<small>floating licences and rollout</small></div><ul class="plan-list"><li>Network licences</li><li>Deployment planning</li><li>Custom development and SDK</li><li>Volume quote for 10+ seats</li></ul><button class="btn btn-secondary" type="button" data-go="os15">Get a quote</button></article>
+        </div>
+        <div class="plan-note">*Prototype prices are for layout and conversion logic only. Confirm public pricing, taxes and regional availability before launch.</div>
+      </div>
+    </section>
+
+    <section class="pd-section soft" id="pd-specs">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">System requirements</div><h2>Technical readiness before installation.</h2><p>Use the same requirement matrix across Windows, Linux and macOS landing pages.</p></div></div>
+        <div class="spec-table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Requirement</th><th>Minimum</th><th>Recommended</th></tr></thead>
+            <tbody>
+              <tr><td>Operating system</td><td>Windows 10 64-bit; mainstream Linux; macOS 12+</td><td>Windows 11 64-bit or current Linux/macOS release</td></tr>
+              <tr><td>Processor</td><td>2.5 GHz dual-core or higher</td><td>3.0 GHz quad-core or higher</td></tr>
+              <tr><td>Memory</td><td>8 GB RAM</td><td>16 GB RAM or higher</td></tr>
+              <tr><td>Graphics</td><td>DirectX 11 compatible</td><td>Dedicated professional GPU</td></tr>
+              <tr><td>Disk space</td><td>4 GB available</td><td>SSD with 10 GB available</td></tr>
+              <tr><td>Display</td><td>1920 x 1080</td><td>2560 x 1440 or higher</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="pd-section" id="pd-faq">
+      <div class="container faq-layout">
+        <div class="faq-intro"><div class="eyebrow">FAQ</div><h2>Questions overseas buyers ask before switching.</h2><p>Each answer is complete enough to be used in search and AI answer contexts.</p><button class="btn btn-ghost" style="margin-top:12px" type="button" data-go="os09">Talk to a local partner</button></div>
+        <div class="faq-list">
+          <div class="faq-item open"><button class="faq-question" type="button" aria-expanded="true">Is GstarCAD compatible with AutoCAD DWG files?<svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-answer">GstarCAD opens and saves mainstream DWG files natively, including layers, blocks, xrefs, dimensions and plot settings from common AutoCAD releases.</div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false">Does GstarCAD offer a perpetual licence?<svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-answer">Yes. A perpetual licence includes one year of maintenance and updates; you can keep using the purchased version after that period.</div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false">Do I need to register to download the trial?<svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-answer">No. The overseas trial download does not require a registration form or credit card.</div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false">Will my LISP routines and plugins work?<svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-answer">Most LISP routines load with APPLOAD. .NET, GRX and COM applications can be migrated using the developer documentation and compatibility notes.</div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false">Which operating systems are supported?<svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-answer">The current release supports Windows, Linux and macOS. Confirm the exact installer build for your OS on the Download Center.</div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false">How do I buy in my country?<svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-answer">The Store shows whether online purchase is available. In exclusive partner regions it shows the local reseller and the right buying path before checkout.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-compact">
+      <div class="container">
+        <div class="cta-band">
+          <div class="cta-band-inner">
+            <div><h2>Try GstarCAD 2027 with your own drawings.</h2><p>Choose the buying or evaluation path that fits your team and region.</p></div>
+            <div class="cta-band-actions">
+              <button class="btn btn-store btn-lg" type="button" data-go="os07">Buy Online</button>
+              <button class="btn btn-white btn-lg" type="button" data-go="os04">Download Free Trial</button>
+              <button class="btn btn-outline-light btn-lg" type="button" data-go="os15">Request Quote (10+ seats)</button>
+              <button class="btn btn-outline-light btn-lg" type="button" data-go="os09">Find a Reseller</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="screen" id="screen-os06" data-screen="os06" hidden>
+    <div class="page-hero light">
+      <div class="container">
+        <div class="eyebrow">OS-06 · Pricing &amp; licensing</div>
+        <h1>Compare perpetual, subscription and team licensing.</h1>
+        <p>Pricing stays on the official website for discovery and comparison. Every transaction or regional buying route moves to the Store.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="pricing-toggle-row">
+          <div><div class="eyebrow">Licence model</div><div class="license-toggle"><button type="button" data-pricing-mode="perpetual" aria-pressed="true">Perpetual</button><button type="button" data-pricing-mode="subscription" aria-pressed="false">Subscription</button><button type="button" data-pricing-mode="education" aria-pressed="false">Education</button></div></div>
+          <div><div class="eyebrow">Currency</div><div class="license-toggle"><button type="button" data-currency="USD" aria-pressed="true">USD</button><button type="button" data-currency="EUR" aria-pressed="false">EUR</button><button type="button" data-currency="BRL" aria-pressed="false">BRL</button></div></div>
+        </div>
+        <div class="plan-grid">
+          <article class="plan-card"><span class="tag gray">Standard</span><h3 style="margin-top:11px">Individual drafting</h3><div class="plan-price" data-plan="standard">$<span class="price-value">349</span><small class="price-term">one-time · perpetual</small></div><ul class="plan-list"><li>2D drafting and documentation</li><li>Native DWG support</li><li>Familiar commands and aliases</li><li>Plot and PDF output</li></ul><button class="btn btn-primary" type="button" data-go="os07">Buy in Store ↗</button></article>
+          <article class="plan-card featured"><span class="tag">Professional · most popular</span><h3 style="margin-top:11px">Professional CAD work</h3><div class="plan-price" data-plan="professional">$<span class="price-value">524</span><small class="price-term">one-time · perpetual</small></div><ul class="plan-list"><li>3D modelling and visualisation</li><li>LISP, .NET, GRX and COM APIs</li><li>Sheet sets and batch plotting</li><li>Perpetual licence option</li></ul><button class="btn btn-store" type="button" data-go="os07">Buy in Store ↗</button></article>
+          <article class="plan-card"><span class="tag gray">Network / Enterprise</span><h3 style="margin-top:11px">Floating licences and rollout</h3><div class="plan-price">Custom<small>volume, deployment and SDK</small></div><ul class="plan-list"><li>Network licences</li><li>Deployment planning</li><li>Custom development</li><li>Volume pricing for 10+ seats</li></ul><button class="btn btn-secondary" type="button" data-go="os15">Get a quote</button></article>
+        </div>
+        <div class="plan-note">Regional buying mode may change the CTA: online purchase, local reseller, or quote.</div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">Feature comparison</div><h2>Compare editions without a sales call.</h2><p>Search engines and buyers can index the full matrix of capabilities, platforms and licensing terms.</p></div><button class="btn btn-ghost compare-table-toggle" id="compareToggle" type="button" aria-expanded="false">Expand all rows</button></div>
+        <div class="table-wrap">
+          <table class="data-table compare-table">
+            <thead><tr><th class="wide">Capability</th><th>Standard</th><th>Professional</th><th>Network / Enterprise</th></tr></thead>
+            <tbody>
+              <tr class="group-row"><td colspan="4">Drafting &amp; documentation</td></tr>
+              <tr><td>Native DWG read and write</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+              <tr><td>Layers, blocks, xrefs and layouts</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+              <tr class="extra-row" hidden><td>Sheet sets and batch plotting</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+              <tr class="extra-row" hidden><td>3D modelling and visualisation</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+              <tr class="group-row"><td colspan="4">Extensibility &amp; deployment</td></tr>
+              <tr><td>LISP and .NET APIs</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+              <tr class="extra-row" hidden><td>GRX and COM APIs</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+              <tr class="extra-row" hidden><td>Network floating licences</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+              <tr class="extra-row" hidden><td>Enterprise deployment support</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">Total cost of ownership</div><h2>Compare three and five years using public list prices.</h2><p>A factual comparison can help buyers evaluate perpetual versus subscription. It must remain neutral and legally reviewed.</p></div><div class="license-toggle" aria-label="TCO period"><button type="button" data-tco-years="3" aria-pressed="true">3 years</button><button type="button" data-tco-years="5" aria-pressed="false">5 years</button></div></div>
+        <div class="tco-grid">
+          <div class="tco-column">
+            <h3>GstarCAD Professional perpetual</h3><p>One-time licence + annual maintenance option.</p>
+            <div class="tco-bar-label"><span>Licence</span><span>$524</span></div><div class="tco-bar"><span style="width:36%"></span></div>
+            <div class="tco-bar-label"><span>Maintenance</span><span data-tco-maint>$314</span></div><div class="tco-bar"><span data-tco-maint-bar style="width:20%"></span></div>
+            <div class="tco-bar-label"><span>Total</span><strong data-tco-total="$838">$838</strong></div>
+          </div>
+          <div class="tco-column">
+            <h3>Typical subscription CAD</h3><p>Annual subscription renewals based on public sample price.</p>
+            <div class="tco-bar-label"><span>Year 1</span><span>$1,650</span></div><div class="tco-bar orange"><span style="width:60%"></span></div>
+            <div class="tco-bar-label"><span>Renewals</span><span data-tco-subs>$3,300</span></div><div class="tco-bar orange"><span data-tco-subs-bar style="width:74%"></span></div>
+            <div class="tco-bar-label"><span>Total</span><strong data-tco-subs-total>$4,950</strong></div>
+          </div>
+        </div>
+        <div class="risk-note"><strong>Legal review required:</strong> Use public list prices, neutral language and a clear date for the comparison. Do not include unsupported claims or alter competitor trade names.</div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container faq-layout">
+        <div class="faq-intro"><div class="eyebrow">Buying FAQ</div><h2>Licensing questions, answered.</h2><p>Cover transfer, upgrades, refunds, invoices, volume discounts and local availability.</p></div>
+        <div class="faq-list">
+          <div class="faq-item open"><button class="faq-question" type="button" aria-expanded="true">Can a licence be transferred between users?<svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-answer">License transfer follows the terms of the product and region. Confirm the current policy with Gstarsoft or your local partner before purchase.</div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false">What happens when I upgrade versions?<svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-answer">An active maintenance or subscription entitlement determines access to new releases and support.</div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false">Are taxes and VAT included?<svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-answer">The Store displays tax treatment before payment and supports VAT invoice details where available.</div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false">Do you offer volume discounts?<svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-answer">The Store shows automatic tiers where available. For 10+ seats, request a quote from sales or a local partner.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-compact">
+      <div class="container">
+        <div class="cta-band"><div class="cta-band-inner"><div><h2>Choose the buying route for your team.</h2><p>Online purchase for 1–9 seats, a quote for 10+, or local support in exclusive partner regions.</p></div><div class="cta-band-actions"><button class="btn btn-store btn-lg" type="button" data-go="os07">Buy online (1–9 seats)</button><button class="btn btn-white btn-lg" type="button" data-go="os15">Request quote (10+ seats)</button><button class="btn btn-outline-light btn-lg" type="button" data-go="os09">Contact a reseller</button><button class="btn btn-outline-light btn-lg" type="button" data-go="os04">Try it free first</button></div></div></div>
+      </div>
+    </section>
+  </section>
+
+  <section class="screen" id="screen-os07" data-screen="os07" hidden>
+    <div class="store-shell">
+      <div class="store-topbar">
+        <a class="store-brand" href="#os07" data-go="os07"><span>G</span><span>Gstarsoft Store</span></a>
+        <nav class="store-nav" aria-label="Store navigation"><a href="#os07" data-go="os07">All Products</a><a href="#os07" data-go="os07">Bundles</a><a href="#os07" data-go="os07">Upgrades</a><a href="#os04" data-go="os04">Support</a></nav>
+        <div class="store-tools">
+          <select id="storeShipTo" aria-label="Ship to country"><option>Ship to: Poland</option><option>Ship to: Germany</option><option>Ship to: Spain</option><option>Ship to: Brazil</option><option>Ship to: United States</option><option>Ship to: Other region</option></select>
+          <select id="storeCurrency" aria-label="Store currency"><option>EUR</option><option>USD</option><option>GBP</option><option>BRL</option></select>
+          <button class="btn btn-ghost btn-sm" type="button" aria-label="Search"><svg class="icon icon-sm"><use href="#i-search"/></svg></button>
+          <button class="btn btn-ghost btn-sm" type="button" data-toast="Cart is empty in this prototype"><svg class="icon icon-sm"><use href="#i-cart"/></svg> Cart <span id="storeCartCount">0</span></button>
+          <button class="btn btn-ghost btn-sm" type="button" data-go="os07">Account</button>
+          <button class="btn btn-secondary btn-sm" type="button" data-go="os02">← Back to gstarcad.net</button>
+        </div>
+      </div>
+      <div class="store-content">
+        <div class="store-hero">
+          <div><div class="eyebrow">OS-07 · Store catalog</div><h1>Buy GstarCAD in the buying path available for your region.</h1><p>Every product is visible. The region chooses whether you buy online, from an authorized local partner, or request a quote.</p></div>
+          <div class="store-region-note"><strong>Showing availability for Poland.</strong> Some products in your region are supplied by our authorised partner. <a href="#" id="changeRegionLink">Change region</a></div>
+        </div>
+
+        <div class="role-grid">
+          <button class="role-card" type="button" data-go="os08" style="text-align:left"><b>For freelancers</b><span>GstarCAD Standard</span></button>
+          <button class="role-card" type="button" data-go="os08" style="text-align:left"><b>Small team (5–20)</b><span>Professional × seats + 365</span></button>
+          <button class="role-card" type="button" data-go="os08" style="text-align:left"><b>Need 3D</b><span>Professional + GstarCAD 3D</span></button>
+          <button class="role-card" type="button" data-go="os08" style="text-align:left"><b>Viewing only</b><span>DWG FastView / Viewer</span></button>
+        </div>
+
+        <div class="store-filter-bar">
+          <div class="field"><label for="storeFilterLine">Product line</label><select id="storeFilterLine"><option value="">All products</option><option value="cad">CAD</option><option value="mechanical">Mechanical</option><option value="bim">BIM</option><option value="viewer">Viewer</option></select></div>
+          <div class="field"><label for="storeFilterLicense">Licence</label><select id="storeFilterLicense"><option value="">All models</option><option value="perpetual">Perpetual</option><option value="subscription">Subscription</option></select></div>
+          <div class="field"><label for="storeFilterPlatform">Platform</label><select id="storeFilterPlatform"><option value="">All platforms</option><option value="windows">Windows</option><option value="linux">Linux</option><option value="macos">macOS</option><option value="web">Web / Mobile</option></select></div>
+          <div class="field"><label for="storeFilterSeats">Seats</label><select id="storeFilterSeats"><option>1–4 seats</option><option>5–9 seats</option><option>10+ seats</option></select></div>
+        </div>
+
+        <div class="store-grid" id="storeGrid">
+          <article class="store-card" data-line="cad" data-license="subscription" data-platform="windows linux macos">
+            <span class="state state-a">Online purchase</span>
+            <h3>GstarCAD Professional</h3><div class="sku">SKU: GC-PRO-27</div>
+            <p>Professional 2D/3D DWG CAD with familiar commands and extensibility.</p>
+            <div class="store-price">€ 524*<small>per seat · annual subscription</small></div>
+            <button class="btn btn-primary" type="button" data-go="os08">Configure in Store</button>
+            <div class="state-note">State A · direct online purchase</div>
+          </article>
+          <article class="store-card" data-line="mechanical" data-license="perpetual" data-platform="windows">
+            <span class="state state-b">Supplied by GstarCAD Polska</span>
+            <h3>GstarCAD Mechanical</h3><div class="sku">SKU: GC-MECH-27</div>
+            <p>Mechanical drafting, parts libraries and production documentation.</p>
+            <div class="store-price">Local quote<small>exclusive authorized partner</small></div>
+            <button class="btn btn-secondary" type="button" data-go="os09">Go to reseller ↗</button>
+            <div class="state-note">State B · route to the partner product page or partner profile</div>
+          </article>
+          <article class="store-card" data-line="bim" data-license="perpetual" data-platform="windows web">
+            <span class="state state-c">Contact Gstarsoft</span>
+            <h3>GstarBIM</h3><div class="sku">SKU: GC-BIM-27</div>
+            <p>BIM coordination, model review and multi-discipline documentation.</p>
+            <div class="store-price">Custom quote<small>no local partner for this product yet</small></div>
+            <button class="btn btn-ghost" type="button" data-go="os15">Request a quote</button>
+            <div class="state-note">State C · quote form prefilled with product and region</div>
+          </article>
+        </div>
+        <div class="store-footnote">*Prototype prices are placeholders for the buying experience. The live Store must use confirmed prices, taxes, currencies and regional availability rules.</div>
+
+        <div class="grid-2" style="margin-top:24px">
+          <article class="card"><div class="eyebrow">Regional routing rule</div><h3>Product × region, not region alone.</h3><p>In the same country, one product can be sold online while another is exclusively handled by a local partner. The state badge appears before the click.</p></article>
+          <article class="card"><div class="eyebrow">SEO surface</div><h3>Every card can be indexed.</h3><p>Catalog and category pages are visible to search engines. Store product pages keep detailed features on gstarcad.net to avoid duplicate content.</p></article>
+        </div>
+      </div>
+      <div class="store-footer"><span><svg class="icon icon-sm" style="display:inline-block;vertical-align:-2px"><use href="#i-lock"/></svg> Secure checkout</span><span>VAT invoices</span><span>Instant digital delivery</span><span>Refund policy</span><span>Licence terms</span><span>GDPR / Cookie</span><button class="text-link" type="button" data-go="os02">← Back to gstarcad.net</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-os08" data-screen="os08" hidden>
+    <div class="store-shell">
+      <div class="store-topbar">
+        <a class="store-brand" href="#os07" data-go="os07"><span>G</span><span>Gstarsoft Store</span></a>
+        <nav class="store-nav" aria-label="Store navigation"><a href="#os07" data-go="os07">All Products</a><a href="#os07" data-go="os07">Bundles</a><a href="#os07" data-go="os07">Upgrades</a><a href="#os04" data-go="os04">Support</a></nav>
+        <div class="store-tools">
+          <select aria-label="Ship to country"><option>Ship to: Poland</option><option>Ship to: Germany</option></select>
+          <select aria-label="Store currency"><option>EUR</option><option>USD</option></select>
+          <button class="btn btn-ghost btn-sm" type="button" data-toast="Cart is empty in this prototype"><svg class="icon icon-sm"><use href="#i-cart"/></svg> Cart <span id="storeCartCountDetail">0</span></button>
+          <button class="btn btn-secondary btn-sm" type="button" data-go="os07">← All products</button>
+        </div>
+      </div>
+      <div class="store-content">
+        <div class="breadcrumb" style="color:#788A9F"><a href="#os07" data-go="os07">Store</a><span>/</span><span>GstarCAD Professional</span></div>
+        <div class="store-hero">
+          <div><div class="eyebrow">OS-08 · Store product &amp; quote</div><h1>Configure GstarCAD Professional</h1><p>Licence, edition, seats and add-ons determine the final price. Product capabilities are linked back to the official product page.</p><div class="page-actions"><button class="btn btn-secondary btn-sm" type="button" data-go="os05">→ See full product details on gstarcad.net</button></div></div>
+          <div class="store-region-note"><strong>United States · USD</strong><br>Buy online · prices exclude sales tax. Instant license delivery after payment.</div>
+        </div>
+
+        <div class="store-product-layout">
+          <div class="store-config">
+            <div class="config-section">
+              <h3>Licence model</h3>
+              <div class="choice-grid">
+                <label class="choice-card"><input type="radio" name="storeLicenseModel" value="perpetual" checked><b>Perpetual + 1-year maintenance</b><span>Pay once, own it</span></label>
+                <label class="choice-card"><input type="radio" name="storeLicenseModel" value="subscription1"><b>Subscription · 1 year</b><span>Annual access and updates</span></label>
+                <label class="choice-card"><input type="radio" name="storeLicenseModel" value="subscription3"><b>Subscription · 3 years</b><span>Extended term option</span></label>
+              </div>
+            </div>
+            <div class="config-section">
+              <h3>Edition</h3>
+              <div class="choice-grid" style="grid-template-columns:1fr 1fr">
+                <label class="choice-card"><input type="radio" name="storeEdition" value="standard"><b>Standard</b><span>$ 349 per seat</span></label>
+                <label class="choice-card"><input type="radio" name="storeEdition" value="professional" checked><b>Professional</b><span>$ 524 per seat</span></label>
+              </div>
+            </div>
+            <div class="config-section">
+              <h3>Number of seats</h3>
+              <div class="stepper"><button type="button" id="seatMinus" aria-label="Remove one seat">−</button><input id="seatCount" type="number" min="1" max="250" value="1" aria-label="Seats"><button type="button" id="seatPlus" aria-label="Add one seat">+</button></div>
+              <div class="volume-note" id="volumeNote">10+ seats qualify for a volume quote. <button class="text-link" type="button" data-go="os15">Request a quote →</button></div>
+            </div>
+            <div class="config-section">
+              <h3>Add-ons</h3>
+              <div class="addon-list">
+                <label class="addon"><input type="checkbox" data-addon="maintenance" data-price="85" checked><span><b>Extended maintenance</b><small>Extra annual updates and support</small></span></label>
+                <label class="addon"><input type="checkbox" data-addon="network" data-price="120"><span><b>Network floating licence</b><small>Central licence management</small></span></label>
+                <label class="addon"><input type="checkbox" data-addon="training" data-price="60"><span><b>Onboarding training</b><small>Remote team session</small></span></label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="summary-card">
+            <h3>Your configuration</h3>
+            <div class="summary-line"><span id="summaryConfigLabel">Professional · Perpetual</span><span id="summarySeats">1 seat</span></div>
+            <div class="summary-line"><span>Base licence</span><span id="summaryBase">$ 524</span></div>
+            <div class="summary-line"><span>Seats total</span><span id="summarySeatsTotal">$ 524</span></div>
+            <div class="summary-line"><span>Add-ons</span><span id="summaryAddons">$ 85</span></div>
+            <div class="summary-line"><span>Per seat</span><span id="summaryPerSeat">$ 609</span></div>
+            <div class="summary-line total"><span>Estimated total</span><span id="summaryTotal">$ 609</span></div>
+            <button class="btn btn-primary" type="button" id="addToCartButton"><svg class="icon icon-sm"><use href="#i-cart"/></svg> Add to cart</button>
+            <button class="btn btn-secondary" type="button" id="quoteButton">Generate a quote (PDF)</button>
+            <div class="quote-output" id="quoteOutput"></div>
+          </aside>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-block"><b>Payment</b>Card, PayPal and bank transfer in supported regions.</div>
+          <div class="trust-block"><b>Tax &amp; invoice</b>VAT number field and downloadable invoice.</div>
+          <div class="trust-block"><b>Delivery</b>License key and installer link by email after payment.</div>
+          <div class="trust-block"><b>Refund &amp; licence</b>Terms displayed before checkout; guest checkout supported.</div>
+        </div>
+
+        <div class="grid-2" style="margin-top:20px">
+          <article class="card"><span class="tag">Frequently bought together</span><h3 style="margin-top:10px">GstarCAD 365 + maintenance</h3><p>Add cloud access for site teams or keep long-term maintenance active across the team.</p></article>
+          <article class="card"><span class="tag gray">Upgrade path</span><h3 style="margin-top:10px">Viewer → 365 → Professional</h3><p>Start with review-only access, add cloud collaboration and move to full drafting when the team is ready.</p></article>
+        </div>
+
+        <div class="checkout-steps">
+          <div class="checkout-step"><b>01 · Cart</b>Review products, seats and licence type.</div>
+          <div class="checkout-step"><b>02 · Billing &amp; tax</b>Enter company, VAT and invoice details.</div>
+          <div class="checkout-step"><b>03 · Payment &amp; delivery</b>Guest checkout, then create an account to manage licences.</div>
+        </div>
+      </div>
+      <div class="store-footer"><span>Secure checkout</span><span>VAT invoices</span><span>Instant digital delivery</span><span>GDPR / Cookie</span></div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-os09" data-screen="os09" hidden>
+    <div class="page-hero">
+      <div class="container reseller-hero-grid">
+        <div>
+          <div class="eyebrow">OS-09 · Find a Reseller</div>
+          <h1>Local partners who sell, implement and support GstarCAD.</h1>
+          <p>Across Europe, APAC, LATAM, MEA and North America, authorized partners provide local-language sales, implementation, training and technical support.</p>
+          <div class="page-actions"><button class="btn btn-white" type="button" data-toast="Use the filters below to find local partner profiles">Browse partner directory</button><button class="btn btn-outline-light" type="button" data-go="os14">Partners overview</button></div>
+        </div>
+        <div class="reseller-stats">
+          <div class="reseller-stat"><b>5</b><span>Partner regions</span></div>
+          <div class="reseller-stat"><b>4</b><span>Service types</span></div>
+          <div class="reseller-stat"><b>9+</b><span>Product lines covered</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">Directory</div><h2>Find a partner by region, service and product.</h2><p>The directory is statically indexable: partner cards remain in the page and filters only rearrange visibility.</p></div></div>
+        <div class="reseller-filters">
+          <div class="field"><label for="resellerRegion">Country / Region</label><select id="resellerRegion"><option value="all">All regions</option><option value="Europe">Europe</option><option value="APAC">APAC</option><option value="LATAM">LATAM</option><option value="MEA">MEA</option><option value="North America">North America</option><option value="Other">Other region</option></select></div>
+          <div class="field"><label for="resellerService">Service</label><select id="resellerService"><option value="all">All services</option><option value="Sales">Sales</option><option value="Implementation">Implementation</option><option value="Training">Training</option><option value="Custom development">Custom development</option></select></div>
+          <div class="field"><label for="resellerProduct">Product</label><select id="resellerProduct"><option value="all">All products</option><option value="GstarCAD">GstarCAD</option><option value="GstarBIM">GstarBIM</option><option value="3D">3D</option><option value="Industry modules">Industry modules</option></select></div>
+          <div class="field"><label for="resellerKeyword">Search</label><input id="resellerKeyword" type="search" placeholder="City, language or partner"></div>
+        </div>
+
+        <div class="reseller-grid" id="resellerGrid">
+          <article class="partner-card" data-region="Europe" data-service="Sales Implementation Training" data-product="GstarCAD GstarBIM Industry modules" data-keywords="Poland Warsaw Polish English">
+            <div class="partner-card-top"><span class="partner-logo">NC</span><span class="tag green">Gold partner</span></div>
+            <h3>NorthCAD Systems</h3><p>Authorized reseller and implementation partner for AEC and manufacturing teams in Central Europe.</p>
+            <div class="partner-meta"><span><svg class="icon icon-sm" style="display:inline-block;vertical-align:-3px"><use href="#i-pin"/></svg> Warsaw, Poland · Europe</span><span>Languages: Polish, English</span><span>Services: Sales · Implementation · Training</span></div>
+            <div class="partner-actions"><button class="btn btn-secondary btn-sm" type="button" data-partner="NorthCAD Systems">View details</button><button class="btn btn-ghost btn-sm" type="button" data-partner-contact="NorthCAD Systems">Contact this partner</button></div>
+          </article>
+          <article class="partner-card" data-region="Europe" data-service="Sales Training" data-product="GstarCAD Industry modules" data-keywords="Spain Madrid Spanish English">
+            <div class="partner-card-top"><span class="partner-logo">IC</span><span class="tag gray">Silver partner</span></div>
+            <h3>IberCAD Solutions</h3><p>Local CAD reseller supporting architecture and engineering teams with licensing and onboarding.</p>
+            <div class="partner-meta"><span><svg class="icon icon-sm" style="display:inline-block;vertical-align:-3px"><use href="#i-pin"/></svg> Madrid, Spain · Europe</span><span>Languages: Spanish, English</span><span>Services: Sales · Training</span></div>
+            <div class="partner-actions"><button class="btn btn-secondary btn-sm" type="button" data-partner="IberCAD Solutions">View details</button><button class="btn btn-ghost btn-sm" type="button" data-partner-contact="IberCAD Solutions">Contact this partner</button></div>
+          </article>
+          <article class="partner-card" data-region="APAC" data-service="Sales Implementation Custom development" data-product="GstarCAD 3D Industry modules" data-keywords="Singapore English Chinese SDK">
+            <div class="partner-card-top"><span class="partner-logo">AD</span><span class="tag green">Gold partner</span></div>
+            <h3>APAC Design Tech</h3><p>Implementation partner for multi-office engineering teams and custom CAD integrations.</p>
+            <div class="partner-meta"><span><svg class="icon icon-sm" style="display:inline-block;vertical-align:-3px"><use href="#i-pin"/></svg> Singapore · APAC</span><span>Languages: English, Chinese</span><span>Services: Sales · Implementation · Custom development</span></div>
+            <div class="partner-actions"><button class="btn btn-secondary btn-sm" type="button" data-partner="APAC Design Tech">View details</button><button class="btn btn-ghost btn-sm" type="button" data-partner-contact="APAC Design Tech">Contact this partner</button></div>
+          </article>
+          <article class="partner-card" data-region="APAC" data-service="Sales Training" data-product="GstarCAD GstarBIM" data-keywords="Australia Melbourne English">
+            <div class="partner-card-top"><span class="partner-logo">PC</span><span class="tag green">Gold partner</span></div>
+            <h3>Pacific CAD Partners</h3><p>Design software advisory and support for architecture, infrastructure and manufacturing clients.</p>
+            <div class="partner-meta"><span><svg class="icon icon-sm" style="display:inline-block;vertical-align:-3px"><use href="#i-pin"/></svg> Melbourne, Australia · APAC</span><span>Languages: English</span><span>Services: Sales · Training</span></div>
+            <div class="partner-actions"><button class="btn btn-secondary btn-sm" type="button" data-partner="Pacific CAD Partners">View details</button><button class="btn btn-ghost btn-sm" type="button" data-partner-contact="Pacific CAD Partners">Contact this partner</button></div>
+          </article>
+          <article class="partner-card" data-region="LATAM" data-service="Sales Training" data-product="GstarCAD Industry modules" data-keywords="Chile Santiago Spanish Portuguese">
+            <div class="partner-card-top"><span class="partner-logo">AI</span><span class="tag gray">Silver partner</span></div>
+            <h3>Andes Engineering Tools</h3><p>Regional software partner focused on drawing standards, training and local licensing support.</p>
+            <div class="partner-meta"><span><svg class="icon icon-sm" style="display:inline-block;vertical-align:-3px"><use href="#i-pin"/></svg> Santiago, Chile · LATAM</span><span>Languages: Spanish, Portuguese</span><span>Services: Sales · Training</span></div>
+            <div class="partner-actions"><button class="btn btn-secondary btn-sm" type="button" data-partner="Andes Engineering Tools">View details</button><button class="btn btn-ghost btn-sm" type="button" data-partner-contact="Andes Engineering Tools">Contact this partner</button></div>
+          </article>
+          <article class="partner-card" data-region="MEA" data-service="Sales Implementation" data-product="GstarCAD GstarBIM" data-keywords="UAE Dubai Arabic English">
+            <div class="partner-card-top"><span class="partner-logo">GC</span><span class="tag green">Gold partner</span></div>
+            <h3>Gulf CAD Systems</h3><p>Authorized partner for building, infrastructure and engineering project teams across the Gulf.</p>
+            <div class="partner-meta"><span><svg class="icon icon-sm" style="display:inline-block;vertical-align:-3px"><use href="#i-pin"/></svg> Dubai, UAE · MEA</span><span>Languages: Arabic, English</span><span>Services: Sales · Implementation</span></div>
+            <div class="partner-actions"><button class="btn btn-secondary btn-sm" type="button" data-partner="Gulf CAD Systems">View details</button><button class="btn btn-ghost btn-sm" type="button" data-partner-contact="Gulf CAD Systems">Contact this partner</button></div>
+          </article>
+          <article class="partner-card" data-region="North America" data-service="Sales Implementation Training" data-product="GstarCAD 3D GstarBIM" data-keywords="Canada Toronto English French">
+            <div class="partner-card-top"><span class="partner-logo">NA</span><span class="tag green">Gold partner</span></div>
+            <h3>Northern Design Systems</h3><p>CAD and BIM consultancy supporting engineering teams with migration, training and deployment.</p>
+            <div class="partner-meta"><span><svg class="icon icon-sm" style="display:inline-block;vertical-align:-3px"><use href="#i-pin"/></svg> Toronto, Canada · North America</span><span>Languages: English, French</span><span>Services: Sales · Implementation · Training</span></div>
+            <div class="partner-actions"><button class="btn btn-secondary btn-sm" type="button" data-partner="Northern Design Systems">View details</button><button class="btn btn-ghost btn-sm" type="button" data-partner-contact="Northern Design Systems">Contact this partner</button></div>
+          </article>
+          <div class="empty-reseller" id="emptyReseller" hidden>
+            <h3>No authorised partner in your region yet — Gstarsoft serves you directly.</h3>
+            <p>Tell us where you are working and which products or rollout support you need. The Gstarsoft team will route your request to the right regional contact.</p>
+            <button class="btn btn-primary" type="button" data-go="os15">Contact Gstarsoft directly</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div class="grid-3">
+          <article class="card"><div class="card-icon"><svg class="icon"><use href="#i-globe"/></svg></div><h3>Local trust</h3><p>A visible local partner is often the missing proof point for an overseas B2B buyer.</p></article>
+          <article class="card"><div class="card-icon"><svg class="icon"><use href="#i-search"/></svg></div><h3>Indexable partner pages</h3><p>Each partner profile has its own static URL, address, services and language coverage for search.</p></article>
+          <article class="card"><div class="card-icon"><svg class="icon"><use href="#i-users"/></svg></div><h3>Channel accountability</h3><p>Directory profiles define the services and product scope each partner is authorized to support.</p></article>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="screen" id="screen-os10" data-screen="os10" hidden>
+    <div class="page-hero light">
+      <div class="container">
+        <div class="eyebrow">OS-10 · Solution Apps &amp; Developers</div>
+        <h1>Applications built on GstarCAD by solution partners.</h1>
+        <p>These are partner products, not Gstarsoft products. Find an application by industry or capability, or move into the developer resources for APIs and SDKs.</p>
+        <div class="page-actions"><button class="btn btn-primary" type="button" data-go="os15">Become a solution partner</button><button class="btn btn-secondary" type="button" data-scroll-to="developerSection">Developer resources ↓</button></div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">Solution Apps</div><h2>Find a specialist application for a specific workflow.</h2><p>The card focuses on the application, its scenario and the partner company behind it.</p></div><div class="license-toggle" aria-label="Application filter"><button type="button" data-app-filter="all" aria-pressed="true">All</button><button type="button" data-app-filter="AEC" aria-pressed="false">AEC</button><button type="button" data-app-filter="Manufacturing" aria-pressed="false">Manufacturing</button><button type="button" data-app-filter="Utilities" aria-pressed="false">Utilities</button></div></div>
+        <div class="app-grid" id="appGrid">
+          <article class="app-card" data-app-category="AEC"><div class="app-icon"><svg class="icon"><use href="#i-building"/></svg></div><span class="tag">AEC</span><h3>Facade Studio</h3><p>Panelization, façade documentation and fabrication-ready drawing sets.</p><div class="partner-line">Partner: NorthCAD Systems · Poland</div><button class="text-link" style="margin-top:12px" type="button" data-toast="Prototype: partner application opened">Visit partner app →</button></article>
+          <article class="app-card" data-app-category="Manufacturing"><div class="app-icon"><svg class="icon"><use href="#i-factory"/></svg></div><span class="tag gray">Manufacturing</span><h3>Tooling CAD</h3><p>Mold bases, ejector layouts and standard tooling components inside GstarCAD.</p><div class="partner-line">Partner: APAC Design Tech · Singapore</div><button class="text-link" style="margin-top:12px" type="button" data-toast="Prototype: partner application opened">Visit partner app →</button></article>
+          <article class="app-card" data-app-category="AEC"><div class="app-icon"><svg class="icon"><use href="#i-layers"/></svg></div><span class="tag">AEC</span><h3>BIM Review Kit</h3><p>Adds model issue tracking and drawing link checks to the GstarCAD workspace.</p><div class="partner-line">Partner: Gulf CAD Systems · UAE</div><button class="text-link" style="margin-top:12px" type="button" data-toast="Prototype: partner application opened">Visit partner app →</button></article>
+          <article class="app-card" data-app-category="Utilities"><div class="app-icon"><svg class="icon"><use href="#i-zap"/></svg></div><span class="tag green">Utilities</span><h3>Grid Design Assistant</h3><p>Supports utility network layouts, annotations and drawing schedules.</p><div class="partner-line">Partner: Pacific CAD Partners · Australia</div><button class="text-link" style="margin-top:12px" type="button" data-toast="Prototype: partner application opened">Visit partner app →</button></article>
+          <article class="app-card" data-app-category="Manufacturing"><div class="app-icon"><svg class="icon"><use href="#i-refresh"/></svg></div><span class="tag gray">Manufacturing</span><h3>Sheet Metal Flow</h3><p>Unfold rules, bend tables and shop drawing output for fabrication teams.</p><div class="partner-line">Partner: Northern Design Systems · Canada</div><button class="text-link" style="margin-top:12px" type="button" data-toast="Prototype: partner application opened">Visit partner app →</button></article>
+          <article class="app-card" data-app-category="AEC"><div class="app-icon"><svg class="icon"><use href="#i-pin"/></svg></div><span class="tag">AEC</span><h3>Survey Link</h3><p>Connects survey points and as-built data to drafting and documentation.</p><div class="partner-line">Partner: Andes Engineering Tools · Chile</div><button class="text-link" style="margin-top:12px" type="button" data-toast="Prototype: partner application opened">Visit partner app →</button></article>
+        </div>
+        <div class="tco-banner" style="margin-top:22px"><div><b>Are you a solution partner?</b><span>Publish an application built on GstarCAD through a dedicated ISV track, separate from the reseller application.</span></div><button class="btn btn-secondary" type="button" data-go="os15">Become a solution partner</button></div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="developerSection">
+      <div class="container">
+        <div class="dev-band">
+          <div class="eyebrow">Developer Center</div>
+          <h2>Five interfaces. One place for docs, SDKs and migration guides.</h2>
+          <p>Support custom tools and plugin migrations with GRX, .NET, COM, LISP and Python resources.</p>
+          <div class="api-tabs" role="tablist" aria-label="Developer API">
+            <button class="api-tab" type="button" data-api="GRX" aria-pressed="true">GRX</button>
+            <button class="api-tab" type="button" data-api=".NET" aria-pressed="false">.NET</button>
+            <button class="api-tab" type="button" data-api="COM" aria-pressed="false">COM</button>
+            <button class="api-tab" type="button" data-api="LISP" aria-pressed="false">LISP</button>
+            <button class="api-tab" type="button" data-api="Python" aria-pressed="false">Python</button>
+          </div>
+          <div class="code-window" id="apiCodeWindow">// GRX sample
+Gcad::Application app;
+Gcad::Database db = app.getDatabase();
+// Load a project drawing and query entities</div>
+          <div class="dev-grid">
+            <div class="dev-card"><b>SDK &amp; tools</b><span>Development environment setup, Viewer Enterprise SDK, API reference and version compatibility.</span></div>
+            <div class="dev-card"><b>Plugin migration</b><span>Command and API comparison for moving existing CAD plugins to GstarCAD.</span></div>
+            <div class="dev-card"><b>Community &amp; support</b><span>Developer forum, sample projects, issue reporting and technical support contacts.</span></div>
+          </div>
+          <div class="page-actions"><button class="btn btn-primary" type="button" data-toast="Prototype: developer documentation opened">Open Developer Docs</button><button class="btn btn-outline-light" type="button" data-go="os15">Become a solution partner</button></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="screen" id="screen-os11" data-screen="os11" hidden>
+    <div class="page-hero light">
+      <div class="container">
+        <div class="eyebrow">OS-11 · Mobile navigation and home</div>
+        <h1>Mobile keeps the buying path visible.</h1>
+        <p>The responsive site uses a compact drawer, AI pinned near the top and a fixed bottom bar with Buy Online and Free Trial.</p>
+      </div>
+    </div>
+    <section class="section section-soft">
+      <div class="container">
+        <div class="phone-showcase">
+          <div>
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <div class="phone-status"><span>9:41</span><span>5G · 100%</span></div>
+                <div class="phone-head"><span>☰ &nbsp;Gstarsoft</span><span class="btn btn-store" style="min-height:25px;padding:0 7px;font-size:8px">Store</span></div>
+                <div class="phone-body" style="background:#fff">
+                  <div class="phone-menu-row"><span>Products &amp; Downloads</span><span>›</span></div>
+                  <div class="phone-menu-row"><span>Industries &amp; Customers</span><span>›</span></div>
+                  <div class="phone-menu-row"><span>Partners</span><span>›</span></div>
+                  <div class="phone-menu-row"><span>Support</span><span>›</span></div>
+                  <div class="phone-menu-row"><span>About</span><span>›</span></div>
+                  <div style="padding:12px 2px 5px;color:#7D8DA1;font-size:8px;font-weight:800">LANGUAGE</div>
+                  <div class="phone-box"><b>🌐 EN ▾</b><span>English · Español · PT-BR · VI · KR · TR</span></div>
+                  <div style="margin-top:12px;color:#7D8DA1;font-size:8px;font-weight:800">PRODUCTS &amp; DOWNLOADS</div>
+                  <div class="phone-box phone-ai"><b>AI Applications</b><span>GstarRender · AI rendering</span></div>
+                  <div class="phone-box"><b>2D drafting / 3D / BIM</b><span>GstarCAD · GstarBIM · GstarCAD 3D</span></div>
+                  <div class="phone-box"><b>Viewing / Collaboration</b><span>DWG FastView · GstarCAD 365</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="phone-caption">Mobile drawer + language switcher</div>
+          </div>
+          <div>
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <div class="phone-status"><span>9:41</span><span>5G · 100%</span></div>
+                <div class="phone-head"><span>Gstarsoft</span><span>EN ▾</span></div>
+                <div class="phone-body" style="background:#F7F9FC">
+                  <div class="phone-box" style="background:#092A45;color:#fff;border-color:#092A45"><b style="font-size:14px">Buy it once.<br>Own it forever.</b><span style="color:#BBD1E4">Professional DWG CAD · 30-day trial</span><div style="margin-top:8px"><span class="btn btn-store" style="display:inline-flex;min-height:27px;padding:0 7px;font-size:8px">Free Trial</span></div></div>
+                  <div class="phone-box"><b>G2 ★4.5 · 300+ reviews</b><span>Trusted by engineering teams</span></div>
+                  <div class="phone-box phone-ai"><b>AI Applications</b><span class="ai-single" style="display:block;margin:0;padding:0;border:0;background:transparent">GstarRender · AI rendering</span><span class="ai-full" style="margin-top:4px">AI Design Agent · AI Pic2CAD · GstarRender</span></div>
+                  <div class="phone-box"><b>CAD / BIM Products</b><span style="display:flex;gap:5px;overflow:hidden;white-space:nowrap">GstarCAD · GstarBIM · 3D · DWG FastView ↗</span></div>
+                  <div class="phone-box"><b>Free Online Tools</b><span>PDF→DWG · Version Converter · Viewer · DWG→PDF</span></div>
+                </div>
+                <div class="phone-bottom"><button class="btn btn-store" type="button" data-go="os07">Buy Online</button><button class="btn btn-primary" type="button" data-go="os04">Free Trial</button></div>
+              </div>
+            </div>
+            <div class="phone-caption">Mobile home + fixed conversion bar</div>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:28px">
+          <article class="card"><h3>Drawer first</h3><p>Five menu groups, language selector and contact are reachable from one predictable drawer.</p></article>
+          <article class="card"><h3>AI stays compact</h3><p>The AI entry appears above CAD/BIM but does not take over the mobile viewport.</p></article>
+          <article class="card"><h3>Purchase stays fixed</h3><p>Buy Online and Free Trial remain visible at the bottom while users browse.</p></article>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="screen" id="screen-os12" data-screen="os12" hidden>
+    <div class="page-hero light">
+      <div class="container">
+        <div class="eyebrow">OS-12 · Industries &amp; Customers</div>
+        <h1>Start with what you design.</h1>
+        <p>Industry solutions lead the page. Customer cases are filtered by industry, product and region, with each story connected back to the relevant workflow.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">Solutions by industry</div><h2>What do you design?</h2><p>Choose between building and infrastructure work or manufacturing and product engineering.</p></div><button class="btn btn-secondary" type="button" data-scroll-to="storyLibrary">All customer stories ↓</button></div>
+        <h3 style="margin:0 0 12px;font-size:19px">Architecture, Engineering &amp; Construction</h3>
+        <div class="industry-detail-grid">
+          <button class="industry-detail-card" type="button" data-go="os13" style="text-align:left"><h3>Architecture →</h3><p>Coordinate plans and BIM models across design teams.</p></button>
+          <button class="industry-detail-card" type="button" data-go="os13" style="text-align:left"><h3>Infrastructure</h3><p>Manage revisions across project teams and long-lived assets.</p></button>
+          <button class="industry-detail-card" type="button" data-go="os13" style="text-align:left"><h3>MEP</h3><p>Coordinate building systems and service drawings.</p></button>
+          <button class="industry-detail-card" type="button" data-go="os13" style="text-align:left"><h3>Surveying</h3><p>Turn survey data into drawings and as-built deliverables.</p></button>
+        </div>
+        <h3 style="margin:28px 0 12px;font-size:19px">Manufacturing</h3>
+        <div class="grid-3">
+          <button class="industry-detail-card" type="button" data-go="os13" style="text-align:left"><h3>Mechanical</h3><p>Standardize mechanical drawings, parts and assemblies.</p></button>
+          <button class="industry-detail-card" type="button" data-go="os13" style="text-align:left"><h3>Electrical</h3><p>Keep schematics, panels and documentation consistent.</p></button>
+          <button class="industry-detail-card" type="button" data-go="os13" style="text-align:left"><h3>Mold</h3><p>Review design changes and tooling requirements earlier.</p></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">Featured customer stories</div><h2>Proof from the field, in local context.</h2><p>Project profiles show the challenge, what changed and the outcome that can be publicly verified.</p></div></div>
+        <div class="grid-2">
+          <article class="story-card"><div class="story-visual"><b>AEC · Project profile</b></div><div class="story-copy"><div class="story-meta"><span class="tag gray">AEC</span><span>Europe</span></div><h3>How a design team kept drawing revisions under control.</h3><p>One drawing standard and a shared review path reduced version confusion during project delivery.</p></div></article>
+          <article class="story-card"><div class="story-visual" style="background:linear-gradient(135deg,#193244,#245F6B)"><b>Manufacturing · Project profile</b></div><div class="story-copy"><div class="story-meta"><span class="tag gray">Manufacturing</span><span>APAC</span></div><h3>Standardizing parts and assembly documentation across plants.</h3><p>Mechanical libraries and templates gave engineering teams a repeatable production drawing standard.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="storyLibrary">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">Customer story library</div><h2>All customer stories</h2><p>Static cards remain crawlable while filters help users narrow by industry, product or region.</p></div></div>
+        <div class="story-library">
+          <div class="library-filters">
+            <div class="field"><label for="storyIndustry">Industry</label><select id="storyIndustry"><option value="all">All industries</option><option value="Architecture">Architecture</option><option value="Mechanical">Mechanical</option><option value="Surveying">Surveying</option><option value="Manufacturing">Manufacturing</option></select></div>
+            <div class="field"><label for="storyProduct">Product</label><select id="storyProduct"><option value="all">All products</option><option value="GstarCAD">GstarCAD</option><option value="GstarBIM">GstarBIM</option><option value="Mechanical">Mechanical</option></select></div>
+            <div class="field"><label for="storyRegion">Country or region</label><select id="storyRegion"><option value="all">All regions</option><option value="Europe">Europe</option><option value="APAC">APAC</option><option value="LATAM">LATAM</option></select></div>
+            <div class="field"><label for="storySearch">Search keyword</label><input id="storySearch" type="search" placeholder="Search stories"></div>
+          </div>
+          <div class="library-grid" id="storyLibraryGrid">
+            <article class="library-card" data-industry="Architecture" data-product="GstarCAD GstarBIM" data-region="Europe" data-keywords="revision bim plans"><span class="tag gray">Architecture</span><h3>Coordinating plan revisions with BIM models</h3><p>Europe · Design studio · GstarCAD + GstarBIM</p></article>
+            <article class="library-card" data-industry="Mechanical" data-product="GstarCAD Mechanical" data-region="APAC" data-keywords="parts standard drawings"><span class="tag gray">Mechanical</span><h3>Standardizing parts and drawing libraries</h3><p>APAC · Manufacturing group · GstarCAD Mechanical</p></article>
+            <article class="library-card" data-industry="Surveying" data-product="GstarCAD" data-region="LATAM" data-keywords="point cloud as-built survey"><span class="tag gray">Surveying</span><h3>Turning survey data into project drawings</h3><p>LATAM · Engineering consultancy · GstarCAD</p></article>
+            <article class="library-card" data-industry="Manufacturing" data-product="GstarCAD Mechanical" data-region="Europe" data-keywords="tooling sheet metal"><span class="tag gray">Manufacturing</span><h3>Reviewing tooling changes before production</h3><p>Europe · Fabrication team · GstarCAD Mechanical</p></article>
+          </div>
+          <div class="empty-reseller" id="emptyStories" hidden><h3>No stories match these filters.</h3><p>Clear the filters or search a different region.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-compact">
+      <div class="container">
+        <div class="cta-band"><div class="cta-band-inner"><div><h2>Take the next step for your industry.</h2><p>Start with a free trial, find local support or talk to Gstarsoft about a team rollout.</p></div><div class="cta-band-actions"><button class="btn btn-white btn-lg" type="button" data-go="os04">Free Trial →</button><button class="btn btn-store btn-lg" type="button" data-go="os09">Find a Reseller →</button><button class="btn btn-outline-light btn-lg" type="button" data-go="os15">Contact Sales</button></div></div></div>
+      </div>
+    </section>
+  </section>
+
+  <section class="screen" id="screen-os13" data-screen="os13" hidden>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="#os12" data-go="os12">Industries &amp; Customers</a><span>/</span><a href="#os12" data-go="os12">AEC</a><span>/</span><span>Architecture</span></div>
+        <div class="reseller-hero-grid">
+          <div><div class="eyebrow">OS-13 · Architecture</div><h1>Keep drawings and BIM models in sync.</h1><p>A workflow for architecture teams managing plan revisions, model changes and project delivery from concept through handover.</p><div class="page-actions"><button class="btn btn-white" type="button" data-scroll-to="architectureWorkflow">Explore the workflow ↓</button><button class="btn btn-store" type="button" data-go="os04">Free Trial →</button></div></div>
+          <div class="arch-visual" aria-label="Plan and BIM model sync illustration">
+            <div class="arch-pane"><span>DWG PLAN</span><svg viewBox="0 0 250 220" fill="none"><g stroke="rgba(127,212,245,.65)" stroke-width="1.2"><path d="M25 30h92v74H25zM117 30h60v36h-60zM177 30h48v74h-48zM25 104h92v80H25zM117 66h60v118h-60zM177 104h48v80h-48z"/></g><path d="M25 30h92v74H25zM117 66h60v118h-60z" stroke="#F26522" stroke-width="1.6"/></svg></div>
+            <div class="arch-pane"><span>BIM MODEL</span><svg viewBox="0 0 250 220" fill="none"><g stroke="rgba(127,212,245,.65)" stroke-width="1.2"><path d="m125 38 76 42-76 42-76-42z"/><path d="m49 80 76 42 76-42M125 122v70M49 80v65l76 47 76-47V80"/><path d="M88 60v65l37 20 37-20V60"/></g></svg></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">Design challenges</div><h2>Three questions architecture teams need to answer quickly.</h2></div></div>
+        <div class="grid-3">
+          <article class="card"><div class="card-icon"><svg class="icon"><use href="#i-file"/></svg></div><h3>Revision control</h3><p>Which drawing is current, and which model revision does it correspond to?</p></article>
+          <article class="card"><div class="card-icon"><svg class="icon"><use href="#i-layers"/></svg></div><h3>Coordination</h3><p>Where did the model change, and which team needs to review it?</p></article>
+          <article class="card"><div class="card-icon"><svg class="icon"><use href="#i-check"/></svg></div><h3>Delivery</h3><p>What needs review before the drawing set can leave the office?</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="architectureWorkflow">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">Design workflow</div><h2>From base plan to coordinated handover.</h2><p>Four repeatable steps connect DWG drafting, BIM modelling and review.</p></div></div>
+        <div class="workflow-rail">
+          <div class="workflow-step"><span class="step-no">01 / DRAFT</span><h3>Prepare the DWG base</h3><p>Set layers, units and drawing standards from the shared project template.</p></div>
+          <div class="workflow-step"><span class="step-no">02 / MODEL</span><h3>Model and check changes</h3><p>Build the architectural model and compare it with the current plan revision.</p></div>
+          <div class="workflow-step"><span class="step-no">03 / REVIEW</span><h3>Collect review feedback</h3><p>Record comments, changes and decisions in one project review trail.</p></div>
+          <div class="workflow-step"><span class="step-no">04 / DELIVER</span><h3>Verify and hand over</h3><p>Check drawing output, issue status and final delivery files.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">Recommended products</div><h2>The architecture stack.</h2><p>Connect drafting, model coordination and mobile review with one product path.</p></div></div>
+        <div class="grid-3">
+          <button class="industry-detail-card" type="button" data-go="os05" style="text-align:left"><span class="tag">2D drafting</span><h3 style="margin-top:11px">GstarCAD 2027 →</h3><p>Architecture drawing production, annotation and project documentation.</p></button>
+          <button class="industry-detail-card" type="button" data-go="os05" style="text-align:left"><span class="tag">BIM modelling</span><h3 style="margin-top:11px">GstarBIM</h3><p>Multi-discipline coordination and model-based design review.</p></button>
+          <button class="industry-detail-card" type="button" data-go="os03" style="text-align:left"><span class="tag gray">Drawing review</span><h3 style="margin-top:11px">DWG FastView</h3><p>Open and mark up drawings on mobile or desktop for site review.</p></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">Business benefits</div><h2>Measure the workflow, not just the software.</h2><p>Use customer-confirmed metrics with source, sample and measurement period. Where no quantified data exists, describe the verified workflow change.</p></div></div>
+        <div class="benefit-grid">
+          <div class="benefit"><b>↓</b><h3>Revision time</h3><p>Time to identify the current drawing and compare changes.</p></div>
+          <div class="benefit"><b>↻</b><h3>Review cycles</h3><p>Number of review loops before a drawing set is approved.</p></div>
+          <div class="benefit"><b>→</b><h3>Delivery time</h3><p>Elapsed time from final review to handover package.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">Architecture customer stories</div><h2>How teams apply the workflow.</h2></div><button class="text-link" type="button" data-go="os12">View all stories <svg class="icon icon-sm"><use href="#i-arrow"/></svg></button></div>
+        <div class="grid-2">
+          <article class="story-card"><div class="story-visual"><b>Project A · Europe</b></div><div class="story-copy"><h3>Managing drawing versions through a design change.</h3><p>How one studio kept plans and model revisions connected during review.</p></div></article>
+          <article class="story-card"><div class="story-visual" style="background:linear-gradient(135deg,#1C3449,#245E82)"><b>Project B · APAC</b></div><div class="story-copy"><h3>Coordinating multi-discipline review and delivery.</h3><p>Bringing architectural, MEP and structural feedback into one review path.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">Local implementation &amp; support</div><h2>A rollout path with a local partner.</h2></div></div>
+        <div class="support-rail">
+          <div class="support-step"><b>Compatibility check</b><span>Validate drawings, templates and data with the project team.</span></div>
+          <div class="support-step"><b>Pilot project</b><span>Run one live architecture project through the workflow.</span></div>
+          <div class="support-step"><b>Training</b><span>Prepare designers and reviewers for the new standards.</span></div>
+          <div class="support-step"><b>Local support</b><span>Keep implementation and licensing support close to the team.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-compact">
+      <div class="container"><div class="cta-band"><div class="cta-band-inner"><div><h2>Talk to a local partner about your architecture workflow.</h2><p>Start with one project, validate the drawing and model workflow, then plan the rollout.</p></div><div class="cta-band-actions"><button class="btn btn-store btn-lg" type="button" data-go="os09">Find a Reseller →</button><button class="btn btn-white btn-lg" type="button" data-go="os04">Free Trial →</button><button class="btn btn-outline-light btn-lg" type="button" data-go="os12">All industries →</button></div></div></div>
+    </section>
+  </section>
+
+  <section class="screen" id="screen-os14" data-screen="os14" hidden>
+    <div class="page-hero light">
+      <div class="container">
+        <div class="eyebrow">OS-14 · Partners Overview</div>
+        <h1>Gstarsoft Partners. How can we help?</h1>
+        <p>Choose local buying and services, find an application built on GstarCAD, access developer resources or join the partner network.</p>
+      </div>
+    </div>
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">Find a partner or an application</div><h2>Two paths for two different questions.</h2><p>Local resellers help with buying and implementation. ISV solution partners help with specialist applications.</p></div></div>
+        <div class="partner-paths">
+          <article class="partner-path blue">
+            <span class="tag">01 · Buy locally</span>
+            <h2 style="margin-top:13px">Find a Reseller</h2>
+            <p>Search authorized resellers by country or region, product and service type, then contact the local team directly.</p>
+            <div class="mini-filters"><div class="field"><label for="partnerCountry">Country or region</label><select id="partnerCountry"><option>Europe</option><option>APAC</option><option>LATAM</option><option>MEA</option><option>North America</option></select></div><div class="field"><label for="partnerProduct">Product</label><select id="partnerProduct"><option>GstarCAD</option><option>GstarBIM</option><option>3D</option><option>Industry modules</option></select></div></div>
+            <button class="btn btn-primary" type="button" data-go="os09">Find a Reseller →</button>
+          </article>
+          <article class="partner-path">
+            <span class="tag gray">02 · Extend GstarCAD</span>
+            <h2 style="margin-top:13px">Solution Apps</h2>
+            <p>Search specialist applications built on the GstarCAD platform by independent software partners.</p>
+            <div class="mini-filters"><div class="field"><label for="partnerIndustry">Industry</label><select id="partnerIndustry"><option>AEC</option><option>Manufacturing</option><option>Utilities</option></select></div><div class="field"><label for="partnerCapability">Capability</label><select id="partnerCapability"><option>Drafting</option><option>BIM</option><option>Tooling</option><option>Survey</option></select></div></div>
+            <button class="btn btn-secondary" type="button" data-go="os10">Solution Apps →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="container">
+        <div class="dev-band">
+          <div class="eyebrow">Developer resources</div>
+          <h2>Build with GRX, .NET, COM, LISP and Python.</h2>
+          <p>API documentation, SDKs and migration guidance help partner developers build applications that fit the GstarCAD platform.</p>
+          <div class="page-actions"><button class="btn btn-primary" type="button" data-go="os10">Developers →</button><button class="btn btn-outline-light" type="button" data-go="os10">SDK documentation</button></div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">Join the partner network</div><h2>Two programs, separate applications.</h2><p>Reseller partners sell and support GstarCAD locally. Solution partners build and distribute their own applications on the platform.</p></div></div>
+        <div class="join-grid">
+          <article class="join-card"><span class="tag">Reseller</span><h3 style="margin-top:11px">Become a reseller</h3><p>Local sales, implementation and support. Access channel policies, training and application requirements.</p><button class="btn btn-secondary" type="button" data-go="os15">Become a reseller →</button></article>
+          <article class="join-card"><span class="tag gray">Solution partner / ISV</span><h3 style="margin-top:11px">Become a solution partner</h3><p>Build and distribute your own applications on GstarCAD. Review API support, compatibility and publishing.</p><button class="btn btn-secondary" type="button" data-go="os15">Become a solution partner →</button></article>
+        </div>
+        <div style="margin-top:18px"><button class="text-link" type="button" data-go="os15">Compare partner programs <svg class="icon icon-sm"><use href="#i-arrow"/></svg></button></div>
+      </div>
+    </section>
+  </section>
+
+  <section class="screen" id="screen-os15" data-screen="os15" hidden>
+    <div class="page-hero light">
+      <div class="container">
+        <div class="eyebrow">OS-15 · Become a Partner</div>
+        <h1>Choose your partner program.</h1>
+        <p>Apply as a reseller for local sales and services, or as a solution partner to build and distribute your own applications.</p>
+      </div>
+    </div>
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div class="section-head-copy"><div class="eyebrow">Compare programs</div><h2>Two distinct roles in the GstarCAD ecosystem.</h2></div></div>
+        <div class="partner-paths">
+          <article class="partner-path blue"><span class="tag">Reseller</span><h2 style="margin-top:12px">Sell and support locally</h2><p>Deliver local pricing, invoices, implementation, training and day-to-day support for customers in your territory.</p><ul class="plan-list"><li>Channel policy and territory planning</li><li>Sales enablement and training</li><li>Local implementation and support</li></ul><button class="btn btn-secondary" type="button" data-scroll-to="resellerApplication">Reseller application ↓</button></article>
+          <article class="partner-path"><span class="tag gray">Solution partner / ISV</span><h2 style="margin-top:12px">Build on the GstarCAD platform</h2><p>Develop, publish and support your own applications for GstarCAD users.</p><ul class="plan-list"><li>GRX, .NET, COM, LISP and Python support</li><li>Compatibility and testing requirements</li><li>Application publishing and distribution</li></ul><button class="btn btn-secondary" type="button" data-scroll-to="isvApplication">ISV application ↓</button></article>
+        </div>
+      </div>
+    </section>
+    <section class="section section-soft">
+      <div class="container">
+        <div class="join-grid">
+          <article class="join-card" id="resellerApplication">
+            <span class="eyebrow">Reseller application</span><h3>Sales &amp; local services</h3>
+            <p>Tell us about your company and the territory or industries you serve.</p>
+            <form data-demo-form="Reseller application">
+              <div class="form-grid">
+                <div class="field"><label>Company name</label><input type="text" placeholder="Company name"></div>
+                <div class="field"><label>Website</label><input type="url" placeholder="https://"></div>
+                <div class="field"><label>Country / region</label><input type="text" placeholder="Country or region"></div>
+                <div class="field"><label>Business email</label><input type="email" placeholder="name@company.com"></div>
+                <div class="field"><label>Territories</label><input type="text" placeholder="Territories served"></div>
+                <div class="field"><label>Industries served</label><input type="text" placeholder="AEC, manufacturing..."></div>
+                <div class="field"><label>Products of interest</label><input type="text" placeholder="GstarCAD, GstarBIM..."></div>
+                <div class="field"><label>Support team</label><input type="text" placeholder="Team size and languages"></div>
+              </div>
+              <div class="form-actions"><button class="btn btn-primary" type="submit">Apply as a reseller</button><span class="prototype-note">Prototype only — no information is collected or submitted.</span></div>
+            </form>
+          </article>
+          <article class="join-card" id="isvApplication">
+            <span class="eyebrow">Solution partner application</span><h3>Product &amp; integration</h3>
+            <p>Tell us about the application, the market and the integration requirements.</p>
+            <form data-demo-form="Solution partner application">
+              <div class="form-grid">
+                <div class="field"><label>Company name</label><input type="text" placeholder="Company name"></div>
+                <div class="field"><label>Website</label><input type="url" placeholder="https://"></div>
+                <div class="field"><label>Country / region</label><input type="text" placeholder="Country or region"></div>
+                <div class="field"><label>Business email</label><input type="email" placeholder="name@company.com"></div>
+                <div class="field"><label>Application name</label><input type="text" placeholder="Application name"></div>
+                <div class="field"><label>Industry</label><input type="text" placeholder="AEC, manufacturing..."></div>
+                <div class="field"><label>Supported versions</label><input type="text" placeholder="GstarCAD versions"></div>
+                <div class="field"><label>Technical requirements</label><input type="text" placeholder="APIs, SDK, platform"></div>
+              </div>
+              <div class="form-actions"><button class="btn btn-primary" type="submit">Apply as a solution partner</button><span class="prototype-note">Prototype only — no information is collected or submitted.</span></div>
+            </form>
+          </article>
+        </div>
+        <div class="tco-banner"><div><b>Application follow-up</b><span>Each application shows its privacy notice, a confirmation state and the next contact channel. Companies with both roles may submit both applications separately.</span></div><button class="btn btn-secondary" type="button" data-go="os14">Partners overview →</button></div>
+      </div>
+    </section>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#os02" data-go="os02"><span class="brand-mark">G</span><span class="brand-copy"><strong style="color:#fff">Gstarsoft</strong><span style="color:#7991A9">GLOBAL</span></span></a>
+        <p>Professional DWG CAD, BIM, viewers and AI workflows. Buy once, own it forever.</p>
+      </div>
+      <div class="footer-col"><h4>Products</h4><a href="#os03" data-go="os03">Products &amp; Downloads</a><a href="#os05" data-go="os05">GstarCAD 2027</a><a href="#os04" data-go="os04">Download Center</a></div>
+      <div class="footer-col"><h4>Industries</h4><a href="#os12" data-go="os12">Industries &amp; Customers</a><a href="#os13" data-go="os13">Architecture</a><a href="#os12" data-go="os12">Manufacturing</a></div>
+      <div class="footer-col"><h4>Partners</h4><a href="#os14" data-go="os14">Partners Overview</a><a href="#os09" data-go="os09">Find a Reseller</a><a href="#os10" data-go="os10">Solution Apps</a><a href="#os10" data-go="os10">Developers</a></div>
+      <div class="footer-col"><h4>Support</h4><a href="#os04" data-go="os04">Help &amp; Installation</a><a href="#os06" data-go="os06">Pricing</a><a href="#os03" data-go="os03">Free Online Tools</a><a href="#os15" data-go="os15">Contact</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Gstarsoft Co., Ltd. Prototype content for review.</span>
+      <nav><a href="#" data-open-cookie>Privacy</a><a href="#" data-open-cookie>Cookie preferences</a><a href="#" data-open-cookie>GDPR</a><span id="footerLanguage">EN</span></nav>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bottom-bar" id="mobileBottomBar">
+  <button class="btn btn-store" type="button" data-go="os07">Buy Online</button>
+  <button class="btn btn-primary" type="button" data-go="os04">Free Trial</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="cookie-banner" id="cookieBanner">
+  <div><strong>We value your privacy.</strong> We use essential cookies to run the site, and optional analytics or marketing cookies only with your consent.</div>
+  <div class="cookie-actions">
+    <button class="btn btn-ghost btn-sm" type="button" data-cookie="essential">Essential only</button>
+    <button class="btn btn-primary btn-sm" type="button" data-cookie="all">Accept optional</button>
+  </div>
+</div>
+
+<script src="assets/prototype.js"></script>
+</body>
+</html>
