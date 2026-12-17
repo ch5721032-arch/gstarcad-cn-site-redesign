@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download Center | Gstarsoft</title>
+  <meta name="description" content="Download GstarCAD, GstarCAD Mechanical, GstarBIM, DWG FastView and other Gstarsoft product trials and installers.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/download.css">
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H6a4 4 0 0 1-.3-8 7 7 0 0 1 13.6 1.8A3.2 3.2 0 0 1 17.5 19z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1L12 2z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6z"/><path d="M9 3v15M15 6v15"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-.8.6-1.7 1.2-1.7 2.2"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m3 17 14-14 4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="m9 15 6-6M9 9h6v6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7h-5V2"/><path d="M20 7a9 9 0 1 0 2 8"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5-5L12 3.6 9.6 6 7.3 3.7a4 4 0 0 0 5 5L4 17l3 3 8.3-8.3a4 4 0 0 0 0-5.4z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7L12 3z"/><path d="M19 14l.7 1.9L21.6 17l-1.9.7L19 19.6l-.7-1.9L16.4 17l1.9-.7L19 14z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  </svg>
+
+  <div class="proto-bar">
+    <div class="container proto-inner">
+      <span class="proto-label">DOWNLOAD CENTER PROTOTYPE / ALL PRODUCTS</span>
+      <div class="proto-links">
+        <a href="../overseas-site-prototype-v3/">Site prototype ↗</a>
+        <a href="../product-detail-prototype-20261210/">Product template ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a class="brand" href="../overseas-site-prototype-v3/#os02" aria-label="Gstarsoft home">
+        <span class="brand-mark">G</span>
+        <span class="brand-copy"><strong>Gstarsoft</strong><span>GLOBAL</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <div class="nav-item has-mega"><button class="nav-trigger" type="button" aria-expanded="false" data-menu="products">Products &amp; Downloads <svg class="icon chev"><use href="#i-chevron"/></svg></button></div>
+        <div class="nav-item has-mega"><button class="nav-trigger" type="button" aria-expanded="false" data-menu="industries">Industries &amp; Customers <svg class="icon chev"><use href="#i-chevron"/></svg></button></div>
+        <div class="nav-item has-mega"><button class="nav-trigger" type="button" aria-expanded="false" data-menu="partners">Partners <svg class="icon chev"><use href="#i-chevron"/></svg></button></div>
+        <div class="nav-item has-mega"><button class="nav-trigger" type="button" aria-expanded="false" data-menu="support">Support <svg class="icon chev"><use href="#i-chevron"/></svg></button></div>
+        <div class="nav-item has-mega"><button class="nav-trigger" type="button" aria-expanded="false" data-menu="about">About <svg class="icon chev"><use href="#i-chevron"/></svg></button></div>
+      </nav>
+      <div class="header-actions">
+        <button class="lang-btn" type="button">EN ▾</button>
+        <a class="btn btn-ghost" href="#download">Free Trial</a>
+        <a class="btn btn-store" href="../store-v1/index.html">Store ↗</a>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open navigation" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+
+    <div class="mega-host" id="megaHost" aria-hidden="true">
+      <section class="mega-panel" data-menu-panel="products">
+        <div class="mega-products">
+          <div class="mega-main">
+            <div class="ai-band">
+              <div class="ai-band-copy"><span class="eyebrow-small">AI APPLICATIONS · PINNED</span><strong>GstarRender</strong><small>AI rendering for designers</small></div>
+              <span class="tag-new">NEW</span>
+              <div class="ai-options"><span>AI Design Agent</span><span>AI Pic2CAD</span><span>GstarRender</span></div>
+            </div>
+            <div class="mega-product-groups">
+              <div class="mega-group"><div class="group-title">2D / 3D / BIM</div><a href="../product-detail-prototype-20261210/"><strong>GstarCAD 2027</strong><small>2D drafting &amp; 3D modeling</small></a><a href="../product-detail-prototype-20261210/"><strong>GstarCAD Cloud</strong><small>Browser-based CAD editing</small></a><a href="../product-detail-prototype-20261210/"><strong>GstarBIM 2027</strong><small>BIM modeling &amp; documentation</small></a><a href="../product-detail-prototype-20261210/"><strong>Houseplan 2.0</strong><small>3D design &amp; real-time rendering</small></a></div>
+              <div class="mega-group"><div class="group-title">Viewing &amp; Collaboration</div><a href="../product-detail-prototype-20261210/"><strong>DWG FastView ↗</strong><small>DWG viewing &amp; editing across devices</small></a><a href="../product-detail-prototype-20261210/"><strong>DWG FastView Plus</strong><small>Advanced DWG viewing &amp; comparison</small></a><a href="../product-detail-prototype-20261210/"><strong>3D FastView</strong><small>Lightweight 3D model viewing</small></a><a href="../product-detail-prototype-20261210/"><strong>GstarCAD 365</strong><small>Cloud-based design collaboration</small></a></div>
+              <div class="mega-group"><div class="group-title">Industry Products</div><a href="../product-detail-prototype-20261210/"><strong>GstarCAD Mechanical 2027</strong><small>Professional mechanical drafting</small></a><a href="../product-detail-prototype-20261210/"><strong>GstarCAD Point Cloud 2027</strong><small>Point cloud processing &amp; drafting</small></a></div>
+            </div>
+          </div>
+          <aside class="mega-feature"><span class="eyebrow-small">FEATURED</span><h3>GstarCAD 2027</h3><p>New release. Perpetual licence. Buy once, own it forever.</p><div class="mega-feature-actions"><a class="btn btn-primary btn-sm" href="../product-detail-prototype-20261210/">Explore</a><a class="btn btn-outline-light btn-sm" href="#download">Free Trial</a></div></aside>
+          <div class="mega-foot"><a href="#download">↓ Download Center</a></div>
+        </div>
+      </section>
+
+      <section class="mega-panel" data-menu-panel="industries">
+        <div class="menu-columns three-col">
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-building"/></svg><h3>AEC (Architecture, Engineering &amp; Construction)</h3></div><a class="menu-link" href="../architecture-industry-prototype-v1/"><strong>Architecture</strong><small>Architectural design &amp; BIM coordination</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-wrench"/></svg><h3>Manufacturing</h3></div><a class="menu-link" href="../manufacturing-industry-prototype-v1/"><strong>Mechanical</strong><small>Mechanical design &amp; drafting</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-users"/></svg><h3>Customers</h3></div><a class="menu-link" href="../customer-stories-prototype-v1/#stories"><strong>All Customer Stories</strong><small>Explore real-world customer success stories</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </section>
+
+      <section class="mega-panel" data-menu-panel="partners">
+        <div class="menu-columns four-col">
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-pin"/></svg><h3>Find a Reseller</h3></div><a class="menu-link" href="../overseas-site-prototype-v3/#os09"><strong>Find a Local Reseller</strong><small>Local purchasing &amp; technical support</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-layers"/></svg><h3>Solution Apps</h3></div><a class="menu-link" href="../overseas-site-prototype-v3/#os10"><strong>Browse Applications</strong><small>Extend GstarCAD with third-party applications</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-code"/></svg><h3>Developers</h3></div><a class="menu-link" href="../overseas-site-prototype-v3/#os10"><strong>Developer Center</strong><small>APIs, SDKs &amp; developer documentation</small><svg class="icon"><use href="#i-arrow"/></svg></a><a class="menu-link" href="../overseas-site-prototype-v3/#os10"><strong>Become a Developer</strong><small>Join the Gstarsoft developer network</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-users"/></svg><h3>Become a Partner</h3></div><a class="menu-link" href="../overseas-site-prototype-v3/#os15"><strong>Join Our Partner Network</strong><small>Become a reseller or solution partner</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </section>
+
+      <section class="mega-panel" data-menu-panel="support">
+        <div class="menu-columns three-col">
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-help"/></svg><h3>Support &amp; Learning</h3></div><div class="support-links-grid"><a class="menu-link" href="#faq"><strong>Installation &amp; Activation</strong><small>Installation guides and license activation</small></a><a class="menu-link" href="../overseas-site-prototype-v3/#os04"><strong>User Guides</strong><small>Product documentation and feature guides</small></a><a class="menu-link" href="../overseas-site-prototype-v3/#os10"><strong>Video Tutorials</strong><small>Step-by-step CAD tutorials</small></a><a class="menu-link" href="../overseas-site-prototype-v3/#os15"><strong>Tips &amp; Tricks</strong><small>Practical tips for everyday CAD workflows</small></a></div></div>
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-mail"/></svg><h3>Contact Support</h3></div><a class="menu-link" href="../overseas-site-prototype-v3/#os09"><strong>Local Partner Support</strong><small>Find technical support in your region</small><svg class="icon"><use href="#i-arrow"/></svg></a><a class="menu-link" href="../v4/index.html"><strong>Contact Technical Support</strong><small>Get help directly from Gstarsoft</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-file"/></svg><h3>Blog</h3></div><a class="menu-link" href="https://blog.gstarcad.net/" target="_blank" rel="noopener"><strong>Gstarsoft Blog ↗</strong><small>Technical articles, product updates and industry insights</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </section>
+
+      <section class="mega-panel" data-menu-panel="about">
+        <div class="menu-columns two-col">
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-building"/></svg><h3>Company</h3></div><a class="menu-link" href="../overseas-site-prototype-v3/#os02"><strong>About Gstarsoft</strong><small>Our company, history and vision</small><svg class="icon"><use href="#i-arrow"/></svg></a><a class="menu-link" href="../overseas-site-prototype-v3/#os02"><strong>News</strong><small>Product releases and company updates</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-mail"/></svg><h3>Contact</h3></div><a class="menu-link" href="../v4/index.html"><strong>Contact Sales</strong><small>Product inquiries and enterprise licensing</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-head"><strong>Menu</strong><button id="mobileClose" type="button" aria-label="Close navigation"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div class="mobile-menus">
+      <div class="mobile-group"><button type="button" class="mobile-trigger">Products &amp; Downloads <svg class="icon"><use href="#i-chevron"/></svg></button><div class="mobile-panel"><a href="../product-detail-prototype-20261210/">GstarCAD 2027</a><a href="../product-detail-prototype-20261210/">GstarCAD Mechanical 2027</a><a href="../product-detail-prototype-20261210/">DWG FastView ↗</a><a href="#download">Download Center</a></div></div>
+      <div class="mobile-group"><button type="button" class="mobile-trigger">Industries &amp; Customers <svg class="icon"><use href="#i-chevron"/></svg></button><div class="mobile-panel"><a href="../architecture-industry-prototype-v1/">Architecture</a><a href="../manufacturing-industry-prototype-v1/">Mechanical</a><a href="../customer-stories-prototype-v1/#stories">All Customer Stories</a></div></div>
+      <div class="mobile-group"><button type="button" class="mobile-trigger">Partners <svg class="icon"><use href="#i-chevron"/></svg></button><div class="mobile-panel"><a href="../overseas-site-prototype-v3/#os09">Find a Local Reseller</a><a href="../overseas-site-prototype-v3/#os10">Browse Applications</a><a href="../overseas-site-prototype-v3/#os10">Developer Center</a><a href="../overseas-site-prototype-v3/#os15">Join Our Partner Network</a></div></div>
+      <div class="mobile-group"><button type="button" class="mobile-trigger">Support <svg class="icon"><use href="#i-chevron"/></svg></button><div class="mobile-panel"><a href="#faq">Installation &amp; Activation</a><a href="../overseas-site-prototype-v3/#os04">User Guides</a><a href="../overseas-site-prototype-v3/#os10">Video Tutorials</a><a href="../v4/index.html">Contact Technical Support</a><a href="https://blog.gstarcad.net/" target="_blank" rel="noopener">Gstarsoft Blog ↗</a></div></div>
+      <div class="mobile-group"><button type="button" class="mobile-trigger">About <svg class="icon"><use href="#i-chevron"/></svg></button><div class="mobile-panel"><a href="../overseas-site-prototype-v3/#os02">About Gstarsoft</a><a href="../overseas-site-prototype-v3/#os02">News</a><a href="../v4/index.html">Contact Sales</a></div></div>
+    </div>
+    <div class="mobile-actions"><a class="btn btn-primary" href="#download">Free Trial</a><a class="btn btn-store" href="../store-v1/index.html">Store ↗</a><a class="btn btn-ghost" href="../overseas-site-prototype-v3/#os09">Find a Reseller</a></div>
+  </aside>
+  <button class="drawer-scrim" id="drawerScrim" type="button" aria-label="Close navigation" hidden></button>
+
+  <main>
+    <section class="download-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="../overseas-site-prototype-v3/#os02">Home</a><span>/</span><span>Download Center</span></div>
+        <div class="download-hero-inner">
+          <div class="eyebrow">DOWNLOAD CENTER</div>
+          <h1>Download Center</h1>
+          <p>Download the latest and previous versions of GstarCAD, GstarBIM, DWG FastView and other Gstarsoft products for free trial or licensed use.</p>
+          <div class="download-quickfacts">
+            <span><svg class="icon"><use href="#i-check"/></svg> 30-day free trial</span>
+            <span><svg class="icon"><use href="#i-monitor"/></svg> Windows · macOS · Linux</span>
+            <span><svg class="icon"><use href="#i-lock"/></svg> No registration wall</span>
+            <span><svg class="icon"><use href="#i-refresh"/></svg> Previous versions</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="popular-section" id="popular">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">MOST POPULAR</div><h2>Start with our most requested downloads.</h2></div>
+          <p>Choose a core product below, or browse the full product list to filter by category and operating system.</p>
+        </div>
+
+        <div class="popular-grid">
+          <article class="download-card popular-card">
+            <div class="download-card-head">
+              <div class="download-icon"><svg class="icon"><use href="#i-ruler"/></svg></div>
+              <span class="popular-badge">MOST POPULAR</span>
+            </div>
+            <h3>GstarCAD 2027</h3>
+            <p>DWG-native 2D drafting and 3D modeling for everyday architecture, engineering and design work.</p>
+            <div class="download-meta"><b>Latest release · 2027</b><div class="platform-list"><span>Windows</span><span>macOS</span><span>Linux</span></div></div>
+            <div class="download-actions">
+              <button class="btn btn-primary" type="button" data-download data-name="GstarCAD 2027" data-version="Version 2027" data-type="Desktop CAD" data-platforms="windows macos linux">Download <svg class="icon"><use href="#i-download"/></svg></button>
+              <button class="release-link" type="button" data-release-note="GstarCAD 2027">Release notes</button>
+            </div>
+          </article>
+
+          <article class="download-card popular-card">
+            <div class="download-card-head">
+              <div class="download-icon"><svg class="icon"><use href="#i-wrench"/></svg></div>
+              <span class="popular-badge">FEATURED</span>
+            </div>
+            <h3>GstarCAD Mechanical 2027</h3>
+            <p>Professional mechanical drafting with standard parts, dimensions, annotations and production drawing workflows.</p>
+            <div class="download-meta"><b>Latest release · 2027</b><div class="platform-list"><span>Windows</span></div></div>
+            <div class="download-actions">
+              <button class="btn btn-primary" type="button" data-download data-name="GstarCAD Mechanical 2027" data-version="Version 2027" data-type="Mechanical CAD" data-platforms="windows">Download <svg class="icon"><use href="#i-download"/></svg></button>
+              <button class="release-link" type="button" data-release-note="GstarCAD Mechanical 2027">Release notes</button>
+            </div>
+          </article>
+
+          <article class="download-card popular-card">
+            <div class="download-card-head">
+              <div class="download-icon"><svg class="icon"><use href="#i-cloud"/></svg></div>
+              <span class="popular-badge">CROSS-DEVICE</span>
+            </div>
+            <h3>DWG FastView</h3>
+            <p>Open, view, edit and mark up DWG drawings across desktop, tablet and mobile devices.</p>
+            <div class="download-meta"><b>Latest release</b><div class="platform-list"><span>Windows</span><span>iOS</span><span>Android</span></div></div>
+            <div class="download-actions">
+              <button class="btn btn-primary" type="button" data-download data-name="DWG FastView" data-version="Latest release" data-type="DWG viewer &amp; editor" data-platforms="windows ios android">Download <svg class="icon"><use href="#i-download"/></svg></button>
+              <button class="release-link" type="button" data-release-note="DWG FastView">Release notes</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="all-downloads" id="download">
+      <div class="container">
+        <div class="download-head">
+          <div><div class="eyebrow">ALL PRODUCT DOWNLOADS</div><h2>Find the right product and platform.</h2></div>
+          <p>Filter all Gstarsoft products by category or operating system, or search by product name.</p>
+        </div>
+
+        <div class="download-filter">
+          <div class="download-filter-top">
+            <div class="category-tabs" role="tablist" aria-label="Filter downloads by category">
+              <button class="category-tab on" type="button" data-category-filter="all">All products</button>
+              <button class="category-tab" type="button" data-category-filter="cad">CAD &amp; BIM</button>
+              <button class="category-tab" type="button" data-category-filter="mechanical">Mechanical &amp; Industry</button>
+              <button class="category-tab" type="button" data-category-filter="viewer">Viewer &amp; Cloud</button>
+              <button class="category-tab" type="button" data-category-filter="ai">AI &amp; Add-ons</button>
+            </div>
+            <button class="clear-btn" id="clearDownloadFilters" type="button">Clear filters</button>
+          </div>
+          <div class="download-filter-grid">
+            <label class="dl-field"><span>Operating system / platform</span><select id="platformFilter"><option value="all">All platforms</option><option value="windows">Windows</option><option value="macos">macOS</option><option value="linux">Linux</option><option value="mobile">Mobile</option><option value="browser">Browser</option></select></label>
+            <label class="dl-field"><span>Search products</span><div class="dl-search"><svg class="icon"><use href="#i-search"/></svg><input id="downloadSearch" type="search" placeholder="Search product name, category or platform"></div></label>
+          </div>
+        </div>
+
+        <div class="download-results"><span id="downloadCount">Showing 11 of 11 products</span><span>Prototype product data; connect each button to the release CMS before launch.</span></div>
+
+        <div class="download-grid" id="downloadGrid">
+          <article class="download-card" data-category="cad" data-platforms="windows macos linux" data-search="gstarcad 2027 2d 3d dwg cad bim">
+            <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-ruler"/></svg></div><span class="tag">2D / 3D CAD</span></div>
+            <h3>GstarCAD 2027</h3><p>DWG-native 2D drafting and 3D modeling for design and documentation teams.</p>
+            <div class="download-meta"><b>Latest release · 2027</b><div class="platform-list"><span>Windows</span><span>macOS</span><span>Linux</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="GstarCAD 2027" data-version="Version 2027" data-type="Desktop CAD" data-platforms="windows macos linux">Download</button><button class="release-link" type="button" data-release-note="GstarCAD 2027">Release notes</button></div>
+          </article>
+
+          <article class="download-card" data-category="mechanical" data-platforms="windows" data-search="gstarcad mechanical 2027 mechanical drafting standard parts production">
+            <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-wrench"/></svg></div><span class="tag">Mechanical</span></div>
+            <h3>GstarCAD Mechanical 2027</h3><p>Professional mechanical drafting, standard parts and production drawing workflows.</p>
+            <div class="download-meta"><b>Latest release · 2027</b><div class="platform-list"><span>Windows</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="GstarCAD Mechanical 2027" data-version="Version 2027" data-type="Mechanical CAD" data-platforms="windows">Download</button><button class="release-link" type="button" data-release-note="GstarCAD Mechanical 2027">Release notes</button></div>
+          </article>
+
+          <article class="download-card" data-category="cad" data-platforms="windows" data-search="gstarbim 2027 bim modeling documentation coordination">
+            <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-building"/></svg></div><span class="tag">BIM</span></div>
+            <h3>GstarBIM 2027</h3><p>BIM modeling and documentation for multi-discipline architecture and engineering teams.</p>
+            <div class="download-meta"><b>Latest release · 2027</b><div class="platform-list"><span>Windows</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="GstarBIM 2027" data-version="Version 2027" data-type="BIM modeling" data-platforms="windows">Download</button><button class="release-link" type="button" data-release-note="GstarBIM 2027">Release notes</button></div>
+          </article>
+
+          <article class="download-card" data-category="mechanical" data-platforms="windows" data-search="gstarcad point cloud 2027 point cloud processing drafting">
+            <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-layers"/></svg></div><span class="tag">Point Cloud</span></div>
+            <h3>GstarCAD Point Cloud 2027</h3><p>Point cloud processing and drafting workflows for survey and engineering projects.</p>
+            <div class="download-meta"><b>Latest release · 2027</b><div class="platform-list"><span>Windows</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="GstarCAD Point Cloud 2027" data-version="Version 2027" data-type="Point cloud CAD" data-platforms="windows">Download</button><button class="release-link" type="button" data-release-note="GstarCAD Point Cloud 2027">Release notes</button></div>
+          </article>
+
+          <article class="download-card" data-category="cad" data-platforms="windows" data-search="houseplan 2.0 3d design real time rendering">
+            <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-grid"/></svg></div><span class="tag">3D Design</span></div>
+            <h3>Houseplan 2.0</h3><p>3D design and real-time rendering for residential and interior planning workflows.</p>
+            <div class="download-meta"><b>Latest release · 2.0</b><div class="platform-list"><span>Windows</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="Houseplan 2.0" data-version="Version 2.0" data-type="3D design" data-platforms="windows">Download</button><button class="release-link" type="button" data-release-note="Houseplan 2.0">Release notes</button></div>
+          </article>
+
+          <article class="download-card" data-category="viewer" data-platforms="windows mobile" data-search="dwg fastview dwg viewer mobile android ios">
+            <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-cloud"/></svg></div><span class="tag">Viewing</span></div>
+            <h3>DWG FastView</h3><p>Open, view, edit and mark up DWG drawings across desktop, tablet and mobile devices.</p>
+            <div class="download-meta"><b>Latest release</b><div class="platform-list"><span>Windows</span><span>iOS</span><span>Android</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="DWG FastView" data-version="Latest release" data-type="DWG viewer" data-platforms="windows ios android">Download</button><button class="release-link" type="button" data-release-note="DWG FastView">Release notes</button></div>
+          </article>
+
+          <article class="download-card" data-category="viewer" data-platforms="windows" data-search="dwg fastview plus dwg viewing comparison">
+            <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-compare"/></svg></div><span class="tag">Viewing</span></div>
+            <h3>DWG FastView Plus</h3><p>Advanced DWG viewing, comparison and review workflows for desktop teams.</p>
+            <div class="download-meta"><b>Latest release</b><div class="platform-list"><span>Windows</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="DWG FastView Plus" data-version="Latest release" data-type="DWG viewer &amp; compare" data-platforms="windows">Download</button><button class="release-link" type="button" data-release-note="DWG FastView Plus">Release notes</button></div>
+          </article>
+
+          <article class="download-card" data-category="viewer" data-platforms="windows" data-search="3d fastview lightweight 3d model viewer">
+            <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-grid"/></svg></div><span class="tag">3D Viewer</span></div>
+            <h3>3D FastView</h3><p>Lightweight 3D model viewing for quick review, measurement and project handoff.</p>
+            <div class="download-meta"><b>Latest release</b><div class="platform-list"><span>Windows</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="3D FastView" data-version="Latest release" data-type="3D viewer" data-platforms="windows">Download</button><button class="release-link" type="button" data-release-note="3D FastView">Release notes</button></div>
+          </article>
+
+          <article class="download-card" data-category="viewer" data-platforms="browser" data-search="gstarcad cloud browser based cad editing">
+            <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-cloud"/></svg></div><span class="tag">Cloud CAD</span></div>
+            <h3>GstarCAD Cloud</h3><p>Browser-based CAD editing for lightweight access to drawings without a desktop install.</p>
+            <div class="download-meta"><b>Web app</b><div class="platform-list"><span>Browser</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="GstarCAD Cloud" data-version="Web app" data-type="Browser CAD" data-platforms="browser">Open in browser</button><button class="release-link" type="button" data-release-note="GstarCAD Cloud">Release notes</button></div>
+          </article>
+
+          <article class="download-card" data-category="viewer" data-platforms="windows browser" data-search="gstarcad 365 cloud collaboration desktop web">
+            <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-users"/></svg></div><span class="tag">Collaboration</span></div>
+            <h3>GstarCAD 365</h3><p>Cloud-based design collaboration for sharing drawings, feedback and project updates.</p>
+            <div class="download-meta"><b>Latest release</b><div class="platform-list"><span>Windows</span><span>Browser</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="GstarCAD 365" data-version="Latest release" data-type="Cloud collaboration" data-platforms="windows browser">Get started</button><button class="release-link" type="button" data-release-note="GstarCAD 365">Release notes</button></div>
+          </article>
+
+          <article class="download-card" data-category="ai" data-platforms="windows" data-search="gstarrender ai rendering 3d cad visualization">
+            <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-spark"/></svg></div><span class="tag">AI Rendering</span></div>
+            <h3>GstarRender</h3><p>AI rendering for designers, turning CAD and BIM models into presentation-ready visuals.</p>
+            <div class="download-meta"><b>Latest release</b><div class="platform-list"><span>Windows</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="GstarRender" data-version="Latest release" data-type="AI rendering add-on" data-platforms="windows">Download</button><button class="release-link" type="button" data-release-note="GstarRender">Release notes</button></div>
+          </article>
+        </div>
+
+        <div class="download-empty" id="downloadEmpty" hidden>
+          <h3>No products match these filters.</h3>
+          <p>Try another category, platform or product name.</p>
+          <button class="btn btn-secondary" id="downloadEmptyReset" type="button">Clear all filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="archive-section" id="archive">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">PREVIOUS VERSIONS</div><h2>Access archived installers when a project needs them.</h2></div>
+          <p>Keep older releases available for compatibility testing, controlled upgrades and long-running projects.</p>
+        </div>
+        <div class="archive-table-wrap">
+          <table class="archive-table">
+            <thead><tr><th>Product</th><th>Version</th><th>Platform</th><th>Release notes</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>GstarCAD</td><td>2026</td><td>Windows 64-bit</td><td><button class="release-link" type="button" data-release-note="GstarCAD 2026">View notes</button></td><td><button class="btn btn-secondary" type="button" data-download data-name="GstarCAD 2026" data-version="Archive · 2026" data-type="Previous desktop CAD" data-platforms="windows">Download</button></td></tr>
+              <tr><td>GstarCAD</td><td>2025</td><td>Windows 64-bit</td><td><button class="release-link" type="button" data-release-note="GstarCAD 2025">View notes</button></td><td><button class="btn btn-secondary" type="button" data-download data-name="GstarCAD 2025" data-version="Archive · 2025" data-type="Previous desktop CAD" data-platforms="windows">Download</button></td></tr>
+              <tr><td>GstarCAD Mechanical</td><td>2026</td><td>Windows 64-bit</td><td><button class="release-link" type="button" data-release-note="GstarCAD Mechanical 2026">View notes</button></td><td><button class="btn btn-secondary" type="button" data-download data-name="GstarCAD Mechanical 2026" data-version="Archive · 2026" data-type="Previous mechanical CAD" data-platforms="windows">Download</button></td></tr>
+              <tr><td>GstarBIM</td><td>2026</td><td>Windows 64-bit</td><td><button class="release-link" type="button" data-release-note="GstarBIM 2026">View notes</button></td><td><button class="btn btn-secondary" type="button" data-download data-name="GstarBIM 2026" data-version="Archive · 2026" data-type="Previous BIM modeling" data-platforms="windows">Download</button></td></tr>
+              <tr><td>GstarCAD Point Cloud</td><td>2026</td><td>Windows 64-bit</td><td><button class="release-link" type="button" data-release-note="GstarCAD Point Cloud 2026">View notes</button></td><td><button class="btn btn-secondary" type="button" data-download data-name="GstarCAD Point Cloud 2026" data-version="Archive · 2026" data-type="Previous point cloud CAD" data-platforms="windows">Download</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="archive-note">Prototype archive rows for layout review. Final version history will be connected to the product release CMS.</p>
+      </div>
+    </section>
+
+    <section class="addon-section" id="addons">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">EXPLORE APPLICATIONS &amp; ADD-ONS</div><h2>Take the workflow beyond the core product.</h2></div>
+          <p>Connect AI capabilities, specialist solution applications and developer resources to the products your team already uses.</p>
+        </div>
+        <div class="addon-grid">
+          <article class="addon-card"><div class="card-icon"><svg class="icon"><use href="#i-spark"/></svg></div><h3>AI Applications</h3><p>Explore GstarRender, AI Design Agent and AI Pic2CAD for rendering, concept creation and drawing conversion.</p><a class="text-link" href="../product-detail-prototype-20261210/">Explore AI workflows <svg class="icon"><use href="#i-arrow"/></svg></a></article>
+          <article class="addon-card"><div class="card-icon"><svg class="icon"><use href="#i-layers"/></svg></div><h3>Solution Apps</h3><p>Find specialist applications that extend GstarCAD for mechanical, AEC and industry-specific workflows.</p><a class="text-link" href="../overseas-site-prototype-v3/#os10">Browse Applications <svg class="icon"><use href="#i-arrow"/></svg></a></article>
+          <article class="addon-card"><div class="card-icon"><svg class="icon"><use href="#i-code"/></svg></div><h3>Developer Center</h3><p>Access APIs, SDKs and developer documentation for custom tools, integrations and drawing automation.</p><a class="text-link" href="../overseas-site-prototype-v3/#os10">Visit Developer Center <svg class="icon"><use href="#i-arrow"/></svg></a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro"><div class="eyebrow">DOWNLOAD FAQ</div><h2>Questions before you install.</h2><p>Practical answers for trial downloads, supported systems and previous releases.</p></div>
+        <div class="faq-list">
+          <div class="faq-item"><button type="button" aria-expanded="true"><span>How do I download Gstarsoft products?</span><svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-panel"><p>Choose a product or filter the full list by category and operating system. Click Download, confirm the platform and continue to the installer link for that release.</p></div></div>
+          <div class="faq-item"><button type="button" aria-expanded="false"><span>Do I need an account to download a trial?</span><svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-panel"><p>The overseas trial download is designed to avoid a registration wall. Software activation and license management still follow the product's normal licensing process.</p></div></div>
+          <div class="faq-item"><button type="button" aria-expanded="false"><span>Which operating systems are supported?</span><svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-panel"><p>Support varies by product. GstarCAD 2027 is listed for Windows, macOS and Linux; other desktop, mobile and browser products show their supported platforms on each download card.</p></div></div>
+          <div class="faq-item"><button type="button" aria-expanded="false"><span>How do I choose the right version?</span><svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-panel"><p>Use the latest release for normal evaluation and new projects. Use an archived version only when a project, validated template or third-party workflow requires a specific previous release.</p></div></div>
+          <div class="faq-item"><button type="button" aria-expanded="false"><span>Can I download previous versions?</span><svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-panel"><p>Yes. Previous versions are listed in the archive section where available. Availability depends on product lifecycle and licensing status.</p></div></div>
+          <div class="faq-item"><button type="button" aria-expanded="false"><span>What should I do if the download fails?</span><svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-panel"><p>Check your connection and available disk space, then retry the download. If the problem continues, contact local partner support with the product name, release and operating system.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container final-cta-inner">
+        <div><div class="eyebrow cyan">LICENSING &amp; PURCHASING</div><h2>Need help choosing a version or license?</h2><p>Talk to Gstarsoft about trial setup, licensing options, deployment and the right download for your team.</p></div>
+        <div class="final-actions"><a class="btn btn-white btn-lg" href="../v4/index.html">Contact Sales</a><a class="btn btn-outline-light btn-lg" href="../overseas-site-prototype-v3/#os09">Find a Reseller</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="brand light" href="../overseas-site-prototype-v3/#os02"><span class="brand-mark">G</span><span class="brand-copy"><strong>Gstarsoft</strong><span>GLOBAL</span></span></a><p>Download trials, installers and archived releases for Gstarsoft CAD, BIM, viewing and AI workflows.</p><div class="footer-badges"><span>30-day free trial</span><span>Global support</span></div></div>
+      <div class="footer-col"><h3>Products</h3><a href="../product-detail-prototype-20261210/">GstarCAD 2027</a><a href="../product-detail-prototype-20261210/">GstarBIM 2027</a><a href="../product-detail-prototype-20261210/">DWG FastView</a><a href="../store-v1/index.html">Store</a></div>
+      <div class="footer-col"><h3>Downloads</h3><a href="#popular">Most popular</a><a href="#download">All products</a><a href="#archive">Previous versions</a><a href="#addons">Applications &amp; add-ons</a></div>
+      <div class="footer-col"><h3>Industries</h3><a href="../architecture-industry-prototype-v1/">Architecture</a><a href="../manufacturing-industry-prototype-v1/">Manufacturing</a><a href="../customer-stories-prototype-v1/">Customer Stories</a><a href="#faq">Download FAQ</a></div>
+      <div class="footer-col"><h3>Support</h3><a href="../overseas-site-prototype-v3/#os04">User Guides</a><a href="../overseas-site-prototype-v3/#os10">Video Tutorials</a><a href="../v4/index.html">Contact Support</a><a href="../overseas-site-prototype-v3/#os09">Find a Reseller</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 Gstarsoft. Prototype content for design review.</span><div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookie settings</a></div></div>
+  </footer>
+
+  <div class="download-modal-backdrop" id="downloadModalBackdrop" hidden>
+    <div class="download-modal" role="dialog" aria-modal="true" aria-labelledby="modalProduct">
+      <button class="download-modal-close" id="downloadModalClose" type="button" aria-label="Close download options"><svg class="icon"><use href="#i-close"/></svg></button>
+      <div class="eyebrow">DOWNLOAD OPTIONS</div>
+      <h3 id="modalProduct">Product</h3>
+      <p id="modalMeta">Version and type</p>
+      <div class="modal-option-list" id="modalPlatforms"></div>
+      <button class="btn btn-primary btn-lg" id="modalAction" type="button">Continue download <svg class="icon"><use href="#i-download"/></svg></button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
