@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>联系销售 - 产品咨询与企业授权 | 浩辰软件</title>
+<meta name="description" content="联系浩辰软件销售：产品咨询、企业授权与定制报价。填写需求，行业顾问将在 1 个工作日内联系您。">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/prototype.css">
+<link rel="stylesheet" href="assets/v4.css">
+<style>
+  .proto-back{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;border-radius:4px;font-size:12px;color:#AFC0D6;white-space:nowrap}
+  .proto-back:hover{background:rgba(255,255,255,.08);color:#fff}
+  .proto-switch{font-size:11.5px;font-weight:700;color:#FFD2B8;white-space:nowrap}
+  .nav-link.on{background:var(--brand-soft);color:var(--brand-dark)}
+
+  .req{color:var(--red);font-weight:700}
+  .opt{color:#8493A8;font-weight:400}
+  .page-head .page-title{font-size:38px}
+
+  .lead-wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:start}
+  .lead-card{padding:28px}
+  .lead-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .lead-head h3{font-size:21px}
+  .lead-head p{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+  .lead-seg{display:flex;gap:6px;margin-top:18px;background:var(--bg);padding:5px;border-radius:10px}
+  .lead-seg .seg{flex:1;height:38px;border-radius:7px;font-size:13px;font-weight:700;color:var(--muted);transition:.15s;white-space:nowrap}
+  .lead-seg .seg:hover{color:var(--ink)}
+  .lead-seg .seg.on{background:#fff;color:var(--brand-dark);box-shadow:var(--shadow-sm)}
+
+  .code-row{display:flex;gap:8px}
+  .code-row input{flex:1;min-width:0}
+  .code-btn{flex:none;height:38px;padding:0 12px;border-radius:6px;border:1px solid var(--brand);color:var(--brand);font-size:12px;font-weight:700;background:#fff;white-space:nowrap;transition:.15s}
+  .code-btn:hover{background:var(--brand-soft)}
+  .code-btn:disabled{border-color:var(--line);color:#9AA8BA;background:var(--bg);cursor:default}
+  .code-tip{display:none;font-size:11px;color:var(--teal);margin-top:4px}
+  .code-tip.show{display:block}
+
+  .field .err{display:none;font-size:11px;color:var(--red);margin-top:3px}
+  .field.invalid .err{display:block}
+  .field.invalid input,.field.invalid select{border-color:var(--red);box-shadow:0 0 0 3px rgba(176,58,46,.10)}
+  .field.hide{display:none}
+
+  .agree{display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:12px;color:var(--muted);line-height:1.55}
+  .agree input{margin-top:3px;width:15px;height:15px;accent-color:var(--brand);flex:none}
+  .agree a{color:var(--brand);text-decoration:underline}
+  .agree-err{display:none;font-size:11px;color:var(--red);margin-top:4px}
+  .agree-err.show{display:block}
+
+  .lead-success{display:none}
+  .lead-success.show{display:block}
+  .ok-ic{width:48px;height:48px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;margin-bottom:14px}
+  .ok-ic .icon{width:24px;height:24px;stroke-width:2.2}
+  .lead-success h3{font-size:22px}
+  .lead-success p{font-size:13px;color:var(--muted);margin-top:8px}
+  .sum-list{margin-top:16px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+  .sum-list li{display:flex;justify-content:space-between;gap:14px;padding:10px 13px;font-size:12.5px;border-bottom:1px solid var(--line-soft)}
+  .sum-list li:last-child{border-bottom:0}
+  .sum-list span{color:var(--muted);flex:none}
+  .sum-list b{font-weight:700;text-align:right}
+
+  .lead-side{display:flex;flex-direction:column;gap:16px}
+  .lead-side .panel{padding:24px}
+  .steps{display:flex;flex-direction:column;gap:15px;margin-top:16px}
+  .steps li{display:flex;gap:11px}
+  .steps b{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.12);color:#9CC4FF;display:grid;place-items:center;font-size:12px;font-weight:800}
+  .steps strong{display:block;font-size:13.5px;font-weight:700}
+  .steps span{display:block;font-size:11.5px;color:#9FB2C8;margin-top:2px;line-height:1.55}
+
+  .mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .mini-stats b{display:block;font-size:19px;font-weight:800;letter-spacing:-.2px}
+  .mini-stats span{display:block;font-size:10.5px;color:var(--muted)}
+
+  .phone-link{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:21px;font-weight:800;color:var(--brand);letter-spacing:.2px}
+  .phone-link:hover{color:var(--brand-dark)}
+
+  .trust-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:6px}
+  .trust-strip .t{border:1px solid var(--line);border-radius:10px;padding:18px;background:#fff;display:flex;gap:12px;align-items:center}
+  .trust-strip .t .icon{color:var(--brand);width:22px;height:22px}
+  .trust-strip .t b{display:block;font-size:14px;font-weight:800}
+  .trust-strip .t span{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+
+  .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+  .faq-list details{border:1px solid var(--line);border-radius:9px;background:#fff;padding:0 16px}
+  .faq-list summary{list-style:none;cursor:pointer;font-size:13.5px;font-weight:700;padding:14px 0;display:flex;align-items:center;gap:8px}
+  .faq-list summary::-webkit-details-marker{display:none}
+  .faq-list summary:after{content:"+";margin-left:auto;font-size:18px;color:#94A3B8;font-weight:400}
+  .faq-list details[open] summary:after{content:"−"}
+  .faq-list details p{font-size:12.5px;color:var(--muted);line-height:1.75;padding:0 0 14px}
+  .faq-list details p a{color:var(--brand)}
+
+  @media (max-width:991px){
+    .lead-wrap{grid-template-columns:1fr}
+    .trust-strip{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:639px){
+    .page-head .page-title{font-size:30px}
+    .lead-card{padding:20px 16px}
+    .lead-seg{flex-direction:column}
+    .lead-seg .seg{height:40px}
+    .form-grid{grid-template-columns:1fr}
+    .lead-side .panel{padding:20px 16px}
+    .trust-strip{grid-template-columns:1fr 1fr;gap:10px}
+    .trust-strip .t{padding:13px;flex-direction:column;align-items:flex-start;gap:6px}
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.9 2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7L12 3z"/><path d="M19 14l.7 1.9L21.6 17l-1.9.7L19 19.6l-.7-1.9L16.4 17l1.9-.7L19 14z"/></symbol>
+</svg>
+
+<div class="proto-bar">
+  <div class="proto-inner">
+    <span class="proto-label">GSTARSOFT · gstarsoft.cn · 中文站</span>
+    <nav class="proto-tabs" aria-label="原型页面切换">
+      <a class="proto-back" href="cn.html">← 返回改版首页</a>
+    </nav>
+    <span class="proto-switch">联系销售 · 留资表单</span>
+  </div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container nav-inner">
+    <a class="logo" href="cn.html" aria-label="浩辰软件首页">
+      <span class="logo-mark">G</span>
+      <span class="logo-text"><strong>浩辰软件</strong><span>GSTARSOFT</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <div class="nav-item"><a class="nav-link" href="cn.html#product">产品与下载</a></div>
+      <div class="nav-item"><a class="nav-link" href="cn.html#industry">行业与客户案例</a></div>
+      <div class="nav-item"><a class="nav-link" href="cn.html#download">下载中心</a></div>
+      <div class="nav-item"><a class="nav-link" href="cn.html#partners">生态与合作</a></div>
+      <div class="nav-item"><a class="nav-link on" href="contact.html">联系销售</a></div>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="cn.html#download">免费试用</a>
+      <a class="btn btn-primary" href="#leadForm">立即咨询</a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mainNav"><svg class="icon"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="container">
+    <div class="breadcrumb"><a href="cn.html">首页</a><span>/</span><span>联系销售</span></div>
+    <h1 class="page-title">联系销售</h1>
+    <p class="page-lead">产品咨询与企业授权。告诉我们您的行业、席位与使用场景，行业顾问将在 1 个工作日内联系您，提供定制方案、报价与试用支持。</p>
+    <div class="page-actions">
+      <span class="pill pill-blue">1 个工作日内响应</span>
+      <span class="pill pill-light">按席位与场景定制</span>
+      <span class="pill pill-light">30 天免费试用</span>
+    </div>
+  </div>
+</div>
+
+<section class="section tight" id="leadForm">
+  <div class="container">
+    <div class="lead-wrap">
+      <div class="panel lead-card">
+        <div class="lead-head">
+          <div>
+            <h3>提交您的需求</h3>
+            <p>国内不公开价格，所有报价按席位与行业方案定制。带 <b class="req">*</b> 为必填项。</p>
+          </div>
+          <span class="pill pill-blue">免费咨询</span>
+        </div>
+
+        <div class="lead-seg" role="tablist" aria-label="采购类型">
+          <button type="button" class="seg on" data-seg="enterprise" role="tab" aria-selected="true">企业单位采购</button>
+          <button type="button" class="seg" data-seg="edu" role="tab" aria-selected="false">教育机构采购</button>
+          <button type="button" class="seg" data-seg="personal" role="tab" aria-selected="false">个人学习使用</button>
+        </div>
+
+        <form id="leadFormEl" novalidate>
+          <div class="form-grid">
+            <div class="field" data-field="name">
+              <label for="name">姓名 <b class="req">*</b></label>
+              <input id="name" autocomplete="name" placeholder="请输入姓名">
+              <small class="err">请输入姓名</small>
+            </div>
+            <div class="field" data-field="phone">
+              <label for="phone">手机号 <b class="req">*</b></label>
+              <input id="phone" type="tel" inputmode="numeric" maxlength="11" autocomplete="tel" placeholder="请输入 11 位手机号">
+              <small class="err">请输入正确的 11 位手机号</small>
+            </div>
+
+            <div class="field full" data-field="code">
+              <label for="code">短信验证码 <b class="req">*</b></label>
+              <div class="code-row">
+                <input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 位验证码">
+                <button type="button" class="code-btn" id="sendCode">获取验证码</button>
+              </div>
+              <small class="code-tip" id="codeTip">验证码已发送（演示环境：输入任意 6 位数字即可）</small>
+              <small class="err">请输入 6 位短信验证码</small>
+            </div>
+
+            <div class="field full" data-field="company">
+              <label for="company" id="companyLabel">公司名称 <b class="req">*</b></label>
+              <input id="company" list="companyList" placeholder="请输入公司名称，可输入关键词搜索">
+              <datalist id="companyList">
+                <option>建筑设计院</option>
+                <option>工程勘察设计</option>
+                <option>机械制造</option>
+                <option>电力电气</option>
+                <option>市政基础设施</option>
+                <option>测绘地理信息</option>
+              </datalist>
+              <small class="err" id="companyErr">请输入公司名称</small>
+            </div>
+
+            <div class="field" data-field="position">
+              <label for="position">职位 <b class="req">*</b></label>
+              <input id="position" placeholder="如：设计院院长 / IT 经理">
+              <small class="err">请输入职位</small>
+            </div>
+            <div class="field" data-field="product">
+              <label for="product">意向产品 <b class="req">*</b></label>
+              <select id="product">
+                <option value="">请选择意向产品</option>
+                <option>浩辰CAD 2027 专业版</option>
+                <option>浩辰CAD 平台软件</option>
+                <option>浩辰CAD 建筑</option>
+                <option>浩辰CAD 机械</option>
+                <option>GstarBIM</option>
+                <option>浩辰3D 2027</option>
+                <option>浩辰CAD 看图王</option>
+                <option>其他 / 需要顾问推荐</option>
+              </select>
+              <small class="err">请选择意向产品</small>
+            </div>
+
+            <div class="field" data-field="seats">
+              <label for="seats">席位规模</label>
+              <select id="seats">
+                <option>1–9 人</option>
+                <option selected>10–49 人</option>
+                <option>50–99 人</option>
+                <option>100 人以上</option>
+                <option>暂不确定</option>
+              </select>
+            </div>
+            <div class="field" data-field="timeline">
+              <label for="timeline">计划采购时间</label>
+              <select id="timeline">
+                <option>1 个月内</option>
+                <option>1–3 个月</option>
+                <option>3 个月以上</option>
+                <option>暂不确定</option>
+              </select>
+            </div>
+
+            <div class="field full" data-field="need">
+              <label for="need">需求描述 <span class="opt">（选填）</span></label>
+              <textarea id="need" placeholder="例如：建筑设计，需要 20 个席位，关注历史图纸兼容与信创适配"></textarea>
+            </div>
+          </div>
+
+          <div class="agree">
+            <input type="checkbox" id="agree">
+            <label for="agree">我已阅读并同意 <a href="#" onclick="return false">《隐私政策》</a>，同意浩辰软件通过电话或短信与我联系。</label>
+          </div>
+          <small class="agree-err" id="agreeErr">请先阅读并勾选隐私政策</small>
+
+          <div class="form-foot">
+            <small>我们仅将您的信息用于本次咨询，不会向第三方泄露。</small>
+            <button class="btn btn-primary" type="submit">提交需求 <svg class="icon icon-sm"><use href="#i-arrow"/></svg></button>
+          </div>
+        </form>
+
+        <div class="lead-success" id="leadSuccess">
+          <div class="ok-ic"><svg class="icon"><use href="#i-check"/></svg></div>
+          <h3>已收到您的需求</h3>
+          <p>行业顾问将在 <b>1 个工作日内</b> 与您联系。以下是您提交的信息：</p>
+          <ul class="sum-list" id="sumList"></ul>
+          <div class="page-actions">
+            <a class="btn btn-primary" href="cn.html#download">先免费试用 30 天</a>
+            <button class="btn btn-ghost" type="button" id="againBtn">再提交一份</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lead-side">
+        <div class="panel dark">
+          <span class="pill" style="background:rgba(255,255,255,.12);color:#9CC4FF">专属顾问服务</span>
+          <h3 style="margin-top:12px">提交后会发生什么</h3>
+          <ol class="steps">
+            <li><b>1</b><div><strong>1 个工作日内联系</strong><span>顾问通过电话或微信确认您的行业与席位需求</span></div></li>
+            <li><b>2</b><div><strong>方案演示与兼容性评估</strong><span>按您的图纸类型和业务流程安排演示</span></div></li>
+            <li><b>3</b><div><strong>定制报价与授权方案</strong><span>提供永久授权 / 订阅 / 企业授权与发票方案</span></div></li>
+          </ol>
+        </div>
+
+        <div class="panel soft">
+          <h3>为什么选择浩辰</h3>
+          <div class="mini-stats">
+            <div><b>100 万+</b><span>全球用户</span></div>
+            <div><b>90+</b><span>国家与地区</span></div>
+            <div><b>30 天</b><span>免费试用</span></div>
+          </div>
+          <ul class="check-list">
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg>自主 CAD 内核，兼容 DWG/DXF</li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg>企业授权、统一管理与信创适配</li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg>本地化服务与实施支持</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>更想直接沟通？</h3>
+          <p>工作日 9:00–18:00，可直接致电销售顾问。</p>
+          <a class="phone-link" href="tel:4008001418"><svg class="icon"><use href="#i-phone"/></svg>400-800-1418</a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="trust-strip" style="margin-top:20px">
+      <div class="t"><svg class="icon"><use href="#i-clock"/></svg><div><b>1 个工作日内响应</b><span>专属行业顾问跟进</span></div></div>
+      <div class="t"><svg class="icon"><use href="#i-shield"/></svg><div><b>企业授权与合规</b><span>统一管理、信创适配、发票齐全</span></div></div>
+      <div class="t"><svg class="icon"><use href="#i-users"/></svg><div><b>100 万+ 全球用户</b><span>服务 90+ 国家与地区</span></div></div>
+      <div class="t"><svg class="icon"><use href="#i-spark"/></svg><div><b>30 天免费试用</b><span>无需绑定支付方式</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section soft tight">
+  <div class="container">
+    <div class="sec-head" style="margin-bottom:6px">
+      <div>
+        <div class="section-label">FAQ</div>
+        <h2>常见问题</h2>
+        <p>关于购买、授权与试用的常见疑问。</p>
+      </div>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>国内可以在线购买吗？</summary>
+        <p>国内不公开价格，统一走「获取报价 / 联系销售」。行业顾问会根据您的席位规模与使用场景提供定制方案和正式报价。</p>
+      </details>
+      <details>
+        <summary>提交表单后多久会有人联系？</summary>
+        <p>工作日提交后，行业顾问会在 <b>1 个工作日内在</b>通过您留下的手机号与您联系。</p>
+      </details>
+      <details>
+        <summary>可以先试用再决定吗？</summary>
+        <p>可以。提供 30 天免费试用，无需绑定支付方式；顾问可协助安排安装与上手。前往 <a href="cn.html#download">下载中心</a>。</p>
+      </details>
+      <details>
+        <summary>支持哪些授权方式？</summary>
+        <p>支持永久授权、订阅授权，以及面向大型企业与政企的按项目定制授权，可提供统一管理、信创适配与服务保障。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="cn.html"><span class="logo-mark">G</span><span class="logo-text"><strong>浩辰软件</strong><span>GSTARSOFT</span></span></a>
+        <p>自主可控的工业软件品牌，专注 CAD 平台与行业应用研发。</p>
+        <div class="footer-contact"><a href="tel:4008001418"><svg class="icon icon-sm"><use href="#i-phone"/></svg>400-800-1418</a><span><svg class="icon icon-sm"><use href="#i-pin"/></svg>苏州工业园区</span></div>
+      </div>
+      <div class="footer-col"><h4>产品与下载</h4><ul><li><a href="cn.html#product">浩辰CAD 平台软件</a></li><li><a href="cn.html#product">浩辰CAD 建筑</a></li><li><a href="cn.html#product">浩辰CAD 机械</a></li><li><a href="cn.html#download">下载中心</a></li></ul></div>
+      <div class="footer-col"><h4>行业与案例</h4><ul><li><a href="cn.html#industry">建筑设计</a></li><li><a href="cn.html#industry">机电暖通</a></li><li><a href="cn.html#industry">电力电气</a></li><li><a href="cn.html#industry">机械制造</a></li></ul></div>
+      <div class="footer-col"><h4>生态与合作</h4><ul><li><a href="cn.html#partners">二开伙伴应用</a></li><li><a href="cn.html#partners">授权经销商</a></li><li><a href="cn.html#partners">成为合作伙伴</a></li></ul></div>
+      <div class="footer-col"><h4>关于</h4><ul><li><a href="cn.html#home">公司介绍</a></li><li><a href="cn.html#home">新闻动态</a></li><li><a href="contact.html">联系我们</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 浩辰软件 版权所有 · 苏ICP备XXXXXXXX号（待补充）</span><nav><a href="#">隐私政策</a><a href="#">网站地图</a><a href="contact.html">联系我们</a></nav></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var seg = "enterprise";
+  var body = document.body;
+  var toggle = document.getElementById("mobileToggle");
+  var nav = document.getElementById("mainNav");
+  toggle.addEventListener("click", function(){
+    var open = body.classList.toggle("nav-open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.innerHTML = open
+      ? '<svg class="icon"><use href="#i-close"/></svg>'
+      : '<svg class="icon"><use href="#i-menu"/></svg>';
+  });
+  nav.addEventListener("click", function(e){
+    if(e.target.closest("a")) body.classList.remove("nav-open");
+  });
+
+  var form = document.getElementById("leadFormEl");
+  var success = document.getElementById("leadSuccess");
+  var segBtns = Array.prototype.slice.call(document.querySelectorAll(".lead-seg .seg"));
+
+  function setSeg(id){
+    seg = id;
+    segBtns.forEach(function(b){
+      var on = b.getAttribute("data-seg") === id;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    var companyField = form.querySelector('[data-field="company"]');
+    var positionField = form.querySelector('[data-field="position"]');
+    var seatsField = form.querySelector('[data-field="seats"]');
+    var label = document.getElementById("companyLabel");
+    var input = document.getElementById("company");
+    var err = document.getElementById("companyErr");
+    if(id === "edu"){
+      label.innerHTML = '学校名称 <b class="req">*</b>';
+      input.placeholder = "请输入学校 / 学院名称";
+      err.textContent = "请输入学校名称";
+    } else {
+      label.innerHTML = '公司名称 <b class="req">*</b>';
+      input.placeholder = "请输入公司名称，可输入关键词搜索";
+      err.textContent = "请输入公司名称";
+    }
+    companyField.classList.toggle("hide", id === "personal");
+    positionField.classList.toggle("hide", id === "personal");
+    seatsField.classList.toggle("hide", id === "personal");
+  }
+  segBtns.forEach(function(b){
+    b.addEventListener("click", function(){ setSeg(b.getAttribute("data-seg")); });
+  });
+
+  // 支持 ?type=edu / personal / enterprise 预选
+  var m = location.search.match(/[?&]type=(enterprise|edu|personal)/);
+  if(m) setSeg(m[1]);
+
+  var sendBtn = document.getElementById("sendCode");
+  var codeTip = document.getElementById("codeTip");
+  var timer = null, left = 0;
+  function tick(){
+    left--;
+    if(left <= 0){
+      clearInterval(timer); timer = null;
+      sendBtn.disabled = false;
+      sendBtn.textContent = "重新获取";
+    } else {
+      sendBtn.textContent = left + "s 后重发";
+    }
+  }
+  sendBtn.addEventListener("click", function(){
+    var phone = document.getElementById("phone");
+    if(!/^1[3-9]\d{9}$/.test(phone.value.trim())){
+      phone.closest(".field").classList.add("invalid");
+      phone.focus();
+      return;
+    }
+    phone.closest(".field").classList.remove("invalid");
+    sendBtn.disabled = true;
+    left = 60;
+    sendBtn.textContent = "60s 后重发";
+    tick();
+    timer = setInterval(tick, 1000);
+    codeTip.classList.add("show");
+  });
+
+  function showErr(field, on){
+    var el = form.querySelector('[data-field="' + field + '"]');
+    if(el) el.classList.toggle("invalid", !!on);
+  }
+
+  form.addEventListener("input", function(e){
+    var f = e.target.closest(".field");
+    if(f) f.classList.remove("invalid");
+  });
+  form.addEventListener("change", function(e){
+    var f = e.target.closest(".field");
+    if(f) f.classList.remove("invalid");
+    if(e.target.id === "agree") document.getElementById("agreeErr").classList.remove("show");
+  });
+
+  function maskPhone(p){ return p.replace(/^(\d{3})\d{4}(\d{4})$/, "$1****$2"); }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("name").value.trim();
+    var phone = document.getElementById("phone").value.trim();
+    var code = document.getElementById("code").value.trim();
+    var company = document.getElementById("company").value.trim();
+    var position = document.getElementById("position").value.trim();
+    var product = document.getElementById("product").value;
+    var seats = document.getElementById("seats").value;
+    var timeline = document.getElementById("timeline").value;
+    var need = document.getElementById("need").value.trim();
+    var agree = document.getElementById("agree").checked;
+
+    var bad = [];
+    if(name.length < 2){ showErr("name", true); bad.push("name"); }
+    if(!/^1[3-9]\d{9}$/.test(phone)){ showErr("phone", true); bad.push("phone"); }
+    if(!/^\d{6}$/.test(code)){ showErr("code", true); bad.push("code"); }
+    if(seg !== "personal" && company.length < 2){ showErr("company", true); bad.push("company"); }
+    if(seg !== "personal" && position.length < 2){ showErr("position", true); bad.push("position"); }
+    if(!product){ showErr("product", true); bad.push("product"); }
+    var agreeErr = document.getElementById("agreeErr");
+    if(!agree){ agreeErr.classList.add("show"); bad.push("agree"); }
+    if(bad.length){
+      var first = form.querySelector('[data-field="' + bad[0] + '"] input, [data-field="' + bad[0] + '"] select, #agree');
+      if(bad[0] === "agree") first = document.getElementById("agree");
+      if(first && first.focus) first.focus();
+      return;
+    }
+
+    var rows = [
+      ["采购类型", seg === "enterprise" ? "企业单位采购" : seg === "edu" ? "教育机构采购" : "个人学习使用"],
+      ["姓名", name],
+      ["手机号", maskPhone(phone)],
+      [seg === "edu" ? "学校名称" : "公司名称", seg === "personal" ? "—" : company],
+      ["职位", seg === "personal" ? "—" : position],
+      ["意向产品", product],
+      ["席位规模", seg === "personal" ? "—" : seats],
+      ["计划采购时间", timeline],
+      ["需求描述", need || "—"]
+    ];
+    document.getElementById("sumList").innerHTML = rows.map(function(r){
+      return "<li><span>" + r[0] + "</span><b>" + r[1].replace(/[<>&]/g, function(c){ return {"<":"&lt;",">":"&gt;","&":"&amp;"}[c]; }) + "</b></li>";
+    }).join("");
+
+    form.style.display = "none";
+    document.querySelector(".lead-seg").style.display = "none";
+    success.classList.add("show");
+    success.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  document.getElementById("againBtn").addEventListener("click", function(){
+    success.classList.remove("show");
+    form.style.display = "";
+    document.querySelector(".lead-seg").style.display = "";
+    form.reset();
+    form.querySelectorAll(".field.invalid").forEach(function(f){ f.classList.remove("invalid"); });
+    document.getElementById("agreeErr").classList.remove("show");
+    codeTip.classList.remove("show");
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+})();
+</script>
+</body>
+</html>
