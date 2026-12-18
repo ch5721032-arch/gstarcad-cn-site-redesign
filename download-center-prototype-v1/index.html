@@ -176,7 +176,6 @@
             <div class="download-meta"><b>Latest release · 2027</b><div class="platform-list"><span>Windows</span><span>macOS</span><span>Linux</span></div></div>
             <div class="download-actions">
               <button class="btn btn-primary" type="button" data-download data-name="GstarCAD 2027" data-version="Version 2027" data-type="Desktop CAD" data-platforms="windows macos linux">Download <svg class="icon"><use href="#i-download"/></svg></button>
-              <button class="release-link" type="button" data-release-note="GstarCAD 2027">Release notes</button>
             </div>
           </article>
 
@@ -190,7 +189,6 @@
             <div class="download-meta"><b>Latest release · 2027</b><div class="platform-list"><span>Windows</span></div></div>
             <div class="download-actions">
               <button class="btn btn-primary" type="button" data-download data-name="GstarCAD Mechanical 2027" data-version="Version 2027" data-type="Mechanical CAD" data-platforms="windows">Download <svg class="icon"><use href="#i-download"/></svg></button>
-              <button class="release-link" type="button" data-release-note="GstarCAD Mechanical 2027">Release notes</button>
             </div>
           </article>
 
@@ -204,7 +202,6 @@
             <div class="download-meta"><b>Latest release</b><div class="platform-list"><span>Windows</span><span>iOS</span><span>Android</span></div></div>
             <div class="download-actions">
               <button class="btn btn-primary" type="button" data-download data-name="DWG FastView" data-version="Latest release" data-type="DWG viewer &amp; editor" data-platforms="windows ios android">Download <svg class="icon"><use href="#i-download"/></svg></button>
-              <button class="release-link" type="button" data-release-note="DWG FastView">Release notes</button>
             </div>
           </article>
         </div>
@@ -230,6 +227,7 @@
             <button class="clear-btn" id="clearDownloadFilters" type="button">Clear filters</button>
           </div>
           <div class="download-filter-grid">
+            <label class="dl-field"><span>Release year</span><select id="yearFilter"><option value="all">All years</option><option value="2027">2027</option><option value="2026">2026</option><option value="2025">2025</option></select></label>
             <label class="dl-field"><span>Operating system / platform</span><select id="platformFilter"><option value="all">All platforms</option><option value="windows">Windows</option><option value="macos">macOS</option><option value="linux">Linux</option><option value="mobile">Mobile</option><option value="browser">Browser</option></select></label>
             <label class="dl-field"><span>Search products</span><div class="dl-search"><svg class="icon"><use href="#i-search"/></svg><input id="downloadSearch" type="search" placeholder="Search product name, category or platform"></div></label>
           </div>
@@ -238,81 +236,81 @@
         <div class="download-results"><span id="downloadCount">Showing 11 of 11 products</span><span>Prototype product data; connect each button to the release CMS before launch.</span></div>
 
         <div class="download-grid" id="downloadGrid">
-          <article class="download-card" data-category="cad" data-platforms="windows macos linux" data-search="gstarcad 2027 2d 3d dwg cad bim">
+          <article class="download-card" data-category="cad" data-platforms="windows macos linux" data-years="2027 2026 2025" data-search="gstarcad 2d 3d dwg cad bim">
             <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-ruler"/></svg></div><span class="tag">2D / 3D CAD</span></div>
-            <h3>GstarCAD 2027</h3><p>DWG-native 2D drafting and 3D modeling for design and documentation teams.</p>
-            <div class="download-meta"><b>Latest release · 2027</b><div class="platform-list"><span>Windows</span><span>macOS</span><span>Linux</span></div></div>
-            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="GstarCAD 2027" data-version="Version 2027" data-type="Desktop CAD" data-platforms="windows macos linux">Download</button><button class="release-link" type="button" data-release-note="GstarCAD 2027">Release notes</button></div>
+            <h3>GstarCAD</h3><p>DWG-native 2D drafting and 3D modeling for design and documentation teams.</p>
+            <div class="download-meta"><b class="version-label">Latest release · 2027</b><div class="platform-list"><span>Windows</span><span>macOS</span><span>Linux</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="GstarCAD" data-version="Version 2027" data-type="Desktop CAD" data-platforms="windows macos linux">Download</button></div>
           </article>
 
-          <article class="download-card" data-category="mechanical" data-platforms="windows" data-search="gstarcad mechanical 2027 mechanical drafting standard parts production">
+          <article class="download-card" data-category="mechanical" data-platforms="windows" data-years="2027 2026 2025" data-search="gstarcad mechanical mechanical drafting standard parts production">
             <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-wrench"/></svg></div><span class="tag">Mechanical</span></div>
-            <h3>GstarCAD Mechanical 2027</h3><p>Professional mechanical drafting, standard parts and production drawing workflows.</p>
-            <div class="download-meta"><b>Latest release · 2027</b><div class="platform-list"><span>Windows</span></div></div>
-            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="GstarCAD Mechanical 2027" data-version="Version 2027" data-type="Mechanical CAD" data-platforms="windows">Download</button><button class="release-link" type="button" data-release-note="GstarCAD Mechanical 2027">Release notes</button></div>
+            <h3>GstarCAD Mechanical</h3><p>Professional mechanical drafting, standard parts and production drawing workflows.</p>
+            <div class="download-meta"><b class="version-label">Latest release · 2027</b><div class="platform-list"><span>Windows</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="GstarCAD Mechanical" data-version="Version 2027" data-type="Mechanical CAD" data-platforms="windows">Download</button></div>
           </article>
 
-          <article class="download-card" data-category="cad" data-platforms="windows" data-search="gstarbim 2027 bim modeling documentation coordination">
+          <article class="download-card" data-category="cad" data-platforms="windows" data-years="2027 2026 2025" data-search="gstarbim bim modeling documentation coordination">
             <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-building"/></svg></div><span class="tag">BIM</span></div>
-            <h3>GstarBIM 2027</h3><p>BIM modeling and documentation for multi-discipline architecture and engineering teams.</p>
-            <div class="download-meta"><b>Latest release · 2027</b><div class="platform-list"><span>Windows</span></div></div>
-            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="GstarBIM 2027" data-version="Version 2027" data-type="BIM modeling" data-platforms="windows">Download</button><button class="release-link" type="button" data-release-note="GstarBIM 2027">Release notes</button></div>
+            <h3>GstarBIM</h3><p>BIM modeling and documentation for multi-discipline architecture and engineering teams.</p>
+            <div class="download-meta"><b class="version-label">Latest release · 2027</b><div class="platform-list"><span>Windows</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="GstarBIM" data-version="Version 2027" data-type="BIM modeling" data-platforms="windows">Download</button></div>
           </article>
 
-          <article class="download-card" data-category="mechanical" data-platforms="windows" data-search="gstarcad point cloud 2027 point cloud processing drafting">
+          <article class="download-card" data-category="mechanical" data-platforms="windows" data-years="2027 2026 2025" data-search="gstarcad point cloud point cloud processing drafting">
             <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-layers"/></svg></div><span class="tag">Point Cloud</span></div>
-            <h3>GstarCAD Point Cloud 2027</h3><p>Point cloud processing and drafting workflows for survey and engineering projects.</p>
-            <div class="download-meta"><b>Latest release · 2027</b><div class="platform-list"><span>Windows</span></div></div>
-            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="GstarCAD Point Cloud 2027" data-version="Version 2027" data-type="Point cloud CAD" data-platforms="windows">Download</button><button class="release-link" type="button" data-release-note="GstarCAD Point Cloud 2027">Release notes</button></div>
+            <h3>GstarCAD Point Cloud</h3><p>Point cloud processing and drafting workflows for survey and engineering projects.</p>
+            <div class="download-meta"><b class="version-label">Latest release · 2027</b><div class="platform-list"><span>Windows</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="GstarCAD Point Cloud" data-version="Version 2027" data-type="Point cloud CAD" data-platforms="windows">Download</button></div>
           </article>
 
-          <article class="download-card" data-category="cad" data-platforms="windows" data-search="houseplan 2.0 3d design real time rendering">
+          <article class="download-card" data-category="cad" data-platforms="windows" data-years="2027 2026 2025" data-search="houseplan 2.0 3d design real time rendering">
             <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-grid"/></svg></div><span class="tag">3D Design</span></div>
             <h3>Houseplan 2.0</h3><p>3D design and real-time rendering for residential and interior planning workflows.</p>
-            <div class="download-meta"><b>Latest release · 2.0</b><div class="platform-list"><span>Windows</span></div></div>
-            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="Houseplan 2.0" data-version="Version 2.0" data-type="3D design" data-platforms="windows">Download</button><button class="release-link" type="button" data-release-note="Houseplan 2.0">Release notes</button></div>
+            <div class="download-meta"><b class="version-label">Latest release · 2.0</b><div class="platform-list"><span>Windows</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="Houseplan 2.0" data-version="Version 2.0" data-type="3D design" data-platforms="windows">Download</button></div>
           </article>
 
-          <article class="download-card" data-category="viewer" data-platforms="windows mobile" data-search="dwg fastview dwg viewer mobile android ios">
+          <article class="download-card" data-category="viewer" data-platforms="windows mobile" data-years="2027 2026 2025" data-search="dwg fastview dwg viewer mobile android ios">
             <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-cloud"/></svg></div><span class="tag">Viewing</span></div>
             <h3>DWG FastView</h3><p>Open, view, edit and mark up DWG drawings across desktop, tablet and mobile devices.</p>
-            <div class="download-meta"><b>Latest release</b><div class="platform-list"><span>Windows</span><span>iOS</span><span>Android</span></div></div>
-            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="DWG FastView" data-version="Latest release" data-type="DWG viewer" data-platforms="windows ios android">Download</button><button class="release-link" type="button" data-release-note="DWG FastView">Release notes</button></div>
+            <div class="download-meta"><b class="version-label">Latest release</b><div class="platform-list"><span>Windows</span><span>iOS</span><span>Android</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="DWG FastView" data-version="Latest release" data-type="DWG viewer" data-platforms="windows ios android">Download</button></div>
           </article>
 
-          <article class="download-card" data-category="viewer" data-platforms="windows" data-search="dwg fastview plus dwg viewing comparison">
+          <article class="download-card" data-category="viewer" data-platforms="windows" data-years="2027 2026 2025" data-search="dwg fastview plus dwg viewing comparison">
             <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-compare"/></svg></div><span class="tag">Viewing</span></div>
             <h3>DWG FastView Plus</h3><p>Advanced DWG viewing, comparison and review workflows for desktop teams.</p>
-            <div class="download-meta"><b>Latest release</b><div class="platform-list"><span>Windows</span></div></div>
-            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="DWG FastView Plus" data-version="Latest release" data-type="DWG viewer &amp; compare" data-platforms="windows">Download</button><button class="release-link" type="button" data-release-note="DWG FastView Plus">Release notes</button></div>
+            <div class="download-meta"><b class="version-label">Latest release</b><div class="platform-list"><span>Windows</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="DWG FastView Plus" data-version="Latest release" data-type="DWG viewer &amp; compare" data-platforms="windows">Download</button></div>
           </article>
 
-          <article class="download-card" data-category="viewer" data-platforms="windows" data-search="3d fastview lightweight 3d model viewer">
+          <article class="download-card" data-category="viewer" data-platforms="windows" data-years="2027 2026 2025" data-search="3d fastview lightweight 3d model viewer">
             <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-grid"/></svg></div><span class="tag">3D Viewer</span></div>
             <h3>3D FastView</h3><p>Lightweight 3D model viewing for quick review, measurement and project handoff.</p>
-            <div class="download-meta"><b>Latest release</b><div class="platform-list"><span>Windows</span></div></div>
-            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="3D FastView" data-version="Latest release" data-type="3D viewer" data-platforms="windows">Download</button><button class="release-link" type="button" data-release-note="3D FastView">Release notes</button></div>
+            <div class="download-meta"><b class="version-label">Latest release</b><div class="platform-list"><span>Windows</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="3D FastView" data-version="Latest release" data-type="3D viewer" data-platforms="windows">Download</button></div>
           </article>
 
-          <article class="download-card" data-category="viewer" data-platforms="browser" data-search="gstarcad cloud browser based cad editing">
+          <article class="download-card" data-category="viewer" data-platforms="browser" data-years="2027 2026 2025" data-search="gstarcad cloud browser based cad editing">
             <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-cloud"/></svg></div><span class="tag">Cloud CAD</span></div>
             <h3>GstarCAD Cloud</h3><p>Browser-based CAD editing for lightweight access to drawings without a desktop install.</p>
-            <div class="download-meta"><b>Web app</b><div class="platform-list"><span>Browser</span></div></div>
-            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="GstarCAD Cloud" data-version="Web app" data-type="Browser CAD" data-platforms="browser">Open in browser</button><button class="release-link" type="button" data-release-note="GstarCAD Cloud">Release notes</button></div>
+            <div class="download-meta"><b class="version-label">Web app</b><div class="platform-list"><span>Browser</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="GstarCAD Cloud" data-version="Web app" data-type="Browser CAD" data-platforms="browser">Open in browser</button></div>
           </article>
 
-          <article class="download-card" data-category="viewer" data-platforms="windows browser" data-search="gstarcad 365 cloud collaboration desktop web">
+          <article class="download-card" data-category="viewer" data-platforms="windows browser" data-years="2027 2026 2025" data-search="gstarcad 365 cloud collaboration desktop web">
             <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-users"/></svg></div><span class="tag">Collaboration</span></div>
             <h3>GstarCAD 365</h3><p>Cloud-based design collaboration for sharing drawings, feedback and project updates.</p>
-            <div class="download-meta"><b>Latest release</b><div class="platform-list"><span>Windows</span><span>Browser</span></div></div>
-            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="GstarCAD 365" data-version="Latest release" data-type="Cloud collaboration" data-platforms="windows browser">Get started</button><button class="release-link" type="button" data-release-note="GstarCAD 365">Release notes</button></div>
+            <div class="download-meta"><b class="version-label">Latest release</b><div class="platform-list"><span>Windows</span><span>Browser</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="GstarCAD 365" data-version="Latest release" data-type="Cloud collaboration" data-platforms="windows browser">Get started</button></div>
           </article>
 
-          <article class="download-card" data-category="ai" data-platforms="windows" data-search="gstarrender ai rendering 3d cad visualization">
+          <article class="download-card" data-category="ai" data-platforms="windows" data-years="2027 2026 2025" data-search="gstarrender ai rendering 3d cad visualization">
             <div class="download-card-head"><div class="download-icon"><svg class="icon"><use href="#i-spark"/></svg></div><span class="tag">AI Rendering</span></div>
             <h3>GstarRender</h3><p>AI rendering for designers, turning CAD and BIM models into presentation-ready visuals.</p>
-            <div class="download-meta"><b>Latest release</b><div class="platform-list"><span>Windows</span></div></div>
-            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="GstarRender" data-version="Latest release" data-type="AI rendering add-on" data-platforms="windows">Download</button><button class="release-link" type="button" data-release-note="GstarRender">Release notes</button></div>
+            <div class="download-meta"><b class="version-label">Latest release</b><div class="platform-list"><span>Windows</span></div></div>
+            <div class="download-actions"><button class="btn btn-primary" type="button" data-download data-name="GstarRender" data-version="Latest release" data-type="AI rendering add-on" data-platforms="windows">Download</button></div>
           </article>
         </div>
 

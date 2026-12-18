@@ -95,6 +95,7 @@
 
   /* Download filters */
   const categoryTabs = [...document.querySelectorAll("[data-category-filter]")];
+  const yearFilter = document.getElementById("yearFilter");
   const platformFilter = document.getElementById("platformFilter");
   const downloadSearch = document.getElementById("downloadSearch");
   const clearDownloadFilters = document.getElementById("clearDownloadFilters");
@@ -104,29 +105,44 @@
   const cards = [...document.querySelectorAll("#downloadGrid .download-card")];
   let activeCategory = "all";
 
+  cards.forEach((card) => {
+    const label = card.querySelector(".version-label");
+    const button = card.querySelector("[data-download]");
+    if (label) card.dataset.latestLabel = label.textContent;
+    if (button) card.dataset.latestVersion = button.dataset.version;
+  });
+
   function applyDownloadFilters() {
+    const year = yearFilter.value;
     const platform = platformFilter.value;
     const query = downloadSearch.value.trim().toLowerCase();
     let visible = 0;
 
     cards.forEach((card) => {
+      const years = (card.dataset.years || "").split(/\s+/);
       const platforms = (card.dataset.platforms || "").split(/\s+/);
       const matchesCategory = activeCategory === "all" || card.dataset.category === activeCategory;
+      const matchesYear = year === "all" || years.includes(year);
       const matchesPlatform = platform === "all" || platforms.includes(platform);
       const haystack = `${card.dataset.search || ""} ${card.innerText}`.toLowerCase();
       const matchesQuery = !query || haystack.includes(query);
-      const show = matchesCategory && matchesPlatform && matchesQuery;
+      const label = card.querySelector(".version-label");
+      const button = card.querySelector("[data-download]");
+      if (label) label.textContent = year === "all" ? card.dataset.latestLabel : `${year} release`;
+      if (button) button.dataset.version = year === "all" ? card.dataset.latestVersion : `Version ${year}`;
+      const show = matchesCategory && matchesYear && matchesPlatform && matchesQuery;
       card.classList.toggle("is-hidden", !show);
       if (show) visible += 1;
     });
 
-    downloadCount.textContent = `Showing ${visible} of ${cards.length} products`;
+    downloadCount.textContent = `Showing ${visible} of ${cards.length} products${year === "all" ? "" : ` · ${year} releases`}`;
     downloadEmpty.hidden = visible !== 0;
   }
 
   function resetDownloadFilters() {
     activeCategory = "all";
     categoryTabs.forEach((tab) => tab.classList.toggle("on", tab.dataset.categoryFilter === "all"));
+    yearFilter.value = "all";
     platformFilter.value = "all";
     downloadSearch.value = "";
     applyDownloadFilters();
@@ -139,6 +155,7 @@
       applyDownloadFilters();
     });
   });
+  yearFilter.addEventListener("change", applyDownloadFilters);
   platformFilter.addEventListener("change", applyDownloadFilters);
   downloadSearch.addEventListener("input", applyDownloadFilters);
   clearDownloadFilters.addEventListener("click", resetDownloadFilters);
@@ -200,10 +217,6 @@
     closeDownloadModal();
     showToast(`Prototype action: connect the ${name} installer URL in CMS.`);
   });
-  document.querySelectorAll("[data-release-note]").forEach((button) => {
-    button.addEventListener("click", () => showToast(`Prototype action: open ${button.dataset.releaseNote} release notes from CMS.`));
-  });
-
   /* FAQ accordion */
   const faqItems = [...document.querySelectorAll(".faq-item")];
   faqItems.forEach((item) => {
