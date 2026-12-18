@@ -97,7 +97,6 @@
   const resellerSearch = document.getElementById("resellerSearch");
   const regionFilter = document.getElementById("regionFilter");
   const productFilter = document.getElementById("productFilter");
-  const serviceFilter = document.getElementById("serviceFilter");
   const clearResellerFilters = document.getElementById("clearResellerFilters");
   const partnerEmptyReset = document.getElementById("partnerEmptyReset");
   const partnerCount = document.getElementById("partnerCount");
@@ -108,18 +107,15 @@
     const query = resellerSearch.value.trim().toLowerCase();
     const region = regionFilter.value;
     const product = productFilter.value;
-    const service = serviceFilter.value;
     let visible = 0;
 
     partnerCards.forEach((card) => {
       const products = (card.dataset.products || "").split(/\s+/);
-      const services = (card.dataset.services || "").split(/\s+/);
       const matchesRegion = region === "all" || card.dataset.region === region;
       const matchesProduct = product === "all" || products.includes(product);
-      const matchesService = service === "all" || services.includes(service);
       const haystack = `${card.dataset.search || ""} ${card.innerText}`.toLowerCase();
       const matchesQuery = !query || haystack.includes(query);
-      const show = matchesRegion && matchesProduct && matchesService && matchesQuery;
+      const show = matchesRegion && matchesProduct && matchesQuery;
       card.classList.toggle("is-hidden", !show);
       if (show) visible += 1;
     });
@@ -132,14 +128,12 @@
     resellerSearch.value = "";
     regionFilter.value = "all";
     productFilter.value = "all";
-    serviceFilter.value = "all";
     applyResellerFilters();
   }
 
   resellerSearch.addEventListener("input", applyResellerFilters);
   regionFilter.addEventListener("change", applyResellerFilters);
   productFilter.addEventListener("change", applyResellerFilters);
-  serviceFilter.addEventListener("change", applyResellerFilters);
   clearResellerFilters.addEventListener("click", resetResellerFilters);
   partnerEmptyReset.addEventListener("click", resetResellerFilters);
   applyResellerFilters();
