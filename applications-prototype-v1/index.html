@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browse Applications | Gstarsoft</title>
+  <meta name="description" content="Browse GstarCAD partner applications and developer resources for industry workflows and secondary development.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/applications.css">
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H6a4 4 0 0 1-.3-8 7 7 0 0 1 13.6 1.8A3.2 3.2 0 0 1 17.5 19z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1L12 2z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-.8.6-1.7 1.2-1.7 2.2"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m3 17 14-14 4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="m9 15 6-6M9 9h6v6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7h-5V2"/><path d="M20 7a9 9 0 1 0 2 8"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5-5L12 3.6 9.6 6 7.3 3.7a4 4 0 0 0 5 5L4 17l3 3 8.3-8.3a4 4 0 0 0 0-5.4z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7L12 3z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  </svg>
+
+  <div class="proto-bar">
+    <div class="container proto-inner">
+      <span class="proto-label">APPLICATION DIRECTORY &amp; DEVELOPER ECOSYSTEM PROTOTYPE</span>
+      <div class="proto-links">
+        <a href="../overseas-site-prototype-v3/">Site prototype ↗</a>
+        <a href="../reseller-locator-prototype-v1/">Find a Reseller ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a class="brand" href="../overseas-site-prototype-v3/#os02" aria-label="Gstarsoft home"><span class="brand-mark">G</span><span class="brand-copy"><strong>Gstarsoft</strong><span>GLOBAL</span></span></a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <div class="nav-item has-mega"><button class="nav-trigger" type="button" aria-expanded="false" data-menu="products">Products &amp; Downloads <svg class="icon chev"><use href="#i-chevron"/></svg></button></div>
+        <div class="nav-item has-mega"><button class="nav-trigger" type="button" aria-expanded="false" data-menu="industries">Industries &amp; Customers <svg class="icon chev"><use href="#i-chevron"/></svg></button></div>
+        <div class="nav-item has-mega"><button class="nav-trigger" type="button" aria-expanded="false" data-menu="partners">Partners <svg class="icon chev"><use href="#i-chevron"/></svg></button></div>
+        <div class="nav-item has-mega"><button class="nav-trigger" type="button" aria-expanded="false" data-menu="support">Support <svg class="icon chev"><use href="#i-chevron"/></svg></button></div>
+        <div class="nav-item has-mega"><button class="nav-trigger" type="button" aria-expanded="false" data-menu="about">About <svg class="icon chev"><use href="#i-chevron"/></svg></button></div>
+      </nav>
+      <div class="header-actions">
+        <button class="lang-btn" type="button">EN ▾</button>
+        <a class="btn btn-ghost" href="../download-center-prototype-v1/">Free Trial</a>
+        <a class="btn btn-store" href="../store-v1/index.html">Store ↗</a>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open navigation" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+
+    <div class="mega-host" id="megaHost" aria-hidden="true">
+      <section class="mega-panel" data-menu-panel="products">
+        <div class="mega-products">
+          <div class="mega-main">
+            <div class="ai-band"><div class="ai-band-copy"><span class="eyebrow-small">AI APPLICATIONS · PINNED</span><strong>GstarRender</strong><small>AI rendering for designers</small></div><span class="tag-new">NEW</span><div class="ai-options"><span>AI Design Agent</span><span>AI Pic2CAD</span><span>GstarRender</span></div></div>
+            <div class="mega-product-groups">
+              <div class="mega-group"><div class="group-title">2D / 3D / BIM</div><a href="../product-detail-prototype-20261210/"><strong>GstarCAD 2027</strong><small>2D drafting &amp; 3D modeling</small></a><a href="../product-detail-prototype-20261210/"><strong>GstarCAD Cloud</strong><small>Browser-based CAD editing</small></a><a href="../product-detail-prototype-20261210/"><strong>GstarBIM 2027</strong><small>BIM modeling &amp; documentation</small></a><a href="../product-detail-prototype-20261210/"><strong>Houseplan 2.0</strong><small>3D design &amp; real-time rendering</small></a></div>
+              <div class="mega-group"><div class="group-title">Viewing &amp; Collaboration</div><a href="../product-detail-prototype-20261210/"><strong>DWG FastView ↗</strong><small>DWG viewing &amp; editing across devices</small></a><a href="../product-detail-prototype-20261210/"><strong>DWG FastView Plus</strong><small>Advanced DWG viewing &amp; comparison</small></a><a href="../product-detail-prototype-20261210/"><strong>3D FastView</strong><small>Lightweight 3D model viewing</small></a><a href="../product-detail-prototype-20261210/"><strong>GstarCAD 365</strong><small>Cloud-based design collaboration</small></a></div>
+              <div class="mega-group"><div class="group-title">Industry Products</div><a href="../product-detail-prototype-20261210/"><strong>GstarCAD Mechanical 2027</strong><small>Professional mechanical drafting</small></a><a href="../product-detail-prototype-20261210/"><strong>GstarCAD Point Cloud 2027</strong><small>Point cloud processing &amp; drafting</small></a></div>
+            </div>
+          </div>
+          <aside class="mega-feature"><span class="eyebrow-small">FEATURED</span><h3>GstarCAD 2027</h3><p>New release. Perpetual licence. Buy once, own it forever.</p><div class="mega-feature-actions"><a class="btn btn-primary btn-sm" href="../product-detail-prototype-20261210/">Explore</a><a class="btn btn-outline-light btn-sm" href="../download-center-prototype-v1/">Free Trial</a></div></aside>
+          <div class="mega-foot"><a href="../download-center-prototype-v1/">↓ Download Center</a></div>
+        </div>
+      </section>
+
+      <section class="mega-panel" data-menu-panel="industries">
+        <div class="menu-columns three-col">
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-building"/></svg><h3>AEC (Architecture, Engineering &amp; Construction)</h3></div><a class="menu-link" href="../architecture-industry-prototype-v1/"><strong>Architecture</strong><small>Architectural design &amp; BIM coordination</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-wrench"/></svg><h3>Manufacturing</h3></div><a class="menu-link" href="../manufacturing-industry-prototype-v1/"><strong>Mechanical</strong><small>Mechanical design &amp; drafting</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-users"/></svg><h3>Customers</h3></div><a class="menu-link" href="../customer-stories-prototype-v1/#stories"><strong>All Customer Stories</strong><small>Explore real-world customer success stories</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </section>
+
+      <section class="mega-panel" data-menu-panel="partners">
+        <div class="menu-columns four-col">
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-pin"/></svg><h3>Find a Reseller</h3></div><a class="menu-link" href="../reseller-locator-prototype-v1/#directory"><strong>Find a Local Reseller</strong><small>Local purchasing &amp; technical support</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-layers"/></svg><h3>Solution Apps</h3></div><a class="menu-link" href="#applications"><strong>Browse Applications</strong><small>Extend GstarCAD with third-party applications</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-code"/></svg><h3>Developers</h3></div><a class="menu-link" href="#developers"><strong>Developer Center</strong><small>APIs, SDKs &amp; developer documentation</small><svg class="icon"><use href="#i-arrow"/></svg></a><a class="menu-link" href="#developers"><strong>Become a Developer</strong><small>Join the Gstarsoft developer network</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-users"/></svg><h3>Become a Partner</h3></div><a class="menu-link" href="../overseas-site-prototype-v3/#os15"><strong>Join Our Partner Network</strong><small>Become a reseller or solution partner</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </section>
+
+      <section class="mega-panel" data-menu-panel="support">
+        <div class="menu-columns three-col">
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-help"/></svg><h3>Support &amp; Learning</h3></div><div class="support-links-grid"><a class="menu-link" href="../download-center-prototype-v1/#faq"><strong>Installation &amp; Activation</strong><small>Installation guides and license activation</small></a><a class="menu-link" href="../overseas-site-prototype-v3/#os04"><strong>User Guides</strong><small>Product documentation and feature guides</small></a><a class="menu-link" href="../overseas-site-prototype-v3/#os10"><strong>Video Tutorials</strong><small>Step-by-step CAD tutorials</small></a><a class="menu-link" href="../overseas-site-prototype-v3/#os15"><strong>Tips &amp; Tricks</strong><small>Practical tips for everyday CAD workflows</small></a></div></div>
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-mail"/></svg><h3>Contact Support</h3></div><a class="menu-link" href="../reseller-locator-prototype-v1/#directory"><strong>Local Partner Support</strong><small>Find technical support in your region</small><svg class="icon"><use href="#i-arrow"/></svg></a><a class="menu-link" href="../v4/index.html"><strong>Contact Technical Support</strong><small>Get help directly from Gstarsoft</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-file"/></svg><h3>Blog</h3></div><a class="menu-link" href="https://blog.gstarcad.net/" target="_blank" rel="noopener"><strong>Gstarsoft Blog ↗</strong><small>Technical articles, product updates and industry insights</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </section>
+
+      <section class="mega-panel" data-menu-panel="about">
+        <div class="menu-columns two-col">
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-building"/></svg><h3>Company</h3></div><a class="menu-link" href="../overseas-site-prototype-v3/#os02"><strong>About Gstarsoft</strong><small>Our company, history and vision</small><svg class="icon"><use href="#i-arrow"/></svg></a><a class="menu-link" href="../overseas-site-prototype-v3/#os02"><strong>News</strong><small>Product releases and company updates</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+          <div class="menu-column"><div class="menu-column-head"><svg class="icon"><use href="#i-mail"/></svg><h3>Contact</h3></div><a class="menu-link" href="../v4/index.html"><strong>Contact Sales</strong><small>Product inquiries and enterprise licensing</small><svg class="icon"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-head"><strong>Menu</strong><button id="mobileClose" type="button" aria-label="Close navigation"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div class="mobile-menus">
+      <div class="mobile-group"><button type="button" class="mobile-trigger">Products &amp; Downloads <svg class="icon"><use href="#i-chevron"/></svg></button><div class="mobile-panel"><a href="../product-detail-prototype-20261210/">GstarCAD 2027</a><a href="../product-detail-prototype-20261210/">GstarCAD Mechanical 2027</a><a href="../product-detail-prototype-20261210/">DWG FastView ↗</a><a href="../download-center-prototype-v1/">Download Center</a></div></div>
+      <div class="mobile-group"><button type="button" class="mobile-trigger">Industries &amp; Customers <svg class="icon"><use href="#i-chevron"/></svg></button><div class="mobile-panel"><a href="../architecture-industry-prototype-v1/">Architecture</a><a href="../manufacturing-industry-prototype-v1/">Mechanical</a><a href="../customer-stories-prototype-v1/#stories">All Customer Stories</a></div></div>
+      <div class="mobile-group"><button type="button" class="mobile-trigger">Partners <svg class="icon"><use href="#i-chevron"/></svg></button><div class="mobile-panel"><a href="../reseller-locator-prototype-v1/#directory">Find a Local Reseller</a><a href="#applications">Browse Applications</a><a href="#developers">Developer Center</a><a href="../overseas-site-prototype-v3/#os15">Join Our Partner Network</a></div></div>
+      <div class="mobile-group"><button type="button" class="mobile-trigger">Support <svg class="icon"><use href="#i-chevron"/></svg></button><div class="mobile-panel"><a href="../download-center-prototype-v1/#faq">Installation &amp; Activation</a><a href="../overseas-site-prototype-v3/#os04">User Guides</a><a href="../overseas-site-prototype-v3/#os10">Video Tutorials</a><a href="../v4/index.html">Contact Technical Support</a><a href="https://blog.gstarcad.net/" target="_blank" rel="noopener">Gstarsoft Blog ↗</a></div></div>
+      <div class="mobile-group"><button type="button" class="mobile-trigger">About <svg class="icon"><use href="#i-chevron"/></svg></button><div class="mobile-panel"><a href="../overseas-site-prototype-v3/#os02">About Gstarsoft</a><a href="../overseas-site-prototype-v3/#os02">News</a><a href="../v4/index.html">Contact Sales</a></div></div>
+    </div>
+    <div class="mobile-actions"><a class="btn btn-primary" href="../download-center-prototype-v1/">Free Trial</a><a class="btn btn-store" href="../store-v1/index.html">Store ↗</a><a class="btn btn-ghost" href="../reseller-locator-prototype-v1/#directory">Find a Reseller</a></div>
+  </aside>
+  <button class="drawer-scrim" id="drawerScrim" type="button" aria-label="Close navigation" hidden></button>
+
+  <main>
+    <section class="apps-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="../overseas-site-prototype-v3/#os02">Home</a><span>/</span><a href="../overseas-site-prototype-v3/#os14">Partners</a><span>/</span><span>Browse Applications</span></div>
+        <div class="apps-hero-grid">
+          <div>
+            <div class="eyebrow">APPLICATIONS &amp; DEVELOPER ECOSYSTEM</div>
+            <h1>Applications built for GstarCAD workflows.</h1>
+            <p>We work with independent developers and solution partners to deliver industry-specific applications, automation tools and integrations for GstarCAD.</p>
+            <div class="apps-hero-actions">
+              <a class="btn btn-primary btn-lg" href="#applications">Browse applications <svg class="icon"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn-outline-light btn-lg" href="#developers">Developer resources</a>
+            </div>
+            <div class="apps-stats">
+              <div><b>7</b><span>Application categories</span></div>
+              <div><b>12</b><span>Sample directory entries</span></div>
+              <div><b>5</b><span>Developer interfaces</span></div>
+            </div>
+          </div>
+          <div class="extension-panel">
+            <div class="extension-head"><span>GstarCAD extension layer</span><span>Partner developed</span></div>
+            <div class="extension-canvas">
+              <svg viewBox="0 0 520 336" fill="none" aria-hidden="true">
+                <path d="M260 168 130 82M260 168 392 78M260 168 104 268M260 168 410 265M260 168V44" stroke="rgba(127,212,245,.28)" stroke-dasharray="5 5"/>
+                <circle cx="260" cy="168" r="112" stroke="rgba(127,212,245,.1)"/>
+                <circle cx="260" cy="168" r="68" stroke="rgba(127,212,245,.1)"/>
+              </svg>
+              <div class="extension-core"><b>GstarCAD</b><span>Core platform</span></div>
+              <div class="extension-node aec">AEC tools</div>
+              <div class="extension-node survey">Survey &amp; civil</div>
+              <div class="extension-node mech">Mechanical</div>
+              <div class="extension-node ai">AI workflow</div>
+              <div class="extension-node api">Custom APIs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="apps-directory" id="applications">
+      <div class="container">
+        <div class="apps-head">
+          <div><div class="eyebrow">APPLICATION DIRECTORY</div><h2>Find a specialist application for your workflow.</h2></div>
+          <p>Browse partner-built applications by industry, name or popularity. Applications are provided by independent developers unless otherwise marked; final listings require compatibility and authorization checks.</p>
+        </div>
+
+        <div class="app-toolbar">
+          <div class="app-category-tabs" role="tablist" aria-label="Filter applications by category">
+            <button class="app-category-tab on" type="button" data-app-category-filter="all">All applications</button>
+            <button class="app-category-tab" type="button" data-app-category-filter="aec">AEC</button>
+            <button class="app-category-tab" type="button" data-app-category-filter="mechanical">Mechanical</button>
+            <button class="app-category-tab" type="button" data-app-category-filter="manufacturing">Manufacturing</button>
+            <button class="app-category-tab" type="button" data-app-category-filter="hvac">HVAC &amp; Piping</button>
+            <button class="app-category-tab" type="button" data-app-category-filter="electrical">Electrical</button>
+            <button class="app-category-tab" type="button" data-app-category-filter="structural">Structural</button>
+            <button class="app-category-tab" type="button" data-app-category-filter="other">Other Apps</button>
+          </div>
+          <div class="app-control-row">
+            <label class="app-field"><span>Search applications</span><div class="app-search-wrap"><svg class="icon"><use href="#i-search"/></svg><input id="appSearch" type="search" placeholder="Application name, workflow or capability"></div></label>
+            <label class="app-field"><span>Sort by</span><select id="appSort"><option value="recent">Recently added</option><option value="popular">Most popular</option><option value="alphabetical">Alphabetical</option></select></label>
+            <button class="app-clear-btn" id="clearAppFilters" type="button">Clear filters</button>
+          </div>
+        </div>
+
+        <div class="app-results"><span id="appCount">Showing 12 of 12 applications</span><span>Partner names, compatibility and support details are confirmed on each application profile.</span></div>
+
+        <div class="application-grid" id="appGrid">
+          <article class="application-card" data-category="other" data-name="Spatial Manager for GstarCAD" data-date="2026-11-03" data-popularity="5766" data-search="spatial manager gis spatial data import export other apps">
+            <div class="app-card-top"><div class="app-icon"><svg class="icon"><use href="#i-globe"/></svg></div><div class="app-badge-stack"><span class="app-badge">Other Apps</span><span class="app-date">2026-11-03</span></div></div>
+            <h3>Spatial Manager for GstarCAD</h3><div class="app-source">PARTNER APPLICATION</div>
+            <p>Import, export, manage and enhance spatial data inside GstarCAD without switching to a separate GIS application.</p>
+            <div class="app-tags"><span>Spatial data</span><span>GIS</span><span>Import / export</span></div>
+            <div class="app-card-actions"><button class="btn btn-secondary" type="button" data-app-detail data-category="Other Apps" data-name="Spatial Manager for GstarCAD" data-description="Import, export, manage and enhance spatial data inside GstarCAD without switching to a separate GIS application." data-features="Spatial data import and export|Direct editing inside GstarCAD|Simplified GIS data exchange" data-compatibility="Compatibility must be confirmed for the target GstarCAD release and operating system.">View details</button></div>
+          </article>
+
+          <article class="application-card" data-category="aec" data-name="TopoCDS" data-date="2026-12-13" data-popularity="1" data-search="topocds survey coordinate drawings terrain profiles aec">
+            <div class="app-card-top"><div class="app-icon"><svg class="icon"><use href="#i-ruler"/></svg></div><div class="app-badge-stack"><span class="app-badge">AEC</span><span class="app-date">2026-12-13</span></div></div>
+            <h3>TopoCDS</h3><div class="app-source">PARTNER APPLICATION</div>
+            <p>Turns survey coordinate files into site plans, cross-sections, longitudinal profiles, Excel quantity tables and TIN surfaces.</p>
+            <div class="app-tags"><span>Survey</span><span>Terrain</span><span>Profiles</span></div>
+            <div class="app-card-actions"><button class="btn btn-secondary" type="button" data-app-detail data-category="AEC" data-name="TopoCDS" data-description="Turns survey coordinate files into site plans, cross-sections, longitudinal profiles, Excel quantity tables and TIN surfaces." data-features="Site plans and cross-sections|Longitudinal profiles and volumes|Excel quantity tables and PDF output" data-compatibility="Tested with GstarCAD 2025 in the current listing. Confirm the exact build before deployment.">View details</button></div>
+          </article>
+
+          <article class="application-card" data-category="aec" data-name="CapCad" data-date="2026-11-22" data-popularity="7" data-search="capcad road markings traffic signs barriers aec">
+            <div class="app-card-top"><div class="app-icon"><svg class="icon"><use href="#i-grid"/></svg></div><div class="app-badge-stack"><span class="app-badge">AEC</span><span class="app-date">2026-11-22</span></div></div>
+            <h3>CapCad</h3><div class="app-source">PARTNER APPLICATION</div>
+            <p>Road markings, traffic signs, safety barriers and standards-based reports for highway and public-realm drawings.</p>
+            <div class="app-tags"><span>Roads</span><span>Signage</span><span>Reports</span></div>
+            <div class="app-card-actions"><button class="btn btn-secondary" type="button" data-app-detail data-category="AEC" data-name="CapCad" data-description="Road markings, traffic signs, safety barriers and standards-based reports for highway and public-realm drawings." data-features="Carriageway markings and vertical signage|Safety barriers and guide signs|Standards-based reporting" data-compatibility="Supports GstarCAD 2023 and later, excluding LT editions.">View details</button></div>
+          </article>
+
+          <article class="application-card" data-category="aec" data-name="Plan Chat - Sketch to CAD" data-date="2026-10-28" data-popularity="42" data-search="plan chat sketch photo floor plan ai dwg aec">
+            <div class="app-card-top"><div class="app-icon"><svg class="icon"><use href="#i-spark"/></svg></div><div class="app-badge-stack"><span class="app-badge">AEC</span><span class="app-date">2026-10-28</span></div></div>
+            <h3>Plan Chat - Sketch to CAD</h3><div class="app-source">PARTNER APPLICATION</div>
+            <p>Converts a sketch, image of a floor plan or text brief into layered, dimensioned DWG content inside the drawing.</p>
+            <div class="app-tags"><span>AI drafting</span><span>Floor plans</span><span>DWG</span></div>
+            <div class="app-card-actions"><button class="btn btn-secondary" type="button" data-app-detail data-category="AEC" data-name="Plan Chat - Sketch to CAD" data-description="Converts a sketch, image of a floor plan or text brief into layered, dimensioned DWG content inside the drawing." data-features="Sketch and image input|Layered, dimensioned DWG output|Works within the drawing workflow" data-compatibility="Supports GstarCAD 2020 and later on Windows 10/11 according to the listing.">View details</button></div>
+          </article>
+
+          <article class="application-card" data-category="structural" data-name="AddoBAR" data-date="2026-06-26" data-popularity="71" data-search="addobar reinforcement rebar structural bending schedules">
+            <div class="app-card-top"><div class="app-icon"><svg class="icon"><use href="#i-layers"/></svg></div><div class="app-badge-stack"><span class="app-badge">Structural</span><span class="app-date">2026-06-26</span></div></div>
+            <h3>AddoBAR</h3><div class="app-source">PARTNER APPLICATION</div>
+            <p>Intelligent reinforcement detailing with 3D rebar objects, automatic bending schedules, clash checks and Excel export.</p>
+            <div class="app-tags"><span>Rebar</span><span>Bending schedules</span><span>Clash checks</span></div>
+            <div class="app-card-actions"><button class="btn btn-secondary" type="button" data-app-detail data-category="Structural" data-name="AddoBAR" data-description="Intelligent reinforcement detailing with 3D rebar objects, automatic bending schedules, clash checks and Excel export." data-features="3D rebar objects and schedules|Sort, filter and Excel export|Clash checks and survey tools" data-compatibility="Listed for GstarCAD 2025–2026, 64-bit Standard, Pro and Plus editions.">View details</button></div>
+          </article>
+
+          <article class="application-card" data-category="other" data-name="RebarWin" data-date="2026-10-01" data-popularity="13" data-search="rebarwin rebar detailing production delivery traceability other apps">
+            <div class="app-card-top"><div class="app-icon"><svg class="icon"><use href="#i-compare"/></svg></div><div class="app-badge-stack"><span class="app-badge">Other Apps</span><span class="app-date">2026-10-01</span></div></div>
+            <h3>RebarWin</h3><div class="app-source">PARTNER APPLICATION</div>
+            <p>Rebar detailing application with optional modules for production, delivery control and heat-number traceability.</p>
+            <div class="app-tags"><span>Rebar detailing</span><span>Production</span><span>Traceability</span></div>
+            <div class="app-card-actions"><button class="btn btn-secondary" type="button" data-app-detail data-category="Other Apps" data-name="RebarWin" data-description="Rebar detailing application with optional modules for production, delivery control and heat-number traceability." data-features="Rebar detailing workflow|Production and delivery modules|Heat-number traceability" data-compatibility="Confirm compatibility with the target GstarCAD release and regional detailing standard.">View details</button></div>
+          </article>
+
+          <article class="application-card" data-category="other" data-name="TcpMDT" data-date="2026-06-23" data-popularity="588" data-search="tcpmdt surveying civil gnss drones terrain roads earthworks other apps">
+            <div class="app-card-top"><div class="app-icon"><svg class="icon"><use href="#i-ruler"/></svg></div><div class="app-badge-stack"><span class="app-badge">Other Apps</span><span class="app-date">2026-06-23</span></div></div>
+            <h3>TcpMDT</h3><div class="app-source">PARTNER APPLICATION</div>
+            <p>Surveying and civil tools for total stations, GNSS and drone data, terrain models, roads and earthworks directly in CAD.</p>
+            <div class="app-tags"><span>Survey</span><span>Civil</span><span>Earthworks</span></div>
+            <div class="app-card-actions"><button class="btn btn-secondary" type="button" data-app-detail data-category="Other Apps" data-name="TcpMDT" data-description="Surveying and civil tools for total stations, GNSS and drone data, terrain models, roads and earthworks directly in CAD." data-features="Total station, GNSS and drone import|Terrain, contours and profiles|Road and earthworks design support" data-compatibility="Listed for 64-bit GstarCAD Professional and related releases; confirm the exact version before use.">View details</button></div>
+          </article>
+
+          <article class="application-card" data-category="aec" data-name="Smart Slope Generator" data-date="2026-08-26" data-popularity="31" data-search="smart slope generator hatching embankments civil aec">
+            <div class="app-card-top"><div class="app-icon"><svg class="icon"><use href="#i-building"/></svg></div><div class="app-badge-stack"><span class="app-badge">AEC</span><span class="app-date">2026-08-26</span></div></div>
+            <h3>Smart Slope Generator</h3><div class="app-source">PARTNER APPLICATION</div>
+            <p>Creates engineering slope hatching between crest and toe lines with live preview, colouring and automatic layers.</p>
+            <div class="app-tags"><span>Civil</span><span>Hatching</span><span>Automation</span></div>
+            <div class="app-card-actions"><button class="btn btn-secondary" type="button" data-app-detail data-category="AEC" data-name="Smart Slope Generator" data-description="Creates engineering slope hatching between crest and toe lines with live preview, colouring and automatic layers." data-features="Crest and toe curve selection|Live preview and cut/fill colouring|Automatic slope layers" data-compatibility="Confirm the installed GstarCAD release before deployment.">View details</button></div>
+          </article>
+
+          <article class="application-card" data-category="mechanical" data-name="Sample Mechanical Parts Library" data-date="2026-11-18" data-popularity="120" data-search="mechanical parts library standard parts fasteners sample">
+            <div class="app-card-top"><div class="app-icon"><svg class="icon"><use href="#i-wrench"/></svg></div><div class="app-badge-stack"><span class="app-badge">Mechanical</span><span class="app-date">2026-11-18</span></div></div>
+            <h3>Sample Mechanical Parts Library</h3><div class="app-source">SAMPLE APPLICATION</div>
+            <p>Example directory entry for standard parts, fasteners and reusable mechanical components inserted into drawings.</p>
+            <div class="app-tags"><span>Standard parts</span><span>Components</span><span>Mechanical</span></div>
+            <div class="app-card-actions"><button class="btn btn-secondary" type="button" data-app-detail data-category="Mechanical" data-name="Sample Mechanical Parts Library" data-description="Example directory entry for standard parts, fasteners and reusable mechanical components inserted into drawings." data-features="Reusable standard parts|Drawing insertion workflow|Example application record" data-compatibility="Sample content for prototype review; final compatibility and publisher details require confirmation.">View details</button></div>
+          </article>
+
+          <article class="application-card" data-category="manufacturing" data-name="Sample Tooling CAD Assistant" data-date="2026-09-12" data-popularity="86" data-search="tooling cad assistant mold manufacturing production sample">
+            <div class="app-card-top"><div class="app-icon"><svg class="icon"><use href="#i-grid"/></svg></div><div class="app-badge-stack"><span class="app-badge">Manufacturing</span><span class="app-date">2026-09-12</span></div></div>
+            <h3>Sample Tooling CAD Assistant</h3><div class="app-source">SAMPLE APPLICATION</div>
+            <p>Example application for mold bases, tooling components and manufacturing drawing checks inside GstarCAD.</p>
+            <div class="app-tags"><span>Tooling</span><span>Mold base</span><span>Production</span></div>
+            <div class="app-card-actions"><button class="btn btn-secondary" type="button" data-app-detail data-category="Manufacturing" data-name="Sample Tooling CAD Assistant" data-description="Example application for mold bases, tooling components and manufacturing drawing checks inside GstarCAD." data-features="Tooling component library|Manufacturing drawing checks|Example application record" data-compatibility="Sample content for prototype review; confirm final publisher details and release compatibility.">View details</button></div>
+          </article>
+
+          <article class="application-card" data-category="hvac" data-name="Sample HVAC Duct Toolkit" data-date="2026-08-21" data-popularity="64" data-search="hvac duct toolkit piping ventilation sample">
+            <div class="app-card-top"><div class="app-icon"><svg class="icon"><use href="#i-cloud"/></svg></div><div class="app-badge-stack"><span class="app-badge">HVAC &amp; Piping</span><span class="app-date">2026-08-21</span></div></div>
+            <h3>Sample HVAC Duct Toolkit</h3><div class="app-source">SAMPLE APPLICATION</div>
+            <p>Example application for duct routing, sizing and coordinated HVAC drawing output in building projects.</p>
+            <div class="app-tags"><span>Duct routing</span><span>Sizing</span><span>HVAC</span></div>
+            <div class="app-card-actions"><button class="btn btn-secondary" type="button" data-app-detail data-category="HVAC &amp; Piping" data-name="Sample HVAC Duct Toolkit" data-description="Example application for duct routing, sizing and coordinated HVAC drawing output in building projects." data-features="Duct routing workflow|Sizing and annotation support|Example application record" data-compatibility="Sample content for prototype review; final compatibility and publisher details require confirmation.">View details</button></div>
+          </article>
+
+          <article class="application-card" data-category="electrical" data-name="Sample Panel Schedule Assistant" data-date="2026-07-09" data-popularity="55" data-search="electrical panel schedule circuit drawing reports sample">
+            <div class="app-card-top"><div class="app-icon"><svg class="icon"><use href="#i-zap"/></svg></div><div class="app-badge-stack"><span class="app-badge">Electrical</span><span class="app-date">2026-07-09</span></div></div>
+            <h3>Sample Panel Schedule Assistant</h3><div class="app-source">SAMPLE APPLICATION</div>
+            <p>Example application for electrical panel schedules, circuit data and drawing-linked reports.</p>
+            <div class="app-tags"><span>Panel schedules</span><span>Circuits</span><span>Electrical</span></div>
+            <div class="app-card-actions"><button class="btn btn-secondary" type="button" data-app-detail data-category="Electrical" data-name="Sample Panel Schedule Assistant" data-description="Example application for electrical panel schedules, circuit data and drawing-linked reports." data-features="Panel and circuit tables|Drawing-linked reporting|Example application record" data-compatibility="Sample content for prototype review; final compatibility and publisher details require confirmation.">View details</button></div>
+          </article>
+        </div>
+
+        <div class="app-empty" id="appEmpty" hidden>
+          <h3>No applications match these filters.</h3>
+          <p>Try another category or application keyword.</p>
+          <button class="btn btn-secondary" id="appEmptyReset" type="button">Clear all filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="developer-section" id="developers">
+      <div class="container">
+        <div class="developer-head">
+          <div class="eyebrow">SECONDARY DEVELOPMENT &amp; DEVELOPER RESOURCES</div>
+          <h2>Build, migrate and distribute on the GstarCAD platform.</h2>
+          <p>Use open APIs and SDKs to create custom tools, automate design workflows, migrate existing CAD plugins and bring commercial applications to GstarCAD users.</p>
+        </div>
+        <div class="developer-workspace">
+          <div class="developer-copy">
+            <div class="api-tabs" role="tablist" aria-label="Developer interface">
+              <button class="api-tab on" type="button" data-api-tab="grx">GRX</button>
+              <button class="api-tab" type="button" data-api-tab="dotnet">.NET</button>
+              <button class="api-tab" type="button" data-api-tab="com">COM</button>
+              <button class="api-tab" type="button" data-api-tab="lisp">LISP</button>
+              <button class="api-tab" type="button" data-api-tab="python">Python</button>
+            </div>
+            <div class="api-copy"><h3 id="apiTitle">Native C++ integration</h3><p id="apiDescription">Build high-performance commands, custom objects and deep CAD integrations with the native GRX interface.</p></div>
+          </div>
+          <div class="code-panel">
+            <div class="code-head"><span>API EXAMPLE</span><span id="apiLabel">GRX / C++</span></div>
+            <pre><code id="apiCode">// Register a native GRX command
+void gcadHello()
+{
+  acutPrintf("Hello GstarCAD");
+}
+
+GCAD_REGISTER_COMMAND(L"HELLO", gcadHello);</code></pre>
+          </div>
+        </div>
+
+        <div class="dev-feature-grid">
+          <article class="dev-feature"><svg class="icon"><use href="#i-code"/></svg><h3>SDK &amp; tools</h3><p>Development setup, API reference, sample projects and version-compatibility guidance for GRX, .NET, COM, LISP and Python.</p></article>
+          <article class="dev-feature"><svg class="icon"><use href="#i-refresh"/></svg><h3>Plugin migration</h3><p>Command, object-model and integration comparisons for teams moving existing AutoCAD plugins and tools to GstarCAD.</p></article>
+          <article class="dev-feature"><svg class="icon"><use href="#i-users"/></svg><h3>Distribution &amp; support</h3><p>Technical review, partner collaboration and application-listing routes for independent vendors and in-house teams.</p></article>
+        </div>
+        <div class="developer-actions">
+          <button class="btn btn-primary btn-lg" type="button" data-toast="Prototype: open the GstarCAD developer documentation portal.">Open Developer Docs <svg class="icon"><use href="#i-arrow"/></svg></button>
+          <a class="btn btn-outline-light btn-lg" href="../overseas-site-prototype-v3/#os15">Become a Developer</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="audience-section">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">WHO BUILDS ON GSTARCAD?</div><h2>Three ways teams extend the platform.</h2></div>
+          <p>Whether you build commercial software or internal tools, the developer workflow can start with one project and grow from there.</p>
+        </div>
+        <div class="audience-grid">
+          <article class="audience-card"><div class="card-icon"><svg class="icon"><use href="#i-building"/></svg></div><h3>Software vendors</h3><p>Develop industry applications, validate them with GstarCAD users and publish them through the partner and application network.</p></article>
+          <article class="audience-card"><div class="card-icon"><svg class="icon"><use href="#i-code"/></svg></div><h3>In-house development teams</h3><p>Create private tools that automate drafting standards, drawing checks, data extraction and integrations with business systems.</p></article>
+          <article class="audience-card"><div class="card-icon"><svg class="icon"><use href="#i-users"/></svg></div><h3>Resellers &amp; integrators</h3><p>Package repeatable industry solutions for local customers and combine GstarCAD with complementary products and support.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro"><div class="eyebrow">APPLICATIONS FAQ</div><h2>Questions before you extend GstarCAD.</h2><p>Practical answers for application users, developers and solution partners.</p></div>
+        <div class="faq-list">
+          <div class="faq-item"><button type="button" aria-expanded="true"><span>Are the applications on this page Gstarsoft products?</span><svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-panel"><p>Applications are built by independent developers and solution partners unless explicitly marked as Gstarsoft products. Final listing details will identify the publisher, compatibility and support route.</p></div></div>
+          <div class="faq-item"><button type="button" aria-expanded="false"><span>How do I confirm compatibility with my GstarCAD version?</span><svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-panel"><p>Each application profile states its intended GstarCAD releases. Validate with representative drawings and confirm the exact build before deploying an application across a team.</p></div></div>
+          <div class="faq-item"><button type="button" aria-expanded="false"><span>Can I build and sell my own GstarCAD application?</span><svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-panel"><p>Yes. Use the developer interfaces, SDK documentation and migration guidance to build your product, then discuss commercial distribution and partner terms with Gstarsoft.</p></div></div>
+          <div class="faq-item"><button type="button" aria-expanded="false"><span>Can existing AutoCAD plugins be migrated to GstarCAD?</span><svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-panel"><p>Many commands and APIs have equivalent patterns, but migration effort depends on the interface, controls and third-party dependencies. Start with the migration guide and a technical review.</p></div></div>
+          <div class="faq-item"><button type="button" aria-expanded="false"><span>How do I submit an application to the directory?</span><svg class="icon"><use href="#i-chevron"/></svg></button><div class="faq-panel"><p>Applications are reviewed for compatibility, publisher identity, support and licensing. In the final site, the submission process will connect to the partner management system.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container final-cta-inner">
+        <div><div class="eyebrow cyan">BUILD WITH GSTARCAD</div><h2>Have an application or custom workflow to bring to GstarCAD?</h2><p>Talk to us about APIs, plugin migration, partner development and listing your solution in the application ecosystem.</p></div>
+        <div class="final-actions"><button class="btn btn-white btn-lg" type="button" data-toast="Prototype: open the application submission process in the partner portal.">Submit an Application</button><a class="btn btn-outline-light btn-lg" href="../overseas-site-prototype-v3/#os15">Become a Developer</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="brand light" href="../overseas-site-prototype-v3/#os02"><span class="brand-mark">G</span><span class="brand-copy"><strong>Gstarsoft</strong><span>GLOBAL</span></span></a><p>Browse partner applications and developer resources built on the GstarCAD platform.</p><div class="footer-badges"><span>Partner applications</span><span>Open APIs</span></div></div>
+      <div class="footer-col"><h3>Products</h3><a href="../product-detail-prototype-20261210/">GstarCAD 2027</a><a href="../product-detail-prototype-20261210/">GstarBIM 2027</a><a href="../download-center-prototype-v1/">Download Center</a><a href="../store-v1/index.html">Store</a></div>
+      <div class="footer-col"><h3>Applications</h3><a href="#applications">Browse Applications</a><a href="#developers">Developer Center</a><a href="#faq">Applications FAQ</a><a href="../reseller-locator-prototype-v1/">Find a Reseller</a></div>
+      <div class="footer-col"><h3>Industries</h3><a href="../architecture-industry-prototype-v1/">Architecture</a><a href="../manufacturing-industry-prototype-v1/">Manufacturing</a><a href="../customer-stories-prototype-v1/">Customer Stories</a><a href="../overseas-site-prototype-v3/#os15">Become a Partner</a></div>
+      <div class="footer-col"><h3>Support</h3><a href="../download-center-prototype-v1/#faq">Download Help</a><a href="../overseas-site-prototype-v3/#os04">User Guides</a><a href="../v4/index.html">Contact Support</a><a href="../overseas-site-prototype-v3/#os15">Contact Sales</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 Gstarsoft. Application listings and developer details are sample content for prototype review.</span><div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookie settings</a></div></div>
+  </footer>
+
+  <div class="application-modal-backdrop" id="appModalBackdrop" hidden>
+    <div class="application-modal" role="dialog" aria-modal="true" aria-labelledby="appModalName">
+      <button class="application-modal-close" id="appModalClose" type="button" aria-label="Close application details"><svg class="icon"><use href="#i-close"/></svg></button>
+      <div class="eyebrow" id="appModalCategory">Application</div>
+      <h3 id="appModalName">Application name</h3>
+      <p id="appModalDescription">Application description</p>
+      <ul class="modal-feature-list" id="appModalFeatures"></ul>
+      <p class="modal-compat" id="appModalCompatibility">Compatibility</p>
+      <div class="application-modal-actions"><button class="btn btn-primary" id="appModalAction" type="button">Visit application page <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+    </div>
+  </div>
+  <div class="toast" id="appToast" role="status" aria-live="polite"></div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
