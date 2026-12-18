@@ -209,20 +209,14 @@
       <div class="container">
         <div class="collection-head">
           <div><div class="eyebrow">ALL STORIES</div><h2>All customer stories</h2></div>
-          <p>Filter by industry, product or region, or search for a workflow, drawing task or product name.</p>
+          <p>Choose Architecture, Mechanical or browse every customer story.</p>
         </div>
 
         <div class="filter-panel">
-          <div class="filter-top">
-            <div class="industry-tabs" role="tablist" aria-label="Filter by industry">
-              <button class="industry-tab on" type="button" data-industry-filter="all">All stories</button>
-            </div>
-            <button class="clear-btn" id="clearFilters" type="button">Clear filters</button>
-          </div>
-          <div class="filter-grid">
-            <label class="field"><span>Product</span><select id="productFilter"><option value="all">All products</option><option value="gstarcad">GstarCAD</option><option value="mechanical">GstarCAD Mechanical</option><option value="gstarbim">GstarBIM</option><option value="dwg-fastview">DWG FastView</option></select></label>
-            <label class="field"><span>Region</span><select id="regionFilter"><option value="all">All regions</option><option value="europe">Europe</option><option value="apac">APAC</option><option value="americas">Americas</option><option value="global">Global</option></select></label>
-            <label class="field search-field"><span>Search</span><div class="search-wrap"><svg class="icon"><use href="#i-search"/></svg><input id="storySearch" type="search" placeholder="Search stories, products or workflows"></div></label>
+          <div class="industry-tabs" role="tablist" aria-label="Filter by industry">
+            <button class="industry-tab on" type="button" data-industry-filter="all">All stories</button>
+            <button class="industry-tab" type="button" data-industry-filter="architecture">Architecture</button>
+            <button class="industry-tab" type="button" data-industry-filter="mechanical">Mechanical</button>
           </div>
         </div>
 
@@ -234,7 +228,7 @@
             <div class="collection-body"><div class="story-meta"><span>Europe</span><i>AEC design studio</i></div><h3>Keeping plan revisions aligned across a live project</h3><p>A shared revision path connects the base plan with the model review set, giving designers one current reference.</p><div class="story-tags"><span>GstarCAD</span><span>GstarBIM</span></div><a class="text-link" href="../architecture-industry-prototype-v1/#stories">Read story <svg class="icon"><use href="#i-arrow"/></svg></a></div>
           </article>
 
-          <article class="collection-card" data-industry="manufacturing" data-products="mechanical gstarcad" data-region="europe" data-search="mechanical drawings templates parts production standardize">
+          <article class="collection-card" data-industry="mechanical" data-products="mechanical gstarcad" data-region="europe" data-search="mechanical drawings templates parts production standardize">
             <div class="collection-visual vis-m1"><span class="sample-flag">SAMPLE STORY LAYOUT</span><svg viewBox="0 0 430 210" fill="none" aria-hidden="true"><path d="M70 70h180l48 42-48 44H70z" stroke="rgba(127,212,245,.68)" stroke-width="1.8"/><circle cx="124" cy="112" r="26" stroke="#7FD4F5" stroke-width="1.6"/><circle cx="252" cy="112" r="26" stroke="#7FD4F5" stroke-width="1.6"/><rect x="332" y="68" width="54" height="104" stroke="#F26522" stroke-width="1.6"/><path d="M332 94h54M332 120h54M332 146h54" stroke="rgba(242,101,34,.6)"/></svg></div>
             <div class="collection-body"><div class="story-meta"><span>Europe</span><i>Industrial equipment</i></div><h3>Standardizing mechanical drawings across a production team</h3><p>A shared template and parts library gives designers one repeatable structure for part drawings and release packages.</p><div class="story-tags"><span>GstarCAD Mechanical</span><span>Templates</span></div><a class="text-link" href="../manufacturing-industry-prototype-v1/#stories">Read story <svg class="icon"><use href="#i-arrow"/></svg></a></div>
           </article>
@@ -244,7 +238,7 @@
             <div class="collection-body"><div class="story-meta"><span>APAC</span><i>Multi-discipline project</i></div><h3>Coordinating a multi-discipline review around one model</h3><p>Architectural, MEP and structural comments are grouped against the same model revision before issue.</p><div class="story-tags"><span>GstarBIM</span><span>DWG FastView</span></div><a class="text-link" href="../architecture-industry-prototype-v1/#stories">Read story <svg class="icon"><use href="#i-arrow"/></svg></a></div>
           </article>
 
-          <article class="collection-card" data-industry="manufacturing" data-products="gstarcad dwg-fastview" data-region="apac" data-search="shop floor revision drawing review mobile production">
+          <article class="collection-card" data-industry="mechanical" data-products="gstarcad dwg-fastview" data-region="apac" data-search="shop floor revision drawing review mobile production">
             <div class="collection-visual vis-m2"><span class="sample-flag">SAMPLE STORY LAYOUT</span><svg viewBox="0 0 430 210" fill="none" aria-hidden="true"><rect x="62" y="40" width="306" height="130" rx="8" stroke="rgba(127,212,245,.52)"/><path d="M94 72h110l34 28-34 30H94zM112 144h122" stroke="rgba(127,212,245,.64)" stroke-width="1.6"/><circle cx="262" cy="90" r="14" fill="#F26522"/><path d="M262 82v16M254 90h16" stroke="#fff" stroke-width="1.4"/><path d="M276 90h34" stroke="#F26522" stroke-dasharray="5 4"/></svg></div>
             <div class="collection-body"><div class="story-meta"><span>APAC</span><i>Automotive supplier</i></div><h3>Keeping design revisions aligned with the shop floor</h3><p>Drawing changes and review comments stay attached to the same revision, helping engineering and production share one current set.</p><div class="story-tags"><span>GstarCAD</span><span>DWG FastView</span></div><a class="text-link" href="../manufacturing-industry-prototype-v1/#stories">Read story <svg class="icon"><use href="#i-arrow"/></svg></a></div>
           </article>
@@ -254,12 +248,12 @@
             <div class="collection-body"><div class="story-meta"><span>Americas</span><i>Architecture studio</i></div><h3>Standardizing drawing production across a growing studio</h3><p>A shared template, layer structure and plot convention shorten project setup and keep sheet sets consistent.</p><div class="story-tags"><span>GstarCAD</span><span>Templates</span></div><a class="text-link" href="../architecture-industry-prototype-v1/#stories">Read story <svg class="icon"><use href="#i-arrow"/></svg></a></div>
           </article>
 
-          <article class="collection-card" data-industry="manufacturing" data-products="mechanical gstarcad" data-region="americas" data-search="drawing checklist product family automation mechanical">
+          <article class="collection-card" data-industry="mechanical" data-products="mechanical gstarcad" data-region="americas" data-search="drawing checklist product family automation mechanical">
             <div class="collection-visual vis-m3"><span class="sample-flag">SAMPLE STORY LAYOUT</span><svg viewBox="0 0 430 210" fill="none" aria-hidden="true"><rect x="64" y="46" width="302" height="118" rx="5" stroke="rgba(127,212,245,.46)"/><path d="M94 76h94M94 98h146M94 120h112" stroke="rgba(127,212,245,.62)" stroke-width="2"/><rect x="260" y="74" width="76" height="62" stroke="#7FD4F5" stroke-width="1.5"/><path d="m278 106 14 11 30-32" stroke="#F26522" stroke-width="2"/></svg></div>
             <div class="collection-body"><div class="story-meta"><span>Americas</span><i>Product engineering team</i></div><h3>Building a repeatable drawing checklist for a product family</h3><p>A common checklist and automated checks bring dimension, layer and title-block rules into everyday drafting.</p><div class="story-tags"><span>GstarCAD Mechanical</span><span>LISP automation</span></div><a class="text-link" href="../manufacturing-industry-prototype-v1/#stories">Read story <svg class="icon"><use href="#i-arrow"/></svg></a></div>
           </article>
 
-          <article class="collection-card" data-industry="manufacturing" data-products="gstarcad" data-region="global" data-search="pilot rollout distributed team templates support">
+          <article class="collection-card" data-industry="mechanical" data-products="gstarcad" data-region="global" data-search="pilot rollout distributed team templates support">
             <div class="collection-visual vis-m1"><span class="sample-flag">SAMPLE STORY LAYOUT</span><svg viewBox="0 0 430 210" fill="none" aria-hidden="true"><circle cx="215" cy="105" r="68" stroke="rgba(127,212,245,.54)"/><path d="M147 105h136M215 37a108 108 0 0 1 0 136M215 37a108 108 0 0 0 0 136" stroke="rgba(127,212,245,.34)"/><circle cx="172" cy="84" r="5" fill="#7FD4F5"/><circle cx="248" cy="94" r="5" fill="#7FD4F5"/><circle cx="226" cy="142" r="6" fill="#F26522"/></svg></div>
             <div class="collection-body"><div class="story-meta"><span>Global</span><i>Distributed engineering team</i></div><h3>Preparing a pilot rollout for a distributed engineering team</h3><p>A small product team validates templates, compatibility and local support before the wider rollout begins.</p><div class="story-tags"><span>GstarCAD</span><span>Local support</span></div><a class="text-link" href="../manufacturing-industry-prototype-v1/#stories">Read story <svg class="icon"><use href="#i-arrow"/></svg></a></div>
           </article>
@@ -269,7 +263,7 @@
             <div class="collection-body"><div class="story-meta"><span>Global</span><i>Architecture project team</i></div><h3>Connecting planning and model review on one revision</h3><p>Design and review teams work from a consistent drawing and model reference through each project milestone.</p><div class="story-tags"><span>GstarCAD</span><span>GstarBIM</span></div><a class="text-link" href="../architecture-industry-prototype-v1/#stories">Read story <svg class="icon"><use href="#i-arrow"/></svg></a></div>
           </article>
 
-          <article class="collection-card" data-industry="manufacturing" data-products="mechanical" data-region="europe" data-search="repetitive detailing library mechanical parts">
+          <article class="collection-card" data-industry="mechanical" data-products="mechanical" data-region="europe" data-search="repetitive detailing library mechanical parts">
             <div class="collection-visual vis-m3"><span class="sample-flag">SAMPLE STORY LAYOUT</span><svg viewBox="0 0 430 210" fill="none" aria-hidden="true"><circle cx="160" cy="104" r="52" stroke="#7FD4F5" stroke-width="1.8"/><circle cx="160" cy="104" r="20" stroke="#F26522" stroke-width="2"/><path d="M160 42v20M160 146v20M98 104h20M202 104h20" stroke="#7FD4F5" stroke-width="1.6"/><path d="M244 70h118M244 98h98M244 126h110M244 154h78" stroke="rgba(127,212,245,.52)" stroke-width="2"/></svg></div>
             <div class="collection-body"><div class="story-meta"><span>Europe</span><i>Mechanical components</i></div><h3>Reducing repetitive detailing with a shared mechanical library</h3><p>Reusable part details and standardized notes cut repeated setup and keep drawing quality consistent across projects.</p><div class="story-tags"><span>GstarCAD Mechanical</span><span>Parts library</span></div><a class="text-link" href="../manufacturing-industry-prototype-v1/#stories">Read story <svg class="icon"><use href="#i-arrow"/></svg></a></div>
           </article>
@@ -289,9 +283,9 @@
 
         <div class="empty-state" id="emptyState" hidden>
           <div class="card-icon"><svg class="icon"><use href="#i-search"/></svg></div>
-          <h3>No stories match these filters.</h3>
-          <p>Try a different industry, product, region or keyword.</p>
-          <button class="btn btn-secondary" id="emptyReset" type="button">Clear all filters</button>
+          <h3>No stories match this selection.</h3>
+          <p>Choose another category or view all customer stories.</p>
+          <button class="btn btn-secondary" id="emptyReset" type="button">Show all stories</button>
         </div>
       </div>
     </section>

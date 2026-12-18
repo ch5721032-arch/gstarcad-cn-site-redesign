@@ -103,10 +103,6 @@
 
   /* Story collection filters */
   const industryTabs = [...document.querySelectorAll("[data-industry-filter]")];
-  const productFilter = document.getElementById("productFilter");
-  const regionFilter = document.getElementById("regionFilter");
-  const storySearch = document.getElementById("storySearch");
-  const clearFilters = document.getElementById("clearFilters");
   const emptyReset = document.getElementById("emptyReset");
   const resultCount = document.getElementById("resultCount");
   const emptyState = document.getElementById("emptyState");
@@ -156,18 +152,8 @@
   }
 
   function applyFilters(resetPage = true) {
-    const product = productFilter.value;
-    const region = regionFilter.value;
-    const query = storySearch.value.trim().toLowerCase();
-    const hasFilters = activeIndustry !== "all" || product !== "all" || region !== "all" || query !== "";
     matchedCards = cards.filter((card) => {
-      const products = (card.dataset.products || "").split(/\s+/);
-      const matchesIndustry = activeIndustry === "all" || card.dataset.industry === activeIndustry;
-      const matchesProduct = product === "all" || products.includes(product);
-      const matchesRegion = region === "all" || card.dataset.region === region;
-      const haystack = `${card.dataset.search || ""} ${card.innerText}`.toLowerCase();
-      const matchesQuery = !query || haystack.includes(query);
-      return matchesIndustry && matchesProduct && matchesRegion && matchesQuery;
+      return activeIndustry === "all" || card.dataset.industry === activeIndustry;
     });
 
     if (resetPage) currentPage = 1;
@@ -182,10 +168,8 @@
 
     if (matchedCards.length === 0) {
       resultCount.textContent = "Showing 0 of 9 stories";
-    } else if (hasFilters) {
-      resultCount.textContent = `Showing ${start + 1}–${end} of ${matchedCards.length} matching stories`;
     } else {
-      resultCount.textContent = `Showing ${start + 1}–${end} of ${cards.length} stories`;
+      resultCount.textContent = `Showing ${start + 1}–${end} of ${matchedCards.length} stories`;
     }
     renderPagination(matchedCards.length);
   }
@@ -201,9 +185,6 @@
   function resetFilters() {
     activeIndustry = "all";
     industryTabs.forEach((tab) => tab.classList.toggle("on", tab.dataset.industryFilter === "all"));
-    productFilter.value = "all";
-    regionFilter.value = "all";
-    storySearch.value = "";
     currentPage = 1;
     applyFilters(true);
   }
@@ -215,10 +196,6 @@
       applyFilters(true);
     });
   });
-  productFilter.addEventListener("change", () => applyFilters(true));
-  regionFilter.addEventListener("change", () => applyFilters(true));
-  storySearch.addEventListener("input", () => applyFilters(true));
-  clearFilters.addEventListener("click", resetFilters);
   emptyReset.addEventListener("click", resetFilters);
   prevPage.addEventListener("click", () => goToPage(currentPage - 1));
   nextPage.addEventListener("click", () => goToPage(currentPage + 1));
