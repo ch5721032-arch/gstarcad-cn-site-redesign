@@ -1621,6 +1621,48 @@ body.show-slots .product-visual-wrap:before{
   top:-17px;
 }
 
+
+/* What's new: visual on top, text below */
+.version-card{
+  display:flex;
+  flex-direction:column;
+  padding:0;
+  overflow:hidden;
+}
+.version-visual{
+  position:relative;
+  height:150px;
+  flex:none;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  background:
+    radial-gradient(120% 130% at 12% 0%,rgba(127,212,245,.16),transparent 62%),
+    rgba(7,22,40,.35);
+  overflow:hidden;
+}
+.version-visual:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(rgba(127,212,245,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(127,212,245,.07) 1px,transparent 1px);
+  background-size:28px 28px;
+  pointer-events:none;
+}
+.version-visual svg{
+  position:relative;
+  display:block;
+  width:100%;
+  height:100%;
+}
+.version-body{
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  padding:20px 22px 22px;
+}
+.version-body .fine{margin-top:auto;}
+
 @media (max-width:1280px){
   .nav-link{
     padding:0 7px;
