@@ -130,10 +130,10 @@
 .tier-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.72}
 
 .find-more-section{padding:78px 0;background:var(--soft)}
-.find-more-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.find-more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
 .find-more-card{
   border:1px solid var(--line);border-radius:var(--radius);background:#fff;
-  padding:24px;display:flex;flex-direction:column;
+  padding:24px;display:flex;flex-direction:column;width:100%;min-width:0;
 }
 .find-more-card .card-icon{margin-bottom:18px}
 .find-more-card h3{margin:0 0 8px;color:var(--navy);font-size:19px}
