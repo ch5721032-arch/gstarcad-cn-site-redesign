@@ -93,10 +93,9 @@
   });
   document.querySelectorAll(".mobile-panel a").forEach((link) => link.addEventListener("click", closeDrawer));
 
-  /* Application filters and sort */
+  /* Application filters */
   const categoryTabs = [...document.querySelectorAll("[data-app-category-filter]")];
   const appSearch = document.getElementById("appSearch");
-  const appSort = document.getElementById("appSort");
   const clearAppFilters = document.getElementById("clearAppFilters");
   const appEmptyReset = document.getElementById("appEmptyReset");
   const appCount = document.getElementById("appCount");
@@ -104,16 +103,6 @@
   const appGrid = document.getElementById("appGrid");
   const appCards = [...document.querySelectorAll("#appGrid .application-card")];
   let activeCategory = "all";
-
-  function sortCards(cards) {
-    if (appSort.value === "popular") {
-      cards.sort((a, b) => Number(b.dataset.popularity) - Number(a.dataset.popularity));
-    } else if (appSort.value === "alphabetical") {
-      cards.sort((a, b) => a.dataset.name.localeCompare(b.dataset.name));
-    } else {
-      cards.sort((a, b) => b.dataset.date.localeCompare(a.dataset.date));
-    }
-  }
 
   function applyAppFilters() {
     const query = appSearch.value.trim().toLowerCase();
@@ -128,8 +117,6 @@
       if (show) visibleCards.push(card);
     });
 
-    sortCards(visibleCards);
-    visibleCards.forEach((card) => appGrid.appendChild(card));
     appCount.textContent = `Showing ${visibleCards.length} of ${appCards.length} applications`;
     appEmpty.hidden = visibleCards.length !== 0;
   }
@@ -138,7 +125,6 @@
     activeCategory = "all";
     categoryTabs.forEach((tab) => tab.classList.toggle("on", tab.dataset.appCategoryFilter === "all"));
     appSearch.value = "";
-    appSort.value = "recent";
     applyAppFilters();
   }
 
@@ -150,7 +136,6 @@
     });
   });
   appSearch.addEventListener("input", applyAppFilters);
-  appSort.addEventListener("change", applyAppFilters);
   clearAppFilters.addEventListener("click", resetAppFilters);
   appEmptyReset.addEventListener("click", resetAppFilters);
   applyAppFilters();
