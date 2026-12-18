@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Sales | Get a Quote or Product Info | Gstarsoft</title>
+<meta name="description" content="Contact Gstarsoft sales for product information, pricing, demos and volume licensing. Fill in the inquiry form and a sales consultant will reply within 1 business day.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/prototype.css">
+<link rel="stylesheet" href="assets/v4.css">
+<style>
+  .proto-back{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;border-radius:4px;font-size:12px;color:#AFC0D6;white-space:nowrap}
+  .proto-back:hover{background:rgba(255,255,255,.08);color:#fff}
+  .proto-switch{font-size:11.5px;font-weight:700;color:#FFD2B8;white-space:nowrap}
+  .nav-link.on{background:var(--brand-soft);color:var(--brand-dark)}
+
+  .req{color:var(--red);font-weight:700}
+  .opt{color:#8493A8;font-weight:400}
+  .page-head .page-title{font-size:38px}
+
+  .lead-wrap{display:grid;grid-template-columns:1.42fr .58fr;gap:20px;align-items:start}
+  .lead-card{padding:28px}
+  .lead-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .lead-head h3{font-size:22px}
+  .lead-head p{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+  .form-grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  .field .err{display:none;font-size:11px;color:var(--red);margin-top:3px}
+  .field.invalid .err{display:block}
+  .field.invalid input,.field.invalid select{border-color:var(--red);box-shadow:0 0 0 3px rgba(176,58,46,.10)}
+
+  .agree{display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:12px;color:var(--muted);line-height:1.55}
+  .agree input{margin-top:3px;width:15px;height:15px;accent-color:var(--brand);flex:none}
+  .agree a{color:var(--brand);text-decoration:underline}
+  .agree-err{display:none;font-size:11px;color:var(--red);margin-top:4px}
+  .agree-err.show{display:block}
+
+  .lead-success{display:none}
+  .lead-success.show{display:block}
+  .ok-ic{width:48px;height:48px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;margin-bottom:14px}
+  .ok-ic .icon{width:24px;height:24px;stroke-width:2.2}
+  .lead-success h3{font-size:22px}
+  .lead-success p{font-size:13px;color:var(--muted);margin-top:8px}
+  .sum-list{margin-top:16px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+  .sum-list li{display:flex;justify-content:space-between;gap:14px;padding:10px 13px;font-size:12.5px;border-bottom:1px solid var(--line-soft)}
+  .sum-list li:last-child{border-bottom:0}
+  .sum-list span{color:var(--muted);flex:none}
+  .sum-list b{font-weight:700;text-align:right}
+
+  .lead-side{display:flex;flex-direction:column;gap:16px}
+  .lead-side .panel{padding:24px}
+  .steps{display:flex;flex-direction:column;gap:15px;margin-top:16px}
+  .steps li{display:flex;gap:11px}
+  .steps b{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.12);color:#9CC4FF;display:grid;place-items:center;font-size:12px;font-weight:800}
+  .steps strong{display:block;font-size:13.5px;font-weight:700}
+  .steps span{display:block;font-size:11.5px;color:#9FB2C8;margin-top:2px;line-height:1.55}
+
+  .mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .mini-stats b{display:block;font-size:19px;font-weight:800;letter-spacing:-.2px}
+  .mini-stats span{display:block;font-size:10.5px;color:var(--muted)}
+
+  .mail-link{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:16px;font-weight:800;color:var(--brand);letter-spacing:.1px;word-break:break-all}
+  .mail-link:hover{color:var(--brand-dark)}
+
+  .trust-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+  .trust-strip .t{border:1px solid var(--line);border-radius:10px;padding:18px;background:#fff;display:flex;gap:12px;align-items:center}
+  .trust-strip .t .icon{color:var(--brand);width:22px;height:22px}
+  .trust-strip .t b{display:block;font-size:14px;font-weight:800}
+  .trust-strip .t span{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+
+  .faq-list{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+  .faq-list details{border:1px solid var(--line);border-radius:9px;background:#fff;padding:0 16px}
+  .faq-list summary{list-style:none;cursor:pointer;font-size:13.5px;font-weight:700;padding:14px 0;display:flex;align-items:center;gap:8px}
+  .faq-list summary::-webkit-details-marker{display:none}
+  .faq-list summary:after{content:"+";margin-left:auto;font-size:18px;color:#94A3B8;font-weight:400}
+  .faq-list details[open] summary:after{content:"−"}
+  .faq-list details p{font-size:12.5px;color:var(--muted);line-height:1.75;padding:0 0 14px}
+  .faq-list details p a{color:var(--brand)}
+
+  @media (max-width:1100px){
+    .form-grid.cols-3{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:991px){
+    .lead-wrap{grid-template-columns:1fr}
+    .trust-strip{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:639px){
+    .page-head .page-title{font-size:30px}
+    .lead-card{padding:20px 16px}
+    .form-grid,.form-grid.cols-3{grid-template-columns:1fr}
+    .lead-side .panel{padding:20px 16px}
+    .trust-strip{grid-template-columns:1fr 1fr;gap:10px}
+    .trust-strip .t{padding:13px;flex-direction:column;align-items:flex-start;gap:6px}
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.9 2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7L12 3z"/><path d="M19 14l.7 1.9L21.6 17l-1.9.7L19 19.6l-.7-1.9L16.4 17l1.9-.7L19 14z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+</svg>
+
+<div class="proto-bar">
+  <div class="proto-inner">
+    <span class="proto-label">GSTARSOFT · PROTOTYPE</span>
+    <nav class="proto-tabs" aria-label="Prototype navigation">
+      <a class="proto-back" href="index.html">← Back to site</a>
+    </nav>
+    <span class="proto-switch">Contact Sales · Inquiry form</span>
+  </div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container nav-inner">
+    <a class="logo" href="index.html" aria-label="Gstarsoft home">
+      <span class="logo-mark">G</span>
+      <span class="logo-text"><strong>Gstarsoft</strong><span>GLOBAL</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <div class="nav-item"><a class="nav-link" href="index.html#products">Products &amp; Downloads</a></div>
+      <div class="nav-item"><a class="nav-link" href="index.html#industries">Industries</a></div>
+      <div class="nav-item"><a class="nav-link" href="index.html#pricing">Pricing</a></div>
+      <div class="nav-item"><a class="nav-link" href="index.html#partners">Partners</a></div>
+      <div class="nav-item"><a class="nav-link on" href="inquiry.html">Contact Sales</a></div>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="index.html#download">Free Trial</a>
+      <a class="btn btn-primary" href="#inquiryForm">Get a Quote</a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><svg class="icon"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Contact Sales</span></div>
+    <h1 class="page-title">Contact our sales team</h1>
+    <p class="page-lead">We're happy to answer your questions and help you choose the right GstarCAD solution for your team. Tell us a little about your needs and a sales consultant will get back to you within 1 business day.</p>
+    <div class="page-actions">
+      <span class="pill pill-blue">Reply within 1 business day</span>
+      <span class="pill pill-light">Custom quote by team size</span>
+      <span class="pill pill-light">30-day free trial</span>
+    </div>
+  </div>
+</div>
+
+<section class="section tight" id="inquiryForm">
+  <div class="container">
+    <div class="lead-wrap">
+      <div class="panel lead-card">
+        <div class="lead-head">
+          <div>
+            <h3>Tell us about your project</h3>
+            <p>Fields marked <b class="req">*</b> are required. Your information is used only to respond to this inquiry.</p>
+          </div>
+          <span class="pill pill-blue">Free consultation</span>
+        </div>
+
+        <form id="leadFormEl" novalidate>
+          <div class="form-grid">
+            <div class="field" data-field="firstName">
+              <label for="firstName">First name <b class="req">*</b></label>
+              <input id="firstName" autocomplete="given-name" placeholder="First name">
+              <small class="err">Please enter your first name</small>
+            </div>
+            <div class="field" data-field="lastName">
+              <label for="lastName">Last name <b class="req">*</b></label>
+              <input id="lastName" autocomplete="family-name" placeholder="Last name">
+              <small class="err">Please enter your last name</small>
+            </div>
+
+            <div class="field" data-field="email">
+              <label for="email">Work email <b class="req">*</b></label>
+              <input id="email" type="email" autocomplete="email" placeholder="name@company.com">
+              <small class="err">Please enter a valid work email</small>
+            </div>
+            <div class="field" data-field="phone">
+              <label for="phone">Phone number <b class="req">*</b></label>
+              <input id="phone" type="tel" autocomplete="tel" placeholder="+1 555 000 0000">
+              <small class="err">Please enter a valid phone number</small>
+            </div>
+
+            <div class="field" data-field="country">
+              <label for="country">Country/Region <b class="req">*</b></label>
+              <select id="country">
+                <option value="">Select country/region</option>
+                <option>Australia</option><option>Austria</option><option>Belgium</option><option>Brazil</option>
+                <option>Bulgaria</option><option>Canada</option><option>Chile</option><option>China</option>
+                <option>Colombia</option><option>Croatia</option><option>Czech Republic</option><option>Denmark</option>
+                <option>Egypt</option><option>Estonia</option><option>Finland</option><option>France</option>
+                <option>Germany</option><option>Greece</option><option>Hong Kong SAR</option><option>Hungary</option>
+                <option>India</option><option>Indonesia</option><option>Ireland</option><option>Israel</option>
+                <option>Italy</option><option>Japan</option><option>Kazakhstan</option><option>Kenya</option>
+                <option>South Korea</option><option>Latvia</option><option>Lithuania</option><option>Malaysia</option>
+                <option>Mexico</option><option>Morocco</option><option>Netherlands</option><option>New Zealand</option>
+                <option>Nigeria</option><option>Norway</option><option>Pakistan</option><option>Peru</option>
+                <option>Philippines</option><option>Poland</option><option>Portugal</option><option>Romania</option>
+                <option>Russia</option><option>Saudi Arabia</option><option>Singapore</option><option>Slovakia</option>
+                <option>Slovenia</option><option>South Africa</option><option>Spain</option><option>Sri Lanka</option>
+                <option>Sweden</option><option>Switzerland</option><option>Taiwan</option><option>Thailand</option>
+                <option>Turkey</option><option>Ukraine</option><option>United Arab Emirates</option><option>United Kingdom</option>
+                <option>United States</option><option>Vietnam</option><option>Other</option>
+              </select>
+              <small class="err">Please select your country/region</small>
+            </div>
+            <div class="field" data-field="company">
+              <label for="company">Company/Organization <b class="req">*</b></label>
+              <input id="company" autocomplete="organization" placeholder="Company or organization name">
+              <small class="err">Please enter your company or organization</small>
+            </div>
+
+            <div class="field" data-field="industry">
+              <label for="industry">Industry <b class="req">*</b></label>
+              <select id="industry">
+                <option value="">Select industry</option>
+                <optgroup label="AEC">
+                  <option>AEC – Architecture</option><option>AEC – Civil</option><option>AEC – Structure</option>
+                  <option>AEC – HVAC &amp; Piping</option><option>AEC – Construction</option><option>AEC – Electricity</option>
+                  <option>AEC – Survey</option><option>AEC – Government &amp; Municipal</option><option>AEC – Real Estate</option>
+                  <option>AEC – Landscape</option><option>AEC – Prefabricated</option><option>AEC – Environmental</option>
+                  <option>Other AEC</option>
+                </optgroup>
+                <optgroup label="Manufacturing">
+                  <option>MFG – Machinery</option><option>MFG – Mold &amp; Die</option><option>MFG – Electronic &amp; Electric</option>
+                  <option>MFG – Automotive</option><option>MFG – Ship</option><option>MFG – Consumer Products</option>
+                  <option>MFG – Elevator</option><option>MFG – Pump &amp; Valve</option><option>Other Manufacturing</option>
+                </optgroup>
+                <optgroup label="Education">
+                  <option>Education – Higher Education</option><option>Education – Vocational</option><option>Other Education</option>
+                </optgroup>
+                <option>Other</option>
+              </select>
+              <small class="err">Please select your industry</small>
+            </div>
+            <div class="field" data-field="jobLevel">
+              <label for="jobLevel">Job level <b class="req">*</b></label>
+              <select id="jobLevel">
+                <option value="">Select job level</option>
+                <option>Non-Manager</option><option>Manager / Team Leader</option><option>Director</option>
+                <option>VP-Level</option><option>C-Level</option><option>Business Owner / Entrepreneur</option><option>Other</option>
+              </select>
+              <small class="err">Please select your job level</small>
+            </div>
+
+            <div class="field" data-field="product">
+              <label for="product">Interested product <b class="req">*</b></label>
+              <select id="product">
+                <option value="">Select product</option>
+                <option>GstarCAD 2027</option>
+                <option>GstarCAD for Mac</option>
+                <option>GstarCAD 2027 for Linux</option>
+                <option>GstarCAD Mechanical 2027</option>
+                <option>GstarCAD Architecture</option>
+                <option>GstarCAD Point Cloud 2026</option>
+                <option>GstarBIM</option>
+                <option>Houseplan 2.0</option>
+                <option>GstarCAD 365</option>
+                <option>GstarRender</option>
+                <option>DWG FastView</option>
+                <option>Other / Not sure yet</option>
+              </select>
+              <small class="err">Please select a product</small>
+            </div>
+            <div class="field" data-field="usage">
+              <label for="usage">Usage type <b class="req">*</b></label>
+              <select id="usage">
+                <option value="">Select usage type</option>
+                <option>Business</option><option>Personal</option><option>Education</option>
+              </select>
+              <small class="err">Please select usage type</small>
+            </div>
+
+            <div class="field" data-field="requestType">
+              <label for="requestType">Request type <b class="req">*</b></label>
+              <select id="requestType">
+                <option value="">Select request type</option>
+                <option>Information</option><option>Demo</option><option>Quotation</option>
+                <option>Customization</option><option>Other</option>
+              </select>
+              <small class="err">Please select request type</small>
+            </div>
+            <div class="field" data-field="purchaseType">
+              <label for="purchaseType">Purchase type <b class="req">*</b></label>
+              <select id="purchaseType">
+                <option value="">Select purchase type</option>
+                <option>New License</option><option>Upgrade</option><option>Yearly Maintenance</option><option>Not sure</option>
+              </select>
+              <small class="err">Please select purchase type</small>
+            </div>
+
+            <div class="field" data-field="plan">
+              <label for="plan">Purchase plan <b class="req">*</b></label>
+              <select id="plan">
+                <option value="">Select purchase plan</option>
+                <option>Up to 5 licenses</option><option>6 to 10 licenses</option><option>10+ licenses</option><option>Not sure</option>
+              </select>
+              <small class="err">Please select purchase plan</small>
+            </div>
+            <div class="field" data-field="hear">
+              <label for="hear">How did you hear about us? <span class="opt">(optional)</span></label>
+              <select id="hear">
+                <option value="">Select</option>
+                <option>Search engine</option><option>Referral / Partner</option><option>Social media</option>
+                <option>Trade show / Event</option><option>Other</option>
+              </select>
+            </div>
+
+            <div class="field full" data-field="comments">
+              <label for="comments">Comments <span class="opt">(optional)</span></label>
+              <textarea id="comments" placeholder="Tell us about your team, current software, drawing volume, or any specific requirements (e.g. DWG compatibility, on-premise deployment, volume licensing)."></textarea>
+            </div>
+          </div>
+
+          <div class="agree">
+            <input type="checkbox" id="agree">
+            <label for="agree">By submitting this form you agree to Gstarsoft's <a href="#" onclick="return false">Privacy Policy</a> and would like to receive news about Gstarsoft.</label>
+          </div>
+          <small class="agree-err" id="agreeErr">Please read and accept the Privacy Policy first</small>
+
+          <div class="form-foot">
+            <small>We never share your information with third parties.</small>
+            <button class="btn btn-primary" type="submit">Submit inquiry <svg class="icon icon-sm"><use href="#i-arrow"/></svg></button>
+          </div>
+        </form>
+
+        <div class="lead-success" id="leadSuccess">
+          <div class="ok-ic"><svg class="icon"><use href="#i-check"/></svg></div>
+          <h3>Thank you — we've received your inquiry</h3>
+          <p>A sales consultant will contact you within <b>1 business day</b>. Here is a summary of your request:</p>
+          <ul class="sum-list" id="sumList"></ul>
+          <div class="page-actions">
+            <a class="btn btn-primary" href="index.html#download">Start a 30-day free trial</a>
+            <button class="btn btn-ghost" type="button" id="againBtn">Send another inquiry</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lead-side">
+        <div class="panel dark">
+          <span class="pill" style="background:rgba(255,255,255,.12);color:#9CC4FF">WHAT HAPPENS NEXT</span>
+          <h3 style="margin-top:12px">From inquiry to rollout</h3>
+          <ol class="steps">
+            <li><b>1</b><div><strong>Reply within 1 business day</strong><span>A sales consultant confirms your industry, team size and requirements</span></div></li>
+            <li><b>2</b><div><strong>Demo &amp; DWG compatibility check</strong><span>See the workflow with your own drawings and project types</span></div></li>
+            <li><b>3</b><div><strong>Tailored quote &amp; licensing</strong><span>Perpetual, subscription, upgrade or volume licensing with local invoicing options</span></div></li>
+          </ol>
+        </div>
+
+        <div class="panel soft">
+          <h3>Why Gstarsoft</h3>
+          <div class="mini-stats">
+            <div><b>1M+</b><span>users worldwide</span></div>
+            <div><b>90+</b><span>countries &amp; regions</span></div>
+            <div><b>30 days</b><span>free trial</span></div>
+          </div>
+          <ul class="check-list">
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg>Native DWG/DXF compatibility</li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg>Perpetual &amp; subscription licensing</li>
+            <li><svg class="icon icon-sm"><use href="#i-check"/></svg>Local resellers in 90+ countries</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>Prefer to talk to a person?</h3>
+          <p>Email our sales team and we'll get back to you within one business day.</p>
+          <a class="mail-link" href="mailto:support@gstarcad.net"><svg class="icon"><use href="#i-mail"/></svg>support@gstarcad.net</a>
+          <p style="margin-top:10px"><a href="index.html#partners" style="color:var(--brand);font-size:12.5px;font-weight:700">Find a local reseller →</a></p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="trust-strip">
+      <div class="t"><svg class="icon"><use href="#i-clock"/></svg><div><b>1 business day</b><span>Average first reply</span></div></div>
+      <div class="t"><svg class="icon"><use href="#i-shield"/></svg><div><b>Flexible licensing</b><span>Perpetual, subscription, volume</span></div></div>
+      <div class="t"><svg class="icon"><use href="#i-users"/></svg><div><b>1M+ users</b><span>in 90+ countries &amp; regions</span></div></div>
+      <div class="t"><svg class="icon"><use href="#i-spark"/></svg><div><b>30-day free trial</b><span>No payment method required</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section soft tight">
+  <div class="container">
+    <div class="sec-head" style="margin-bottom:6px">
+      <div>
+        <div class="section-label">FAQ</div>
+        <h2>Frequently asked questions</h2>
+        <p>Common questions about buying, licensing and trials.</p>
+      </div>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>How soon will someone contact me?</summary>
+        <p>After you submit this form, a sales consultant will reply within <b>1 business day</b> using the email address or phone number you provided.</p>
+      </details>
+      <details>
+        <summary>Can I try GstarCAD before buying?</summary>
+        <p>Yes. A 30-day free trial is available with no payment method required. Visit the <a href="index.html#download">Download Center</a> to get started, or ask your consultant to help with installation.</p>
+      </details>
+      <details>
+        <summary>What licensing options do you offer?</summary>
+        <p>Perpetual licenses, annual subscriptions, upgrades for existing users, and volume/enterprise licensing for larger teams. Quotes include local tax and invoicing where available.</p>
+      </details>
+      <details>
+        <summary>Can I buy in my country?</summary>
+        <p>In many regions you can buy online through the Store. Where online purchase is not available, we route you to a local reseller or our sales team — just submit the form and we'll advise the best path for your country.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="index.html"><span class="logo-mark">G</span><span class="logo-text"><strong>Gstarsoft</strong><span>GLOBAL</span></span></a>
+        <p>Professional CAD software with full DWG support, global partners and perpetual licensing options.</p>
+        <div class="footer-contact"><span><svg class="icon icon-sm"><use href="#i-globe"/></svg>90+ countries</span><a href="index.html#partners"><svg class="icon icon-sm"><use href="#i-pin"/></svg>Find a Reseller</a></div>
+      </div>
+      <div class="footer-col"><h4>Products</h4><ul><li><a href="index.html#products">GstarCAD 2027</a></li><li><a href="index.html#products">GstarCAD 3D</a></li><li><a href="index.html#products">GstarCAD Mechanical</a></li><li><a href="index.html#pricing">Pricing</a></li></ul></div>
+      <div class="footer-col"><h4>Industries</h4><ul><li><a href="index.html#industries">AEC</a></li><li><a href="index.html#industries">Manufacturing</a></li><li><a href="index.html#industries">Customer stories</a></li></ul></div>
+      <div class="footer-col"><h4>Partners</h4><ul><li><a href="index.html#partners">Find a Reseller</a></li><li><a href="index.html#partners">Solution Apps</a></li><li><a href="index.html#partners">Developers</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="index.html#home">About</a></li><li><a href="index.html#home">Global presence</a></li><li><a href="inquiry.html">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Gstarsoft. All rights reserved.</span><nav><a href="#">Privacy</a><a href="#">Cookie settings</a><a href="#">Sitemap</a></nav></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var body = document.body;
+  var toggle = document.getElementById("mobileToggle");
+  var nav = document.getElementById("mainNav");
+  toggle.addEventListener("click", function(){
+    var open = body.classList.toggle("nav-open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.innerHTML = open
+      ? '<svg class="icon"><use href="#i-close"/></svg>'
+      : '<svg class="icon"><use href="#i-menu"/></svg>';
+  });
+  nav.addEventListener("click", function(e){
+    if(e.target.closest("a")) body.classList.remove("nav-open");
+  });
+
+  var form = document.getElementById("leadFormEl");
+  var success = document.getElementById("leadSuccess");
+
+  // 预选：?product=GstarCAD%202027&request=Quotation
+  function prefill(){
+    var q = new URLSearchParams(location.search);
+    var prod = q.get("product");
+    if(prod){
+      var sel = document.getElementById("product");
+      [...sel.options].forEach(function(o){ if(o.text.toLowerCase() === prod.toLowerCase()) sel.value = o.value || o.text; });
+    }
+    var req = q.get("request");
+    if(req){
+      var r = document.getElementById("requestType");
+      [...r.options].forEach(function(o){ if(o.text.toLowerCase() === req.toLowerCase()) r.value = o.value || o.text; });
+    }
+  }
+  prefill();
+
+  form.addEventListener("input", function(e){
+    var f = e.target.closest(".field");
+    if(f) f.classList.remove("invalid");
+  });
+  form.addEventListener("change", function(e){
+    var f = e.target.closest(".field");
+    if(f) f.classList.remove("invalid");
+    if(e.target.id === "agree") document.getElementById("agreeErr").classList.remove("show");
+  });
+
+  function showErr(field, on){
+    var el = form.querySelector('[data-field="' + field + '"]');
+    if(el) el.classList.toggle("invalid", !!on);
+  }
+  function val(id){ return document.getElementById(id).value.trim(); }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var v = {
+      firstName: val("firstName"), lastName: val("lastName"), email: val("email"), phone: val("phone"),
+      country: val("country"), company: val("company"), industry: val("industry"), jobLevel: val("jobLevel"),
+      product: val("product"), usage: val("usage"), requestType: val("requestType"),
+      purchaseType: val("purchaseType"), plan: val("plan"), hear: val("hear"), comments: val("comments")
+    };
+    var agree = document.getElementById("agree").checked;
+    var bad = [];
+    if(v.firstName.length < 1){ showErr("firstName", true); bad.push("firstName"); }
+    if(v.lastName.length < 1){ showErr("lastName", true); bad.push("lastName"); }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)){ showErr("email", true); bad.push("email"); }
+    if(!/^[+0-9][0-9\s().-]{6,}$/.test(v.phone)){ showErr("phone", true); bad.push("phone"); }
+    if(!v.country){ showErr("country", true); bad.push("country"); }
+    if(v.company.length < 2){ showErr("company", true); bad.push("company"); }
+    if(!v.industry){ showErr("industry", true); bad.push("industry"); }
+    if(!v.jobLevel){ showErr("jobLevel", true); bad.push("jobLevel"); }
+    if(!v.product){ showErr("product", true); bad.push("product"); }
+    if(!v.usage){ showErr("usage", true); bad.push("usage"); }
+    if(!v.requestType){ showErr("requestType", true); bad.push("requestType"); }
+    if(!v.purchaseType){ showErr("purchaseType", true); bad.push("purchaseType"); }
+    if(!v.plan){ showErr("plan", true); bad.push("plan"); }
+    var agreeErr = document.getElementById("agreeErr");
+    if(!agree){ agreeErr.classList.add("show"); bad.push("agree"); }
+    if(bad.length){
+      if(bad[0] === "agree"){
+        document.getElementById("agree").focus();
+      } else {
+        var first = form.querySelector('[data-field="' + bad[0] + '"] input, [data-field="' + bad[0] + '"] select');
+        if(first && first.focus) first.focus();
+      }
+      return;
+    }
+
+    function esc(s){ return String(s).replace(/[<>&]/g, function(c){ return {"<":"&lt;",">":"&gt;","&":"&amp;"}[c]; }); }
+    var rows = [
+      ["Name", v.firstName + " " + v.lastName],
+      ["Email", v.email],
+      ["Phone", v.phone],
+      ["Country/Region", v.country],
+      ["Company/Organization", v.company],
+      ["Industry", v.industry],
+      ["Job level", v.jobLevel],
+      ["Interested product", v.product],
+      ["Usage type", v.usage],
+      ["Request type", v.requestType],
+      ["Purchase type", v.purchaseType],
+      ["Purchase plan", v.plan],
+      ["Comments", v.comments || "—"]
+    ];
+    document.getElementById("sumList").innerHTML = rows.map(function(r){
+      return "<li><span>" + esc(r[0]) + "</span><b>" + esc(r[1]) + "</b></li>";
+    }).join("");
+
+    form.style.display = "none";
+    success.classList.add("show");
+    success.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  document.getElementById("againBtn").addEventListener("click", function(){
+    success.classList.remove("show");
+    form.style.display = "";
+    form.reset();
+    form.querySelectorAll(".field.invalid").forEach(function(f){ f.classList.remove("invalid"); });
+    document.getElementById("agreeErr").classList.remove("show");
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+})();
+</script>
+</body>
+</html>
