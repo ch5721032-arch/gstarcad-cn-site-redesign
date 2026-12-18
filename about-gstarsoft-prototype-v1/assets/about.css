@@ -1,0 +1,144 @@
+.about-hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:
+    linear-gradient(115deg,rgba(6,23,43,.99) 0%,rgba(8,31,54,.98) 58%,rgba(9,55,82,.96) 100%),
+    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:auto,56px 56px,56px 56px;
+}
+.about-hero:after{
+  content:"";position:absolute;right:-8%;bottom:-70%;width:58%;height:150%;
+  transform:rotate(-10deg);border:1px solid rgba(127,212,245,.14);
+  background:linear-gradient(rgba(127,212,245,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(127,212,245,.04) 1px,transparent 1px);
+  background-size:34px 34px;pointer-events:none;
+}
+.about-hero>.container{position:relative;z-index:1}
+.about-hero .breadcrumb{padding-top:28px;margin-bottom:24px}
+.about-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 510px;gap:54px;align-items:center;padding:12px 0 68px}
+.about-hero .eyebrow{color:var(--cyan)}
+.about-hero h1{margin:0;font-size:56px;line-height:1.04;font-weight:850;max-width:740px}
+.about-hero p{max-width:690px;margin:20px 0 0;color:#C4D4E5;font-size:16.5px;line-height:1.68}
+.about-hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+
+.heritage-panel{
+  min-height:382px;border:1px solid rgba(127,212,245,.26);border-radius:8px;
+  background:rgba(4,20,37,.74);overflow:hidden;position:relative;
+}
+.heritage-head{height:44px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(127,212,245,.18);font-size:10px;font-weight:800;letter-spacing:.1em;color:#AFC8DD;text-transform:uppercase}
+.heritage-head span:last-child{color:var(--cyan)}
+.heritage-body{
+  min-height:338px;padding:30px 28px;display:flex;flex-direction:column;justify-content:center;
+  background:linear-gradient(rgba(127,212,245,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(127,212,245,.045) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+.heritage-item{position:relative;padding-left:30px;padding-bottom:28px}
+.heritage-item:last-child{padding-bottom:0}
+.heritage-item:before{content:"";position:absolute;left:6px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 5px rgba(242,101,34,.12)}
+.heritage-item:after{content:"";position:absolute;left:9px;top:22px;bottom:0;width:1px;background:rgba(127,212,245,.25)}
+.heritage-item:last-child:after{display:none}
+.heritage-item b{display:block;font-size:20px;color:#fff;line-height:1.1}
+.heritage-item strong{display:block;margin-top:5px;font-size:12.5px;color:#C9E5F6}
+.heritage-item span{display:block;margin-top:3px;font-size:10.5px;color:#8FA8BF;line-height:1.5}
+
+.about-products-section{padding:82px 0;background:#fff}
+.about-product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.about-product-card{
+  border:1px solid var(--line);border-top:2px solid var(--blue);border-radius:0 0 6px 6px;
+  padding:24px;background:#fff;display:flex;flex-direction:column;min-height:280px;
+}
+.about-product-card .tag{margin-bottom:18px}
+.about-product-card h3{margin:0 0 9px;font-size:20px;color:var(--navy)}
+.about-product-card p{margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.7}
+.about-product-card .text-link{margin-top:auto}
+
+.milestones-section{padding:82px 0;background:var(--soft)}
+.milestone-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.milestone-tab{
+  height:38px;padding:0 13px;border:1px solid #C9D5E4;border-radius:4px;
+  background:#fff;color:var(--muted);font-size:11.5px;font-weight:800;cursor:pointer;
+}
+.milestone-tab:hover{border-color:var(--blue);color:var(--blue)}
+.milestone-tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.milestone-panel{
+  display:grid;grid-template-columns:220px minmax(0,1fr);min-height:280px;
+  border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;
+}
+.milestone-year{
+  display:flex;align-items:center;justify-content:center;
+  background:#08213A;color:#fff;font-size:48px;font-weight:850;letter-spacing:0;
+}
+.milestone-body{padding:34px 38px;display:flex;flex-direction:column;justify-content:center}
+.milestone-body .eyebrow{margin-bottom:10px}
+.milestone-body h3{margin:0 0 12px;font-size:27px;line-height:1.2;color:var(--navy)}
+.milestone-body p{max-width:780px;margin:0;color:var(--muted);font-size:14px;line-height:1.78}
+
+.global-about-section{
+  padding:80px 0;color:#fff;
+  background:
+    linear-gradient(115deg,rgba(6,23,43,.99),rgba(9,41,69,.98)),
+    linear-gradient(rgba(127,212,245,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(127,212,245,.05) 1px,transparent 1px);
+  background-size:auto,44px 44px,44px 44px;
+}
+.global-about-layout{display:grid;grid-template-columns:minmax(0,1fr) 510px;gap:54px;align-items:center}
+.global-about-copy .eyebrow{color:var(--cyan)}
+.global-about-copy h2{margin:0;font-size:40px;line-height:1.14;color:#fff}
+.global-about-copy p{max-width:700px;margin:16px 0 0;color:#B8C9DC;font-size:14px;line-height:1.75}
+.global-about-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:26px}
+.global-network-panel{
+  border:1px solid rgba(127,212,245,.24);border-radius:8px;background:rgba(4,20,37,.62);
+  overflow:hidden;position:relative;
+}
+.global-network-head{height:42px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(127,212,245,.16);font-size:9.5px;font-weight:850;letter-spacing:.1em;color:#87A7C0;text-transform:uppercase}
+.global-network-head span:last-child{color:var(--cyan)}
+.global-network-canvas{position:relative;height:300px;overflow:hidden;background:linear-gradient(rgba(127,212,245,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(127,212,245,.045) 1px,transparent 1px);background-size:28px 28px}
+.global-network-canvas svg{width:100%;height:100%}
+.about-region-chip{position:absolute;padding:5px 8px;border:1px solid rgba(127,212,245,.3);border-radius:3px;background:rgba(5,24,44,.88);color:#DDF0FF;font-size:9.5px;font-weight:750}
+.about-region-chip:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--cyan);margin-right:5px;vertical-align:1px}
+.about-region-chip.na{left:9%;top:31%}
+.about-region-chip.latam{left:25%;top:64%}
+.about-region-chip.eu{left:44%;top:24%}
+.about-region-chip.mea{left:51%;top:52%}
+.about-region-chip.apac{left:73%;top:41%}
+
+.about-contact-section{padding:78px 0;background:#fff}
+.about-contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.about-contact-card{border:1px solid var(--line);border-radius:6px;padding:24px;background:#fff;display:flex;flex-direction:column;min-height:210px}
+.about-contact-card .card-icon{margin-bottom:18px}
+.about-contact-card h3{margin:0 0 7px;font-size:17px;color:var(--navy)}
+.about-contact-card p{margin:0 0 8px;color:var(--muted);font-size:12px;line-height:1.55}
+.about-contact-card a{font-size:12.5px;font-weight:750;color:var(--blue);word-break:break-word}
+.about-contact-card a:hover{text-decoration:underline}
+.about-contact-card .phone{font-size:14px;font-weight:800;color:var(--navy)}
+
+@media (max-width:1120px){
+  .about-hero-grid,.global-about-layout{grid-template-columns:1fr;gap:34px}
+  .heritage-panel,.global-network-panel{max-width:780px}
+  .about-product-grid{grid-template-columns:repeat(2,1fr)}
+  .about-contact-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media (max-width:900px){
+  .about-hero h1{font-size:46px}
+  .about-hero-grid{padding-bottom:54px}
+  .about-products-section,.milestones-section,.global-about-section,.about-contact-section{padding:68px 0}
+  .global-about-copy h2{font-size:34px}
+  .milestone-panel{grid-template-columns:1fr}
+  .milestone-year{min-height:120px;font-size:42px}
+  .milestone-body{padding:28px}
+}
+
+@media (max-width:640px){
+  .about-hero h1{font-size:38px}
+  .about-hero p{font-size:15px}
+  .about-hero-actions{flex-direction:column;align-items:stretch}
+  .about-hero-actions .btn{width:100%}
+  .about-product-grid,.about-contact-grid{grid-template-columns:1fr}
+  .about-products-section,.milestones-section,.global-about-section,.about-contact-section{padding:56px 0}
+  .milestone-tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px}
+  .milestone-tab{flex:none}
+  .milestone-body h3{font-size:23px}
+  .global-about-copy h2{font-size:29px}
+  .global-about-actions{flex-direction:column;align-items:stretch}
+  .global-about-actions .btn{width:100%}
+}
