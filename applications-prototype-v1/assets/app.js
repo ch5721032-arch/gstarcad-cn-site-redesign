@@ -96,7 +96,6 @@
   /* Application filters */
   const categoryTabs = [...document.querySelectorAll("[data-app-category-filter]")];
   const appSearch = document.getElementById("appSearch");
-  const clearAppFilters = document.getElementById("clearAppFilters");
   const appEmptyReset = document.getElementById("appEmptyReset");
   const appCount = document.getElementById("appCount");
   const appEmpty = document.getElementById("appEmpty");
@@ -136,7 +135,6 @@
     });
   });
   appSearch.addEventListener("input", applyAppFilters);
-  clearAppFilters.addEventListener("click", resetAppFilters);
   appEmptyReset.addEventListener("click", resetAppFilters);
   applyAppFilters();
 
