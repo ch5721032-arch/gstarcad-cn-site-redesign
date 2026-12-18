@@ -147,7 +147,6 @@
   /* Partner profile modal */
   const modalBackdrop = document.getElementById("partnerModalBackdrop");
   const modalClose = document.getElementById("partnerModalClose");
-  const modalTier = document.getElementById("partnerModalTier");
   const modalName = document.getElementById("partnerModalName");
   const modalLocation = document.getElementById("partnerModalLocation");
   const modalLanguages = document.getElementById("partnerModalLanguages");
@@ -166,7 +165,6 @@
   }
 
   function openPartnerModal(button) {
-    modalTier.textContent = button.dataset.tier;
     modalName.textContent = button.dataset.name;
     modalLocation.textContent = button.dataset.location;
     modalLanguages.textContent = button.dataset.languages;

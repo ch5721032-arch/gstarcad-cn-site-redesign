@@ -88,7 +88,7 @@
 }
 .partner-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(6,23,43,.07)}
 .partner-card.is-hidden{display:none}
-.partner-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.partner-top{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-bottom:16px}
 .tier-badge{
   display:inline-flex;align-items:center;padding:4px 8px;border-radius:3px;
   font-size:9px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;
