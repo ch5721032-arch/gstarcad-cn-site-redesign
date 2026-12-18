@@ -142,3 +142,96 @@
   .global-about-actions{flex-direction:column;align-items:stretch}
   .global-about-actions .btn{width:100%}
 }
+
+
+/* ============================================================
+   About hero — video placeholder
+   ============================================================ */
+.about-video-panel{display:flex;flex-direction:column}
+.about-video{
+  position:relative;flex:1;min-height:338px;cursor:pointer;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:
+    linear-gradient(rgba(127,212,245,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(127,212,245,.045) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+.about-video:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(80% 95% at 50% 42%,rgba(21,83,214,.30),transparent 72%);
+}
+.about-video-tag{
+  position:absolute;top:14px;left:14px;z-index:1;
+  padding:4px 8px;border-radius:4px;
+  background:rgba(127,212,245,.12);border:1px solid rgba(127,212,245,.32);
+  color:#7FD4F5;font-size:9.5px;font-weight:800;letter-spacing:.12em;
+}
+.about-video-play{
+  position:relative;z-index:1;width:78px;height:78px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(8,33,58,.82);border:1px solid rgba(127,212,245,.62);
+  box-shadow:0 0 0 10px rgba(127,212,245,.08),0 18px 40px rgba(0,0,0,.35);
+  transition:transform .18s,box-shadow .18s;
+}
+.about-video:hover .about-video-play{transform:scale(1.06);box-shadow:0 0 0 14px rgba(127,212,245,.12),0 20px 44px rgba(0,0,0,.4)}
+.about-video-play svg{width:28px;height:28px;fill:#fff;margin-left:3px}
+.about-video-bar{
+  position:absolute;left:16px;right:16px;bottom:54px;height:3px;border-radius:2px;z-index:1;
+  background:rgba(127,212,245,.22);overflow:hidden;
+}
+.about-video-bar i{display:block;width:34%;height:100%;background:#F26522}
+.about-video-meta{
+  position:absolute;left:16px;right:16px;bottom:16px;z-index:1;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
+}
+.about-video-meta strong{color:#fff;font-size:14px;font-weight:800}
+.about-video-meta span{color:#AFC8DD;font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-align:right}
+
+/* ============================================================
+   History of Gstarsoft — vertical scrollable timeline
+   ============================================================ */
+.timeline-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:stretch}
+.timeline-year-panel{
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:26px 24px;border-radius:6px;background:#08213A;color:#fff;min-height:520px;
+}
+.timeline-year-label{font-size:10px;font-weight:800;letter-spacing:.16em;color:#7FD4F5}
+.timeline-year-big{display:block;font-size:64px;line-height:1;font-weight:850;letter-spacing:-1px}
+.timeline-count{font-size:12px;font-weight:700;color:#9FB9D2}
+.timeline-scroll{
+  position:relative;height:520px;overflow-y:auto;overscroll-behavior:contain;
+  padding:18px 20px 18px 18px;border:1px solid var(--line);border-radius:6px;background:#fff;
+  scrollbar-width:thin;scrollbar-color:#9FB4CE transparent;
+}
+.timeline-scroll:focus-visible{outline:3px solid rgba(21,83,214,.35);outline-offset:2px}
+.timeline-scroll::-webkit-scrollbar{width:8px}
+.timeline-scroll::-webkit-scrollbar-track{background:transparent}
+.timeline-scroll::-webkit-scrollbar-thumb{background:#C9D5E4;border-radius:8px}
+.timeline-list{position:relative;margin:0;padding:0 0 0 26px;list-style:none}
+.timeline-list:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;border-radius:2px;background:linear-gradient(180deg,#1553D6 0%,#B9C9DE 100%)}
+.timeline-item{position:relative;padding:0 0 18px;cursor:pointer}
+.timeline-item:last-child{padding-bottom:4px}
+.timeline-marker{
+  position:absolute;left:-24px;top:5px;width:12px;height:12px;border-radius:50%;
+  background:#fff;border:2px solid #1553D6;transition:background .18s,border-color .18s,box-shadow .18s;
+}
+.timeline-item.is-active .timeline-marker{background:#F26522;border-color:#F26522;box-shadow:0 0 0 4px rgba(242,101,34,.16)}
+.timeline-year{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:#1553D6;margin-bottom:4px}
+.timeline-card{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:#F7F9FC;transition:border-color .18s,box-shadow .18s,background .18s}
+.timeline-item.is-active .timeline-card{border-color:#1553D6;background:#fff;box-shadow:0 10px 24px rgba(21,83,214,.10)}
+.timeline-card h3{margin:0 0 5px;font-size:16.5px;line-height:1.3;color:var(--navy)}
+.timeline-card p{margin:0;font-size:12.5px;line-height:1.68;color:var(--muted)}
+.timeline-hint{margin-top:14px;font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.timeline-hint-icon{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#08213A;color:#7FD4F5;font-size:11px;font-weight:800;flex:none}
+
+@media (max-width:900px){
+  .timeline-layout{grid-template-columns:1fr}
+  .timeline-year-panel{flex-direction:row;align-items:center;min-height:0;padding:16px 20px}
+  .timeline-year-big{font-size:42px}
+  .timeline-scroll{height:460px}
+}
+@media (max-width:640px){
+  .timeline-scroll{height:420px;padding:14px 14px 14px 12px}
+  .timeline-card h3{font-size:15px}
+  .about-video{min-height:240px}
+}

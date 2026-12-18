@@ -149,20 +149,51 @@
     },
   };
 
-  const milestoneTabs = [...document.querySelectorAll("[data-milestone]")];
-  const milestoneYear = document.getElementById("milestoneYear");
-  const milestoneTitle = document.getElementById("milestoneTitle");
-  const milestoneText = document.getElementById("milestoneText");
+  /* History timeline — vertical scroll with synced year display */
+  const timelineScroll = document.getElementById("timelineScroll");
+  const timelineItems = [...document.querySelectorAll(".timeline-item")];
+  const timelineYear = document.getElementById("timelineYear");
+  const timelineCount = document.getElementById("timelineCount");
 
-  milestoneTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const data = milestones[tab.dataset.milestone];
-      milestoneTabs.forEach((item) => item.classList.toggle("on", item === tab));
-      milestoneYear.textContent = tab.dataset.milestone;
-      milestoneTitle.textContent = data.title;
-      milestoneText.textContent = data.text;
+  if (timelineScroll && timelineItems.length) {
+    const pad2 = (n) => String(n).padStart(2, "0");
+    const setActive = (item) => {
+      timelineItems.forEach((el) => el.classList.toggle("is-active", el === item));
+      if (timelineYear) timelineYear.textContent = item.dataset.year || "";
+      if (timelineCount) {
+        timelineCount.textContent = pad2(timelineItems.indexOf(item) + 1) + " / " + pad2(timelineItems.length);
+      }
+    };
+    let ticking = false;
+    const spy = () => {
+      ticking = false;
+      const box = timelineScroll.getBoundingClientRect();
+      const limit = box.top + 64;
+      let current = timelineItems[0];
+      timelineItems.forEach((item) => {
+        if (item.getBoundingClientRect().top <= limit) current = item;
+      });
+      if (timelineScroll.scrollTop + timelineScroll.clientHeight >= timelineScroll.scrollHeight - 4) {
+        current = timelineItems[timelineItems.length - 1];
+      }
+      setActive(current);
+    };
+    timelineScroll.addEventListener("scroll", () => {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(spy); }
+    }, { passive: true });
+    timelineItems.forEach((item) => {
+      const go = () => {
+        const top = item.getBoundingClientRect().top - timelineScroll.getBoundingClientRect().top + timelineScroll.scrollTop - 12;
+        timelineScroll.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        setActive(item);
+      };
+      item.addEventListener("click", go);
+      item.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); go(); }
+      });
     });
-  });
+    setActive(timelineItems[0]);
+  }
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
