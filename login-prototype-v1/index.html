@@ -174,7 +174,7 @@
             <div class="auth-panel" id="panelEmail">
               <form id="loginForm" novalidate>
                 <div class="auth-field" id="emailField">
-                  <label for="loginEmail">Work email</label>
+                  <label for="loginEmail">Email</label>
                   <input id="loginEmail" name="email" type="email" inputmode="email" autocomplete="username" placeholder="name@company.com" aria-describedby="emailError">
                   <span class="auth-error" id="emailError">Enter a valid work email address.</span>
                 </div>
@@ -204,7 +204,7 @@
             </div>
 
             <div class="auth-foot">
-              <p>New to Gstarsoft? <button type="button" class="auth-link" id="openRegister">Create an account</button></p>
+              <p>New to Gstarsoft? <a class="auth-link" id="openRegister" href="../register-prototype-v1/">Create an account</a></p>
               <p class="auth-legal">By continuing, you agree to the Gstarsoft <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>.</p>
             </div>
           </div>
@@ -215,7 +215,7 @@
             <p>Enter the email linked to your Gstarsoft ID. We will send a reset link; the current return path is retained through the reset flow.</p>
             <form id="forgotForm" novalidate>
               <div class="auth-field" id="forgotField">
-                <label for="forgotEmail">Work email</label>
+                <label for="forgotEmail">Email</label>
                 <input id="forgotEmail" type="email" inputmode="email" autocomplete="username" placeholder="name@company.com" aria-describedby="forgotError">
                 <span class="auth-error" id="forgotError">Enter a valid work email address.</span>
               </div>
@@ -244,16 +244,16 @@
       <div class="container">
         <div class="auth-section-head">
           <div><div class="eyebrow">SIGN-IN FLOW</div><h2>Entry, authentication and return path.</h2></div>
-          <p>Every Sign In entry carries a <code>returnUrl</code>, so users resume the page or action that prompted the sign-in instead of landing on the homepage.</p>
+          <p>Every Sign In and Create account entry carries a <code>returnUrl</code>, so users resume the page or action that prompted authentication instead of landing on the homepage.</p>
         </div>
 
         <div class="auth-flow-grid">
           <article class="auth-flow-card">
             <span class="step">01 · TRIGGER</span>
             <svg class="icon"><use href="#i-user"/></svg>
-            <h3>Sign In is clicked</h3>
-            <p>Header button passes the current page. Gated actions pass the destination the user was trying to reach.</p>
-            <code>/login/?returnUrl=&lt;encoded URL&gt;</code>
+            <h3>Sign In or Create account is clicked</h3>
+            <p>Header Sign In passes the current page. Create account and gated actions pass the destination the user was trying to reach.</p>
+            <code>/login/?returnUrl=&lt;encoded URL&gt;<br>/register/?returnUrl=&lt;encoded URL&gt;</code>
           </article>
           <article class="auth-flow-card">
             <span class="step">02 · AUTHENTICATE</span>
@@ -282,7 +282,7 @@
           <div class="auth-rule"><b>Header sign-in</b><span>The header button passes the current page URL. After success, the user returns to that page and the header switches to the account menu.</span></div>
           <div class="auth-rule"><b>Gated action</b><span>Download, Store checkout or account actions pass the exact destination. After sign-in, the action resumes from that page.</span></div>
           <div class="auth-rule"><b>Cross-domain Store</b><span>Allow <code>store.gstarsoft.com</code> as a return host and keep the secure cookie bridge (currently <code>setCookieURL</code>).</span></div>
-          <div class="auth-rule"><b>New social user</b><span>Complete account linking or profile details first, then continue to the saved <code>returnUrl</code> without losing the return path.</span></div>
+          <div class="auth-rule"><b>New account or social user</b><span>Create account retains <code>returnUrl</code> through email verification. A first-time social user completes profile linking, then continues to the same destination.</span></div>
           <div class="auth-rule"><b>Password reset</b><span>After resetting the password, return to sign-in with the email prefilled and the original <code>returnUrl</code> still attached.</span></div>
           <div class="auth-rule"><b>Invalid return target</b><span>Reject external domains or unsafe protocols and fall back to <code>/account/</code>, so sign-in never redirects users out of Gstarsoft.</span></div>
         </div>
@@ -291,7 +291,7 @@
           <svg class="icon"><use href="#i-file"/></svg>
           <div>
             <strong>Production integration note</strong>
-            <p>The current account service lives at <code>enweb.gstarcad.net/login/pc.html</code> and already uses <code>action=preLogin</code>, <code>returnUrl</code>, <code>setCookieURL</code> and <code>clientType</code>. The new page can either become the new front end for the same account service or link to the existing service while retaining these parameters.</p>
+            <p>The current login service lives at <code>enweb.gstarcad.net/login/pc.html</code> and uses <code>action=preLogin</code>, <code>returnUrl</code>, <code>setCookieURL</code> and <code>clientType</code>. Registration lives at <code>enweb.gstarcad.net/account/secure/site/register</code> and includes Region, Name, Email, Password, Confirm Password, Terms and optional product updates, followed by email activation. The new pages can reuse the same services while retaining these parameters.</p>
           </div>
         </div>
       </div>
@@ -311,21 +311,6 @@
     </section>
   </main>
 
-  <div class="auth-modal" id="registerModal" hidden>
-    <div class="auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
-      <button type="button" class="auth-modal-close" id="closeRegister" aria-label="Close registration information"><svg class="icon"><use href="#i-close"/></svg></button>
-      <div class="eyebrow">CREATE GSTARSOFT ID</div>
-      <h3 id="registerTitle">Start a Gstarsoft account</h3>
-      <p>In the live site this opens the Gstarsoft ID registration route. The <code>returnUrl</code> parameter is retained through registration so the user finishes where they intended.</p>
-      <ol class="auth-steps">
-        <li><b>1</b><span>Verify your work email and create a password.</span></li>
-        <li><b>2</b><span>Complete your name and company details.</span></li>
-        <li><b>3</b><span>Continue to the saved <code>returnUrl</code> or account center.</span></li>
-      </ol>
-      <button type="button" class="btn btn-primary" id="registerDemo">Continue to registration <svg class="icon"><use href="#i-arrow"/></svg></button>
-      <div class="auth-inline-success" id="registerSuccess" hidden>Prototype: registration route would open with the return path retained.</div>
-    </div>
-  </div>
   <div class="auth-live" id="authLive" aria-live="polite" aria-atomic="true"></div>
 
   <footer class="site-footer">

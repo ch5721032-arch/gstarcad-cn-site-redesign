@@ -120,6 +120,10 @@
   }
 
   const returnInfo = resolveReturnTarget(rawReturnUrl);
+  const openRegisterLink = document.getElementById("openRegister");
+  if (openRegisterLink && !returnInfo.fallback && !returnInfo.blocked) {
+    openRegisterLink.href = `../register-prototype-v1/?returnUrl=${encodeURIComponent(returnInfo.value)}`;
+  }
   const returnBanner = document.getElementById("returnBanner");
   const returnTarget = document.getElementById("returnTarget");
   const successTarget = document.getElementById("successTarget");
@@ -178,6 +182,8 @@
   const loginPassword = document.getElementById("loginPassword");
   const signInSubmit = document.getElementById("signInSubmit");
   const togglePassword = document.getElementById("togglePassword");
+  const queryEmail = (query.get("email") || "").trim();
+  if (queryEmail && emailPattern.test(queryEmail)) loginEmail.value = queryEmail;
 
   togglePassword?.addEventListener("click", () => {
     const showing = loginPassword.type === "text";
@@ -295,56 +301,6 @@
     }, 500);
   });
 
-  /* Registration information dialog */
-  const registerModal = document.getElementById("registerModal");
-  const openRegister = document.getElementById("openRegister");
-  const closeRegister = document.getElementById("closeRegister");
-  const registerDemo = document.getElementById("registerDemo");
-  const registerSuccess = document.getElementById("registerSuccess");
-  let returnFocus = null;
-
-  function openRegisterModal() {
-    if (!registerModal) return;
-    returnFocus = document.activeElement;
-    if (registerSuccess) registerSuccess.hidden = true;
-    registerModal.hidden = false;
-    closeRegister?.focus();
-  }
-
-  function closeRegisterModal() {
-    if (!registerModal || registerModal.hidden) return;
-    registerModal.hidden = true;
-    returnFocus?.focus?.();
-  }
-
-  openRegister?.addEventListener("click", openRegisterModal);
-  closeRegister?.addEventListener("click", closeRegisterModal);
-  registerModal?.addEventListener("click", (event) => {
-    if (event.target === registerModal) closeRegisterModal();
-  });
-  registerDemo?.addEventListener("click", () => {
-    if (!registerSuccess) return;
-    registerSuccess.hidden = false;
-    registerSuccess.textContent =
-      `Prototype: registration would open with returnUrl=${returnInfo.value} retained through the flow.`;
-    announce("Registration flow prepared with the return path retained.");
-  });
-  registerModal?.addEventListener("keydown", (event) => {
-    if (event.key !== "Tab") return;
-    const focusable = [...registerModal.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")]
-      .filter((el) => !el.disabled && !el.hidden && el.offsetParent !== null);
-    if (!focusable.length) return;
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  });
-
   /* Reset demo state */
   document.getElementById("startOver")?.addEventListener("click", () => {
     loginForm?.reset();
@@ -365,10 +321,6 @@
   /* Global escape and scroll header */
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
-      if (registerModal && !registerModal.hidden) {
-        closeRegisterModal();
-        return;
-      }
       closeMenus();
       closeDrawer();
     }
