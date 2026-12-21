@@ -681,6 +681,168 @@
     });
   }
 
+  /* Header search prototype */
+  var searchButton = document.getElementById("searchButton");
+  var searchOverlay = document.getElementById("searchOverlay");
+  var searchClose = document.getElementById("searchClose");
+  var searchForm = document.getElementById("searchForm");
+  var searchInput = document.getElementById("searchInput");
+  var searchHint = document.getElementById("searchHint");
+  var searchResults = document.getElementById("searchResults");
+  var searchItems = [
+    { title: "GstarCAD 2027", desc: "Flagship 2D/3D DWG CAD", type: "Product", go: "os05", keywords: "cad dwg 2d 3d product flagship" },
+    { title: "GstarBIM 2027", desc: "BIM modelling and documentation", type: "Product", go: "os05", keywords: "bim architecture product" },
+    { title: "GstarCAD Mechanical 2027", desc: "Professional mechanical drafting", type: "Product", go: "os05", keywords: "mechanical manufacturing product" },
+    { title: "GstarCAD Point Cloud 2027", desc: "Point cloud processing and drafting", type: "Product", go: "os05", keywords: "point cloud product" },
+    { title: "GstarCAD Cloud", desc: "Browser-based CAD editing", type: "Product", go: "os05", keywords: "cloud cad product" },
+    { title: "GstarRender", desc: "AI rendering for designers", type: "AI", go: "os05", keywords: "ai render gstarrender" },
+    { title: "AI Design Agent", desc: "Intent-aware drafting", type: "AI", go: "os05", keywords: "ai design agent" },
+    { title: "AI Pic2CAD", desc: "Image and PDF to CAD", type: "AI", go: "os05", keywords: "ai picture image cad" },
+    { title: "Download Center", desc: "Installers, trials and earlier versions", type: "Download", go: "os04", keywords: "download trial installer version" },
+    { title: "Pricing & licensing", desc: "Compare licence and purchase options", type: "Product", go: "os06", keywords: "pricing licence license buy" },
+    { title: "Gstarsoft Store", desc: "Configure a licence and check buying options", type: "Store", go: "os07", keywords: "store shop buy cart checkout" },
+    { title: "Architecture industry", desc: "Architectural design and BIM coordination", type: "Industry", go: "os13", keywords: "architecture aec bim" },
+    { title: "Manufacturing industry", desc: "Mechanical design and drafting", type: "Industry", go: "os12", keywords: "manufacturing mechanical mfg" },
+    { title: "All customer stories", desc: "Explore real-world customer success stories", type: "Customers", go: "os12", keywords: "customer stories cases proof" },
+    { title: "Find a Local Reseller", desc: "Local purchasing and technical support", type: "Partner", go: "os09", keywords: "reseller partner local distributor" },
+    { title: "Browse Applications", desc: "Third-party applications for GstarCAD", type: "Partner", go: "os10", keywords: "applications apps isv solutions" },
+    { title: "Developer Center", desc: "APIs, SDKs and developer documentation", type: "Developer", go: "os10", keywords: "developer api sdk docs" },
+    { title: "Become a Developer", desc: "Join the Gstarsoft developer network", type: "Developer", go: "os10", keywords: "developer partner apply" },
+    { title: "Join Our Partner Network", desc: "Become a reseller or solution partner", type: "Partner", go: "os15", keywords: "partner reseller application" },
+    { title: "Installation & Activation", desc: "Installation guides and licence activation", type: "Support", go: "os04", keywords: "install setup activation license" },
+    { title: "User Guides", desc: "Product documentation and feature guides", type: "Support", go: "os04", keywords: "guide manual help documentation" },
+    { title: "Video Tutorials", desc: "Step-by-step CAD tutorials", type: "Support", go: "os10", keywords: "video tutorial learn training" },
+    { title: "Tips & Tricks", desc: "Practical CAD workflow tips", type: "Support", go: "os05", keywords: "tips tricks workflow" },
+    { title: "Contact Technical Support", desc: "Get help directly from Gstarsoft", type: "Support", go: "os15", keywords: "support contact help" },
+    { title: "Contact Sales", desc: "Product inquiries and enterprise licensing", type: "Contact", go: "os15", keywords: "sales contact quote enterprise" },
+    { title: "About Gstarsoft", desc: "Company, history and vision", type: "About", go: "os02", keywords: "about company history" },
+    { title: "News", desc: "Product releases and company updates", type: "About", go: "os02", keywords: "news updates press" },
+    { title: "DWG FastView", desc: "Open the external DWG FastView site", type: "External", href: "https://en.dwgfastview.com/", keywords: "dwg fastview viewer mobile external" },
+    { title: "Gstarsoft Blog", desc: "Technical articles and product updates", type: "External", href: "https://blog.gstarcad.net/", keywords: "blog articles news external" }
+  ];
+
+  function renderSearchResults(query){
+    if(!searchResults) return;
+    var trimmed = (query || "").trim().toLowerCase();
+    var terms = trimmed ? trimmed.split(/\s+/) : [];
+    var matches = searchItems.filter(function(item){
+      if(!terms.length) return true;
+      var haystack = (item.title + " " + item.desc + " " + item.keywords).toLowerCase();
+      return terms.every(function(term){ return haystack.indexOf(term) !== -1; });
+    });
+    if(!terms.length) matches = matches.slice(0, 6);
+    matches = matches.slice(0, 10);
+
+    if(searchHint) searchHint.hidden = !!terms.length;
+    searchResults.innerHTML = "";
+    searchResults.hidden = false;
+
+    if(!matches.length){
+      var empty = document.createElement("div");
+      empty.className = "search-empty-state";
+      empty.textContent = "No matches for “" + query.trim() + "”. Try a product name, topic or support term.";
+      searchResults.appendChild(empty);
+      return;
+    }
+
+    matches.forEach(function(entry){
+      var result;
+      if(entry.href){
+        result = document.createElement("a");
+        result.href = entry.href;
+        result.target = "_blank";
+        result.rel = "noopener noreferrer";
+      }else{
+        result = document.createElement("button");
+        result.type = "button";
+        result.setAttribute("data-go", entry.go);
+      }
+      result.className = "search-result";
+      var copy = document.createElement("span");
+      copy.className = "search-result-copy";
+      var title = document.createElement("strong");
+      title.textContent = entry.title;
+      var desc = document.createElement("small");
+      desc.textContent = entry.desc;
+      copy.appendChild(title);
+      copy.appendChild(desc);
+      var type = document.createElement("span");
+      type.className = "search-result-type";
+      type.textContent = entry.type;
+      result.appendChild(copy);
+      result.appendChild(type);
+      result.insertAdjacentHTML("beforeend", '<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>');
+      searchResults.appendChild(result);
+    });
+  }
+
+  function openSearch(){
+    if(!searchOverlay) return;
+    closeMega();
+    closeDrawer();
+    closeLang();
+    searchOverlay.hidden = false;
+    document.body.classList.add("search-open");
+    searchButton.setAttribute("aria-expanded", "true");
+    if(searchInput){
+      searchInput.value = "";
+      renderSearchResults("");
+      window.setTimeout(function(){ searchInput.focus(); }, 0);
+    }
+  }
+
+  function closeSearch(restoreFocus){
+    if(!searchOverlay || searchOverlay.hidden) return;
+    searchOverlay.hidden = true;
+    document.body.classList.remove("search-open");
+    if(searchButton) searchButton.setAttribute("aria-expanded", "false");
+    if(restoreFocus !== false && searchButton) searchButton.focus();
+  }
+
+  if(searchButton){
+    searchButton.addEventListener("click", openSearch);
+  }
+  if(searchClose){
+    searchClose.addEventListener("click", function(){ closeSearch(); });
+  }
+  if(searchOverlay){
+    searchOverlay.addEventListener("click", function(event){
+      if(event.target === searchOverlay) closeSearch();
+    });
+    searchOverlay.addEventListener("keydown", function(event){
+      if(event.key !== "Tab") return;
+      var focusable = Array.prototype.slice.call(searchOverlay.querySelectorAll("button:not([disabled]), input, a[href]"))
+        .filter(function(element){ return element.offsetParent !== null; });
+      if(!focusable.length) return;
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      if(event.shiftKey && document.activeElement === first){
+        event.preventDefault();
+        last.focus();
+      }else if(!event.shiftKey && document.activeElement === last){
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  }
+  if(searchInput){
+    searchInput.addEventListener("input", function(){ renderSearchResults(searchInput.value); });
+  }
+  if(searchForm){
+    searchForm.addEventListener("submit", function(event){
+      event.preventDefault();
+      renderSearchResults(searchInput ? searchInput.value : "");
+    });
+  }
+  if(searchResults){
+    searchResults.addEventListener("click", function(event){
+      if(event.target.closest(".search-result")) closeSearch(false);
+    });
+  }
+  document.addEventListener("keydown", function(event){
+    if(event.key === "Escape") closeSearch();
+  });
+
   if(picker){
     picker.addEventListener("change", function(){ go(picker.value); });
   }

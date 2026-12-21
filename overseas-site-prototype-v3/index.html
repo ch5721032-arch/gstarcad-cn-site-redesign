@@ -109,6 +109,9 @@
       </div>
     </nav>
     <div class="header-actions">
+      <button class="header-search-btn" id="searchButton" type="button" aria-label="Search" title="Search" aria-haspopup="dialog" aria-controls="searchOverlay" aria-expanded="false">
+        <svg class="icon"><use href="#i-search"/></svg>
+      </button>
       <button class="lang-btn" id="langButton" type="button">EN ▾</button>
       <a class="signin-btn" href="../login-prototype-v1/" aria-label="Sign In"><svg class="icon"><use href="#i-user"/></svg>Sign In</a>
       <button class="btn btn-ghost" type="button" data-go="os04">Free Trial</button>
@@ -263,7 +266,6 @@
         <div class="menu-column">
           <div class="menu-column-head"><span class="menu-column-icon"><svg class="icon"><use href="#i-mail"/></svg></span><h3>Contact Support</h3></div>
           <div class="menu-links">
-            <button class="menu-link" type="button" data-go="os09"><span><strong>Local Partner Support</strong><small>Find technical support in your region</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
             <button class="menu-link" type="button" data-go="os15"><span><strong>Contact Technical Support</strong><small>Get help directly from Gstarsoft</small></span><svg class="icon"><use href="#i-arrow"/></svg></button>
           </div>
         </div>
@@ -298,6 +300,27 @@
     </section>
   </div>
 </header>
+
+<div class="search-overlay" id="searchOverlay" hidden>
+  <section class="search-panel" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+    <div class="search-head">
+      <div>
+        <span class="eyebrow-small">PROTOTYPE SEARCH</span>
+        <h2 id="searchTitle">Search products, support and pages.</h2>
+      </div>
+      <button class="search-close" id="searchClose" type="button" aria-label="Close search">
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <form class="search-form" id="searchForm" role="search">
+      <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="searchInput" type="search" placeholder="Search products, downloads, industries or support" autocomplete="off" aria-label="Search the prototype">
+      <button class="btn btn-primary btn-sm" type="submit">Search</button>
+    </form>
+    <div class="search-hint" id="searchHint">Try “GstarCAD”, “Download Center”, “Reseller” or “Support”.</div>
+    <div class="search-results" id="searchResults" aria-live="polite" hidden></div>
+  </section>
+</div>
 
 <div class="lang-popover" id="langPopover" hidden>
   <button type="button" data-lang="EN">English <span>✓</span></button>
@@ -356,7 +379,7 @@
           </article>
           <article class="nav-map-card">
             <h3>Support</h3>
-            <ul><li>Installation &amp; Activation</li><li>User Guides</li><li>Video Tutorials</li><li>Tips &amp; Tricks</li><li>Local Partner Support</li><li>Contact Technical Support</li><li>Gstarsoft Blog</li></ul>
+            <ul><li>Installation &amp; Activation</li><li>User Guides</li><li>Video Tutorials</li><li>Tips &amp; Tricks</li><li>Contact Technical Support</li><li>Gstarsoft Blog</li></ul>
           </article>
           <article class="nav-map-card">
             <h3>About</h3>
