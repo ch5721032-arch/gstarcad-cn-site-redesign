@@ -1,0 +1,59 @@
+@media (min-width:1121px){
+  .auth-wrap{grid-template-columns:minmax(0,1fr) minmax(440px,520px);gap:52px}
+}
+
+.register-card{max-width:520px}
+#registerMainView[hidden],
+.register-verify[hidden],
+#registerSuccessView[hidden]{display:none}
+
+.register-form{display:grid;gap:12px;margin-top:16px}
+.register-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.register-grid .auth-field.full{grid-column:1/-1}
+.auth-field select{
+  width:100%;height:44px;padding:0 34px 0 12px;border:1px solid #C7D4E3;border-radius:4px;
+  background:#fff;color:var(--ink);font:inherit;font-size:13px;outline:none;
+  transition:border-color .16s ease,box-shadow .16s ease;
+}
+.auth-field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,83,214,.1)}
+.auth-field.has-error select{border-color:#BA4A39;box-shadow:0 0 0 3px rgba(186,74,57,.08)}
+.auth-field.full{grid-column:1/-1}
+.auth-password-hint{margin:-3px 0 0;color:#8293A8;font-size:9.8px;line-height:1.5}
+
+.auth-consent{
+  display:flex;align-items:flex-start;gap:8px;margin-top:1px;
+  color:#506278;font-size:10.8px;line-height:1.55;cursor:pointer;
+}
+.auth-consent input{width:15px;height:15px;margin:1px 0 0;flex:none;accent-color:var(--blue)}
+.auth-consent a{color:var(--blue);text-decoration:underline}
+.auth-consent-optional{margin-top:-3px;color:#7A8BA0}
+.auth-consent-error{display:none;margin-top:-8px;font-size:10.2px;color:#AD3C2D}
+.auth-consent-error.is-visible{display:block}
+.auth-consent input[aria-invalid="true"]{outline:2px solid rgba(186,74,57,.35);outline-offset:1px}
+.register-form .auth-submit{margin-top:1px}
+
+.register-verify{display:grid;gap:0;margin-top:3px}
+.register-verify .eyebrow{margin-bottom:7px}
+.register-verify h3{margin:0 0 8px;color:var(--navy);font-size:25px;line-height:1.17}
+.register-verify>p{margin:0;color:var(--muted);font-size:12.2px;line-height:1.65}
+.register-verify>p strong{color:var(--ink);font-weight:750;overflow-wrap:anywhere}
+.register-verify .register-verify-note{margin-top:10px;color:#8494A8;font-size:10.5px;line-height:1.6}
+.register-mail-icon{background:#EAF3FF;color:var(--blue)}
+.register-verify .auth-success-actions{margin-top:17px}
+#resendEmail{display:flex;justify-content:center;gap:7px}
+#resendEmail:disabled{opacity:.6;cursor:not-allowed;transform:none}
+#resendCountdown{font-size:9.5px;color:#7B8DA3}
+
+#registerSuccessView .auth-success-actions{margin-top:17px}
+#continueAfterRegister{width:100%}
+
+@media (max-width:600px){
+  .register-grid{grid-template-columns:1fr}
+  .register-grid .auth-field.full{grid-column:auto}
+}
+
+@media (max-width:400px){
+  .register-form{gap:11px}
+  .auth-consent{font-size:10.2px}
+}
+
