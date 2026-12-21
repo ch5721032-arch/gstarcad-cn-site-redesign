@@ -142,33 +142,6 @@
       : "In production, the browser would now redirect to this destination. No real redirect occurs in this prototype.";
   }
 
-  /* Auth tabs */
-  const authTabs = [...document.querySelectorAll("[data-auth-tab]")];
-  const panelEmail = document.getElementById("panelEmail");
-  const panelQr = document.getElementById("panelQr");
-
-  function activateTab(name) {
-    authTabs.forEach((tab) => {
-      const active = tab.dataset.authTab === name;
-      tab.setAttribute("aria-selected", String(active));
-      tab.tabIndex = active ? 0 : -1;
-    });
-    if (panelEmail) panelEmail.hidden = name !== "email";
-    if (panelQr) panelQr.hidden = name !== "qr";
-  }
-
-  authTabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => activateTab(tab.dataset.authTab));
-    tab.addEventListener("keydown", (event) => {
-      if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-      event.preventDefault();
-      const direction = event.key === "ArrowRight" ? 1 : -1;
-      const next = authTabs[(index + direction + authTabs.length) % authTabs.length];
-      activateTab(next.dataset.authTab);
-      next.focus();
-    });
-  });
-
   /* Shared UI helpers */
   const liveRegion = document.getElementById("authLive");
   const authMainView = document.getElementById("authMainView");
@@ -281,52 +254,6 @@
     });
   });
 
-  /* QR sign-in */
-  const qrGrid = document.getElementById("qrGrid");
-  let qrSeed = Math.floor(Date.now() % 100000) + 17;
-
-  function buildQr(seed) {
-    if (!qrGrid) return;
-    qrGrid.innerHTML = "";
-    const size = 21;
-    let state = seed || 17;
-    const random = () => {
-      state = (state * 1664525 + 1013904223) % 4294967296;
-      return state / 4294967296;
-    };
-    const finderValue = (x, y) => {
-      for (const [ox, oy] of [[0, 0], [14, 0], [0, 14]]) {
-        if (x >= ox && x < ox + 7 && y >= oy && y < oy + 7) {
-          const lx = x - ox;
-          const ly = y - oy;
-          const outer = lx === 0 || lx === 6 || ly === 0 || ly === 6;
-          const inner = lx >= 2 && lx <= 4 && ly >= 2 && ly <= 4;
-          return outer || inner;
-        }
-      }
-      return null;
-    };
-    for (let y = 0; y < size; y += 1) {
-      for (let x = 0; x < size; x += 1) {
-        const cell = document.createElement("i");
-        const fixed = finderValue(x, y);
-        const on = fixed === null ? random() > 0.54 : fixed;
-        if (on) cell.className = "on";
-        qrGrid.appendChild(cell);
-      }
-    }
-  }
-  buildQr(qrSeed);
-
-  document.getElementById("refreshQr")?.addEventListener("click", () => {
-    qrSeed += 1;
-    buildQr(qrSeed);
-    announce("Demo QR code refreshed.");
-  });
-  document.getElementById("simulateQr")?.addEventListener("click", () => {
-    showSuccess("DWG FastView QR");
-  });
-
   /* Password recovery */
   const forgotLink = document.getElementById("forgotLink");
   const forgotBack = document.getElementById("forgotBack");
@@ -344,7 +271,6 @@
   });
   forgotBack?.addEventListener("click", () => {
     showOnly("main");
-    activateTab("email");
     window.setTimeout(() => loginEmail?.focus(), 0);
   });
   forgotEmail?.addEventListener("input", () => setFieldError("forgotField", false));
@@ -433,7 +359,6 @@
     }
     if (forgotSuccess) forgotSuccess.hidden = true;
     showOnly("main");
-    activateTab("email");
     window.setTimeout(() => loginEmail?.focus(), 0);
   });
 

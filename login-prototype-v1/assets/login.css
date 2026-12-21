@@ -90,20 +90,6 @@
 .auth-return.is-blocked>.icon{color:#B95A1C}
 .auth-return.is-blocked span{color:#9A4A17}
 
-.auth-tabs{
-  display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:15px;
-  padding:3px;border:1px solid #E0E8F2;border-radius:5px;background:#F1F5FB;
-}
-.auth-tabs button{
-  min-height:34px;padding:0 8px;border:0;border-radius:4px;
-  background:transparent;color:#65768C;font-size:11.4px;font-weight:750;
-  cursor:pointer;transition:background .16s ease,color .16s ease,box-shadow .16s ease;
-}
-.auth-tabs button:hover{color:var(--blue)}
-.auth-tabs button[aria-selected="true"]{
-  background:#fff;color:var(--blue);box-shadow:0 2px 8px rgba(13,37,64,.09);
-}
-
 .auth-panel{display:grid;gap:12px;margin-top:16px}
 .auth-panel[hidden]{display:none}
 .auth-panel form{display:grid;gap:12px}
@@ -171,24 +157,6 @@
 .auth-foot .auth-link{font-size:11.4px}
 .auth-foot .auth-legal{margin-top:8px;color:#8A9AB0;font-size:9.6px}
 .auth-foot .auth-legal a{color:#5C7CA6;text-decoration:underline}
-
-.auth-qr-panel{text-align:center;gap:0}
-.auth-qr-box{
-  position:relative;width:190px;height:190px;margin:2px auto 0;padding:11px;
-  border:1px solid #D9E5F2;border-radius:6px;background:#fff;
-}
-.auth-qr-grid{display:grid;grid-template-columns:repeat(21,1fr);grid-template-rows:repeat(21,1fr);gap:1px;width:100%;height:100%}
-.auth-qr-grid i{display:block;background:transparent}
-.auth-qr-grid i.on{background:#06172B}
-.auth-qr-badge{
-  position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);
-  padding:4px 8px;border-radius:3px;background:#08213A;color:#fff;
-  font-size:7.8px;font-weight:850;letter-spacing:.08em;white-space:nowrap;
-}
-.auth-qr-copy{margin:22px 0 0;color:var(--muted);font-size:12px;line-height:1.58}
-.auth-qr-copy strong{color:var(--ink)}
-.auth-qr-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:13px}
-.auth-qr-actions .icon{width:14px;height:14px}
 
 .auth-forgot{display:grid;gap:12px;margin-top:4px}
 .auth-forgot[hidden]{display:none}
@@ -354,7 +322,6 @@
   .auth-providers{gap:6px}
   .auth-provider{padding:0 6px;gap:6px;font-size:10.2px}
   .provider-mark{width:18px;height:18px}
-  .auth-tabs button{font-size:10.5px}
   .auth-row{align-items:flex-start;flex-direction:column;gap:9px}
 }
 
