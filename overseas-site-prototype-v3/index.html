@@ -38,6 +38,7 @@
   <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-.8.6-1.7 1.2-1.7 2.2"/><path d="M12 17h.01"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7h-5V2"/><path d="M20 7a9 9 0 1 0 2 8"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
 </svg>
 
 <div class="proto-bar">
@@ -109,6 +110,7 @@
     </nav>
     <div class="header-actions">
       <button class="lang-btn" id="langButton" type="button">EN ▾</button>
+      <a class="signin-btn" href="../login-prototype-v1/" aria-label="Sign In"><svg class="icon"><use href="#i-user"/></svg>Sign In</a>
       <button class="btn btn-ghost" type="button" data-go="os04">Free Trial</button>
       <button class="btn btn-store" type="button" data-go="os07">Store ↗</button>
       <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open navigation" aria-expanded="false">
@@ -310,6 +312,7 @@
 <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
   <div id="mobileMenuMount"></div>
   <div style="padding:16px 4px;display:flex;gap:8px;flex-wrap:wrap">
+    <a class="btn btn-ghost" href="../login-prototype-v1/">Sign In</a>
     <button class="btn btn-primary" type="button" data-go="os04">Free Trial</button>
     <button class="btn btn-store" type="button" data-go="os07">Store ↗</button>
     <button class="btn btn-ghost" type="button" data-go="os09">Find a Reseller</button>

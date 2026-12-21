@@ -201,6 +201,13 @@ svg{display:block}
   font-weight:750;
 }
 .lang-btn:hover{background:var(--bg)}
+.signin-btn{
+  height:34px;padding:0 8px;border-radius:5px;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  color:var(--ink-2);font-size:11.5px;font-weight:750;white-space:nowrap;
+}
+.signin-btn .icon{width:15px;height:15px}
+.signin-btn:hover{background:var(--blue-soft);color:var(--blue-dark)}
 .mobile-toggle{
   display:none;
   width:40px;
@@ -1349,6 +1356,7 @@ body[data-ai-mode="full"] .phone-box .ai-full{display:block!important;margin-top
 @media (max-width:1180px){
   .nav-trigger{padding:0 6px;font-size:11.2px}
   .header-inner{gap:12px}
+  .signin-btn{padding:0 6px;font-size:10.8px}
   .home-hero h1{font-size:46px}
   .home-hero-inner{grid-template-columns:1fr .86fr;gap:32px}
   .mega-products{grid-template-columns:minmax(0,1fr) 220px;gap:14px;padding:18px}
@@ -1367,6 +1375,7 @@ body[data-ai-mode="full"] .phone-box .ai-full{display:block!important;margin-top
   .mobile-toggle{display:grid}
   .header-actions .nav-trigger{display:none}
   .header-actions .btn-ghost{display:none}
+  .header-actions .signin-btn{display:none}
   .mobile-bottom-bar{display:flex}
   .site-footer{padding-bottom:88px}
   .cookie-banner{bottom:70px}
