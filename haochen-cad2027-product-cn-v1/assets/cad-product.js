@@ -61,6 +61,51 @@
   window.addEventListener("scroll", updateAnchorNav, {passive:true});
   updateAnchorNav();
 
+  var versionButtons = Array.prototype.slice.call(document.querySelectorAll(".version-tabs [data-version]"));
+  var versionPanels = Array.prototype.slice.call(document.querySelectorAll(".version-panel[data-version-panel]"));
+  var versionExtras = Array.prototype.slice.call(document.querySelectorAll("[data-version-extra]"));
+
+  function activateVersion(version, focusTab){
+    versionButtons.forEach(function(button){
+      var active = button.getAttribute("data-version") === version;
+      button.classList.toggle("on", active);
+      button.setAttribute("aria-selected", active ? "true" : "false");
+      button.setAttribute("tabindex", active ? "0" : "-1");
+      if(active && focusTab) button.focus();
+    });
+    versionPanels.forEach(function(panel){
+      var active = panel.getAttribute("data-version-panel") === version;
+      panel.classList.toggle("active", active);
+      panel.hidden = !active;
+    });
+    versionExtras.forEach(function(extra){
+      extra.hidden = extra.getAttribute("data-version-extra") !== version;
+    });
+  }
+
+  versionButtons.forEach(function(button, index){
+    button.addEventListener("click", function(){
+      activateVersion(button.getAttribute("data-version"), false);
+    });
+    button.addEventListener("keydown", function(event){
+      var direction = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0;
+      if(direction){
+        event.preventDefault();
+        var next = (index + direction + versionButtons.length) % versionButtons.length;
+        activateVersion(versionButtons[next].getAttribute("data-version"), true);
+      } else if(event.key === "Home" || event.key === "End"){
+        event.preventDefault();
+        var target = event.key === "Home" ? versionButtons[0] : versionButtons[versionButtons.length - 1];
+        activateVersion(target.getAttribute("data-version"), true);
+      }
+    });
+  });
+
+  if(versionButtons.length){
+    var defaultVersion = versionButtons.find(function(button){ return button.classList.contains("on"); }) || versionButtons[0];
+    activateVersion(defaultVersion.getAttribute("data-version"), false);
+  }
+
   var featureTabs = Array.prototype.slice.call(document.querySelectorAll(".feature-tab"));
   var featurePanels = Array.prototype.slice.call(document.querySelectorAll(".feature-panel"));
 
@@ -103,15 +148,6 @@
   }
 
   document.addEventListener("click", function(event){
-    var highlightToggle = event.target.closest(".highlight-toggle");
-    if(highlightToggle){
-      var card = highlightToggle.closest(".highlight-card");
-      var open = !card.classList.contains("open");
-      card.classList.toggle("open", open);
-      highlightToggle.setAttribute("aria-expanded", open ? "true" : "false");
-      return;
-    }
-
     var faqQuestion = event.target.closest(".faq-question");
     if(faqQuestion){
       var item = faqQuestion.closest(".faq-item");
