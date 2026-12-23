@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#698fc2">
+  <meta name="description" content="Gstarsoft Store order confirmation and next steps.">
+  <title>Order Confirmation — Gstarsoft Store</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="assets/scene.css">
+  <link rel="stylesheet" href="assets/store.css">
+  <link rel="stylesheet" href="assets/brand-shell.css">
+  <link rel="stylesheet" href="assets/commerce.css">
+  <link rel="stylesheet" href="assets/flows.css">
+  <script defer src="assets/scene.js"></script>
+  <script defer src="assets/light-rays.js"></script>
+  <script defer src="assets/squares.js"></script>
+  <script defer src="assets/brand-shell.js"></script>
+  <script defer src="assets/commerce.js"></script>
+  <script defer src="assets/store.js"></script>
+  <script defer src="assets/flows.js"></script>
+</head>
+<body class="purchase-page flow-page" data-flow-page="order-confirmation">
+  <a class="skip-link" href="#flow-main">Skip to content</a>
+  <div class="purchase-scene">
+    <div id="brand-header"></div>
+    <div class="hero-art detail-sky" aria-hidden="true">
+      <div class="ray-field">
+        <div class="ray-plane">
+          <div class="ray-fallback"></div>
+          <div id="light-rays"></div>
+        </div>
+      </div>
+      <canvas id="squares"></canvas>
+    </div>
+    <main class="purchase-atmosphere" id="flow-main">
+      <div class="shell purchase-shell flow-shell">
+        <nav class="purchase-crumb" aria-label="Breadcrumb">
+          <a href="index.html#catalog" data-return-to-store>Store</a><span aria-hidden="true">/</span>
+          <span aria-current="page">Order Confirmation</span>
+        </nav>
+        <ol class="flow-steps" aria-label="Checkout progress">
+          <li class="is-done"><span>1</span>Cart &amp; Billing</li>
+          <li class="is-done"><span>2</span>Payment</li>
+          <li class="is-current"><span>3</span>Confirmation</li>
+        </ol>
+
+        <div class="flow-confirm-wrap">
+          <section class="frost-panel flow-panel flow-confirm-card" aria-labelledby="confirm-title">
+            <div class="flow-confirm-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="flow-kicker">Demo order #<span id="orderNumber">GS-2027-04821</span> confirmed</span>
+            <h1 id="confirm-title">Thank you. Your order is confirmed.</h1>
+            <p id="confirmationMessage">Your sample invoice is ready to download. Activate your Gstarsoft ID to see how guest orders and licenses can be managed in one place.</p>
+            <ul class="flow-order-list" id="confirmationItems"></ul>
+            <div class="flow-confirm-total">
+              <span>Total <small id="confirmationCurrency"></small></span>
+              <strong id="confirmationTotal">$699.00</strong>
+            </div>
+            <div class="flow-confirm-actions">
+              <a class="button primary" id="viewOrderLink" href="account.html">View Order &amp; Download Invoice</a>
+              <button class="button secondary" type="button" data-open="signin">Activate Gstarsoft ID</button>
+              <button class="button secondary" type="button" id="downloadInvoice">Download Invoice (PDF)</button>
+            </div>
+          </section>
+
+          <section class="flow-next-grid" aria-label="Next steps">
+            <article class="frost-panel flow-next-card">
+              <svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg>
+              <h2>Get Your License Key</h2>
+              <p>Find your license key and digital download link in the order details and your inbox after a purchase.</p>
+            </article>
+            <article class="frost-panel flow-next-card">
+              <svg class="icon" aria-hidden="true"><use href="#icon-user"></use></svg>
+              <h2>Activate Gstarsoft ID</h2>
+              <p>Use a sign-in option to view this order in Account / Orders.</p>
+            </article>
+            <article class="frost-panel flow-next-card">
+              <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
+              <h2>Install &amp; Start</h2>
+              <p>Download GstarCAD, open a DWG file, and follow the 3-minute setup guide.</p>
+            </article>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div id="brand-footer"></div>
+
+  <dialog class="store-dialog" id="store-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-frame">
+      <div class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <form method="dialog"><button type="submit" class="icon-button" aria-label="Close"><span aria-hidden="true">×</span></button></form>
+      </div>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

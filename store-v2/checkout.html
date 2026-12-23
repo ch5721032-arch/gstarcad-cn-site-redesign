@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#698fc2">
+  <meta name="description" content="Review your Gstarsoft Store cart, billing details and sample order total.">
+  <title>Cart &amp; Checkout — Gstarsoft Store</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="assets/scene.css">
+  <link rel="stylesheet" href="assets/store.css">
+  <link rel="stylesheet" href="assets/brand-shell.css">
+  <link rel="stylesheet" href="assets/commerce.css">
+  <link rel="stylesheet" href="assets/flows.css">
+  <script defer src="assets/scene.js"></script>
+  <script defer src="assets/light-rays.js"></script>
+  <script defer src="assets/squares.js"></script>
+  <script defer src="assets/brand-shell.js"></script>
+  <script defer src="assets/commerce.js"></script>
+  <script defer src="assets/store.js"></script>
+  <script defer src="assets/flows.js"></script>
+</head>
+<body class="purchase-page flow-page" data-flow-page="checkout">
+  <a class="skip-link" href="#flow-main">Skip to content</a>
+  <div class="purchase-scene">
+    <div id="brand-header"></div>
+    <div class="hero-art detail-sky" aria-hidden="true">
+      <div class="ray-field">
+        <div class="ray-plane">
+          <div class="ray-fallback"></div>
+          <div id="light-rays"></div>
+        </div>
+      </div>
+      <canvas id="squares"></canvas>
+    </div>
+    <main class="purchase-atmosphere" id="flow-main">
+      <div class="shell purchase-shell flow-shell">
+        <nav class="purchase-crumb" aria-label="Breadcrumb">
+          <a href="index.html#catalog" data-return-to-store>Store</a><span aria-hidden="true">/</span>
+          <span aria-current="page">Cart &amp; Checkout</span>
+        </nav>
+        <ol class="flow-steps" aria-label="Checkout progress">
+          <li class="is-current"><span>1</span>Cart &amp; Billing</li>
+          <li><span>2</span>Payment</li>
+          <li><span>3</span>Confirmation</li>
+        </ol>
+        <header class="flow-head">
+          <h1>Cart &amp; Checkout</h1>
+          <p>Review your licenses and continue as a guest.</p>
+        </header>
+
+        <div class="flow-checkout-grid">
+          <div class="flow-stack">
+            <section class="frost-panel flow-panel" aria-labelledby="cart-title">
+              <div class="flow-panel-head">
+                <h2 id="cart-title">Your Cart <small id="cartItemCount">0 Items · Digital Delivery</small></h2>
+                <a class="flow-link" id="editConfiguration" href="product.html">Edit configuration</a>
+              </div>
+              <div class="flow-empty" id="checkoutEmpty" hidden>
+                <h3>Your cart is empty</h3>
+                <p>Choose a product to configure licenses or build a quote.</p>
+                <a class="button primary" href="index.html#catalog" data-return-to-store>Explore products</a>
+              </div>
+              <ul class="flow-cart-list" id="checkoutItems" aria-live="polite"></ul>
+              <label class="flow-option" id="maintenanceRow">
+                <input type="checkbox" id="extendMaintenance">
+                <span>Extend Maintenance &amp; Updates to 3 Years</span>
+                <strong id="maintenancePrice">+$199.00</strong>
+              </label>
+            </section>
+
+            <section class="frost-panel flow-panel" aria-labelledby="billing-title">
+              <div class="flow-panel-head">
+                <h2 id="billing-title">Billing &amp; Tax</h2>
+                <span class="flow-badge">No account required</span>
+              </div>
+              <p class="flow-note">Your work email is used for invoices and license delivery.</p>
+              <div class="flow-form-grid">
+                <label class="flow-field">Work Email
+                  <input type="email" id="billingEmail" placeholder="you@company.com" autocomplete="email">
+                </label>
+                <label class="flow-field">Country / Region
+                  <input id="billingRegion" value="United States" readonly>
+                </label>
+                <label class="flow-field">Company / Legal Entity
+                  <input type="text" id="billingCompany" placeholder="Company Name" autocomplete="organization">
+                </label>
+                <label class="flow-field">VAT / Tax ID <small>(Optional)</small>
+                  <input type="text" id="billingVat" placeholder="EU / Local Tax ID" autocomplete="off">
+                </label>
+              </div>
+              <label class="flow-check">
+                <input type="checkbox" id="marketingConsent">
+                <span>I agree to receive Gstarsoft product updates, tips, and offers via email. <small>(Optional)</small></span>
+              </label>
+            </section>
+          </div>
+
+          <aside class="frost-panel flow-panel flow-summary" aria-labelledby="summary-title">
+            <h2 id="summary-title">Order Summary</h2>
+            <dl class="flow-summary-lines">
+              <div><dt id="subtotalLabel">Subtotal</dt><dd id="checkoutSubtotal">$0.00</dd></div>
+              <div id="maintenanceLine" hidden><dt>Maintenance extension</dt><dd id="checkoutMaintenance">+$199.00</dd></div>
+              <div><dt>Estimated Tax</dt><dd id="checkoutTax">$0.00</dd></div>
+            </dl>
+            <div class="flow-total">
+              <span id="totalLabel">Total <small id="checkoutCurrency">USD</small></span>
+              <strong id="checkoutTotal" aria-live="polite">$0.00</strong>
+            </div>
+            <p class="flow-note" id="quoteNote" hidden>Products marked Quote required are excluded from the priced amounts.</p>
+            <a class="button primary flow-continue" id="continueToConfirmation" href="order-confirmation.html">Continue to Payment</a>
+            <p class="flow-note">Demo checkout goes straight to confirmation. You can leave the billing fields blank.</p>
+            <div class="flow-payment-methods" aria-label="Accepted payment methods">
+              <span>Credit Card</span><span>PayPal</span><span>Bank Transfer</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div id="brand-footer"></div>
+
+  <dialog class="store-dialog" id="store-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-frame">
+      <div class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <form method="dialog"><button type="submit" class="icon-button" aria-label="Close"><span aria-hidden="true">×</span></button></form>
+      </div>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

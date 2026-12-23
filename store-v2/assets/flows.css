@@ -1,0 +1,211 @@
+.flow-shell { position: relative; z-index: 1; }
+.flow-head { margin-bottom: clamp(22px, 2.6vw, 36px); }
+.flow-head h1 {
+  margin: 0;
+  color: #0a2d63;
+  font-size: clamp(34px, 4vw, 58px);
+  line-height: 1.06;
+  font-weight: 600;
+  letter-spacing: var(--heading-tracking);
+}
+.flow-head p {
+  max-width: 720px;
+  margin: 10px 0 0;
+  color: #365b86;
+  font-size: clamp(14px, 1.25vw, 17px);
+  line-height: 1.55;
+}
+.flow-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+.flow-steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid #b8d1ea;
+  border-radius: 12px;
+  background: #ffffff85;
+  color: #41658e;
+  font-size: 13px;
+}
+.flow-steps li > span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 11px;
+}
+.flow-steps li.is-current {
+  border-color: #3976cc;
+  background: linear-gradient(123deg, #1766df, #1055c8 58%, #123f9b);
+  color: #fff;
+  box-shadow: 0 5px 13px #205baf1b;
+}
+.flow-steps li.is-done { color: #1658b7; border-color: #86b3e5; }
+
+.flow-panel { min-width: 0; padding: clamp(22px, 2.6vw, 38px); border-radius: clamp(22px, 2vw, 30px); }
+.flow-panel h2 { margin: 0; color: #0a3068; font-size: clamp(23px, 2.1vw, 32px); line-height: 1.16; font-weight: 500; }
+.flow-panel h3 { margin: 0; color: #0a3068; font-weight: 500; }
+.flow-panel-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 18px; }
+.flow-panel-head h2 small { margin-left: 8px; color: #6a84a3; font-size: 13px; font-weight: 400; }
+.flow-link { color: #1658b7; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.flow-link:hover { color: #0a326a; }
+.flow-note { margin: 10px 0 0; color: #456b93; font-size: 13px; line-height: 1.55; }
+.flow-badge { display: inline-flex; padding: 5px 10px; border: 1px solid #b5cee8; border-radius: 99px; color: #1b518c; background: #eef7ff9c; font-size: 12px; }
+
+.flow-checkout-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); gap: clamp(18px, 2.5vw, 34px); align-items: start; }
+.flow-stack { display: grid; gap: 18px; min-width: 0; }
+.flow-cart-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.flow-cart-item {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px 15px;
+  padding: 12px;
+  border: 1px solid #fff;
+  border-radius: 16px;
+  background: linear-gradient(132deg, #ffffffc4, #dceeffa3);
+  box-shadow: inset 0 0 0 1px #c1daf267;
+}
+.flow-cart-item img { display: block; width: 76px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; background: #dcecff; }
+.flow-cart-copy { min-width: 0; }
+.flow-cart-copy strong { display: block; color: #102e5b; font-weight: 500; }
+.flow-cart-copy small { display: block; margin-top: 4px; color: #476b92; font-size: 12.5px; line-height: 1.35; }
+.flow-cart-price { color: #0a3068; font-size: 15px; font-weight: 500; white-space: nowrap; }
+.flow-cart-actions { display: grid; justify-items: end; gap: 6px; }
+.flow-remove { border: 0; padding: 2px 0; background: transparent; color: #184e92; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.flow-empty { padding: 20px 0 10px; text-align: center; color: #3d638b; }
+.flow-empty h3 { margin: 0 0 8px; }
+.flow-empty p { margin: 0 0 15px; }
+.flow-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 15px;
+  border-top: 1px solid #b3cee7;
+  color: #1c4778;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.flow-option input, .flow-check input { width: 16px; height: 16px; margin: 0; flex: none; accent-color: #1766df; }
+.flow-option strong { margin-left: auto; font-weight: 500; color: #0a3068; }
+
+.flow-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 17px; }
+.flow-field { display: grid; gap: 6px; min-width: 0; color: #123b6e; font-size: 13px; font-weight: 500; }
+.flow-field small { color: #4d6d91; font-weight: 400; }
+.flow-field input, .flow-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #adc9e8;
+  border-radius: 12px;
+  background: #fafdffd9;
+  color: #102e5b;
+  outline: none;
+}
+.flow-field input:focus, .flow-field select:focus { border-color: #4c88da; box-shadow: 0 0 0 3px #3e7cd525; }
+.flow-field input[readonly] { color: #42628a; background: #eef6ffad; }
+.flow-check { display: flex; align-items: flex-start; gap: 9px; margin-top: 16px; color: #355f8b; font-size: 13px; line-height: 1.5; }
+.flow-check span { display: block; }
+.flow-check small { color: #58799b; }
+
+.flow-summary { position: sticky; top: 102px; }
+.flow-summary-lines { display: grid; gap: 10px; margin: 19px 0 13px; }
+.flow-summary-lines > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.flow-summary-lines dt { color: #41658e; font-size: 13.5px; }
+.flow-summary-lines dd { margin: 0; color: #0a3068; font-weight: 500; }
+.flow-total { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-top: 7px; padding-top: 15px; border-top: 1px solid #b3cee7; color: #123a6d; }
+.flow-total small { margin-left: 5px; color: #58799b; font-size: 12px; font-weight: 400; }
+.flow-total strong { color: #0b3570; font-size: clamp(25px, 2.5vw, 37px); font-weight: 600; font-variant-numeric: tabular-nums; }
+.flow-continue { width: 100%; min-height: 47px; margin-top: 17px; text-align: center; }
+.flow-continue.is-disabled { opacity: .48; pointer-events: none; }
+.flow-payment-methods { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+.flow-payment-methods span { padding: 5px 10px; border: 1px solid #b2cbe6; border-radius: 100px; background: #ffffff91; color: #33597f; font-size: 11.5px; }
+
+.flow-confirm-wrap { max-width: 860px; margin: 0 auto; }
+.flow-confirm-card { text-align: center; }
+.flow-confirm-card .flow-kicker { color: #1658b7; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+.flow-confirm-icon { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 14px; border: 1px solid #8fb9e8; border-radius: 50%; background: linear-gradient(145deg, #eaf7ff, #cce6ff); color: #1658b7; }
+.flow-confirm-icon .icon { width: 30px; height: 30px; }
+.flow-confirm-card h1 { margin: 0 auto 10px; max-width: 680px; color: #0a2d63; font-size: clamp(32px, 3.6vw, 50px); line-height: 1.07; font-weight: 600; }
+.flow-confirm-card > p { max-width: 630px; margin: 0 auto; color: #456b93; line-height: 1.6; }
+.flow-order-list { display: grid; gap: 8px; max-width: 640px; margin: 22px auto 0; padding: 0; list-style: none; text-align: left; }
+.flow-order-list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 14px; border: 1px solid #c5ddf4; border-radius: 12px; background: #f8fcffc4; }
+.flow-order-list strong { display: block; color: #102e5b; font-weight: 500; }
+.flow-order-list small { display: block; margin-top: 3px; color: #486c94; font-size: 12.5px; }
+.flow-order-list li > span:last-child { color: #0a3068; font-weight: 500; white-space: nowrap; }
+.flow-confirm-total { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; max-width: 640px; margin: 14px auto 0; padding-top: 14px; border-top: 1px solid #b4cee7; color: #173d6d; }
+.flow-confirm-total strong { color: #0b3570; font-size: 29px; font-weight: 600; }
+.flow-confirm-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+.flow-next-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.flow-next-card { min-width: 0; padding: 21px; border-radius: 18px; }
+.flow-next-card .icon { width: 24px; height: 24px; margin-bottom: 11px; color: #1658b7; }
+.flow-next-card h2 { font-size: 18px; }
+.flow-next-card p { margin: 8px 0 0; color: #456b93; font-size: 13px; line-height: 1.55; }
+
+.flow-account-layout { display: grid; grid-template-columns: minmax(220px, 260px) minmax(0, 1fr); gap: clamp(18px, 2.4vw, 32px); align-items: start; }
+.flow-account-side { padding: 24px 17px 18px; }
+.flow-account-identity { display: flex; align-items: center; gap: 11px; padding: 0 5px 18px; border-bottom: 1px solid #b6cfe7; }
+.flow-avatar { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 1px solid #90b7e4; border-radius: 50%; background: linear-gradient(145deg, #dff1ff, #b9d9fb); color: #1551a4; font-size: 14px; font-weight: 600; }
+.flow-account-identity h1 { margin: 0 0 3px; color: #0a2d63; font-size: 21px; line-height: 1.1; font-weight: 600; }
+.flow-account-identity p { margin: 0; color: #456b93; font-size: 12px; overflow-wrap: anywhere; }
+.flow-account-nav { display: grid; gap: 5px; margin-top: 14px; }
+.flow-account-nav a { display: flex; align-items: center; gap: 10px; min-height: 39px; padding: 8px 10px; border: 1px solid transparent; border-radius: 10px; color: #355f8b; font-size: 13.5px; }
+.flow-account-nav a:hover, .flow-account-nav a[aria-current] { border-color: #92b8e2; background: linear-gradient(132deg, #e9f5ff, #d8ebff); color: #0a326a; }
+.flow-account-nav .icon { width: 16px; height: 16px; }
+.flow-account-main { display: grid; gap: 18px; min-width: 0; }
+.flow-table-wrap { overflow-x: auto; }
+.flow-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13.5px; }
+.flow-table th { padding: 9px 10px 11px; border-bottom: 1px solid #b7d0e8; color: #52749a; font-size: 12px; font-weight: 500; white-space: nowrap; }
+.flow-table td { padding: 14px 10px; border-bottom: 1px solid #d3e3f3; color: #173f70; vertical-align: middle; }
+.flow-table tr:last-child td { border-bottom: 0; }
+.flow-table .flow-order-id { color: #164fa0; font-weight: 500; white-space: nowrap; }
+.flow-status { display: inline-flex; align-items: center; min-height: 24px; padding: 3px 8px; border-radius: 100px; background: #e4f5ec; color: #197149; font-size: 11.5px; white-space: nowrap; }
+.flow-status.is-quote { background: #fff0dd; color: #9b5015; }
+.flow-small { min-height: 34px; padding: 5px 11px; font-size: 12px; }
+.flow-invoice-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: end; }
+.flow-invoice-grid h2 small { color: #3e648f; font-weight: 400; font-size: 13px; }
+.flow-invoice-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.flow-invoice-total { display: flex; align-items: baseline; gap: 10px; color: #456b93; font-size: 13px; }
+.flow-invoice-total strong { color: #0b3570; font-size: 25px; font-weight: 600; }
+.flow-license-content { display: grid; gap: 14px; }
+.flow-license-key { padding: 13px 15px; border: 1px solid #b9d4ee; border-radius: 12px; background: #f1f9ff; color: #0a3a75; font-family: Consolas, 'Courier New', monospace; font-size: 16px; letter-spacing: .05em; overflow-wrap: anywhere; }
+.flow-license-meta { display: grid; gap: 6px; margin: 0; }
+.flow-license-meta div { display: flex; justify-content: space-between; gap: 15px; }
+.flow-license-meta dt { color: #52749a; }
+.flow-license-meta dd { margin: 0; color: #173f70; }
+
+@media (max-width: 960px) {
+  .flow-checkout-grid, .flow-account-layout { grid-template-columns: 1fr; }
+  .flow-summary { position: static; }
+  .flow-account-side { padding-bottom: 13px; }
+  .flow-account-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 719px) {
+  .flow-next-grid { grid-template-columns: 1fr; }
+  .flow-form-grid { grid-template-columns: 1fr; }
+  .flow-cart-item { grid-template-columns: 60px minmax(0, 1fr) auto; }
+  .flow-cart-item img { width: 60px; }
+  .flow-cart-price { grid-column: 2; }
+  .flow-cart-actions { grid-column: 3; grid-row: 1 / span 2; }
+  .flow-invoice-grid { grid-template-columns: 1fr; align-items: start; }
+  .flow-invoice-actions { justify-content: flex-start; }
+}
+@media (max-width: 560px) {
+  .flow-steps { display: grid; grid-template-columns: 1fr; }
+  .flow-account-nav { grid-template-columns: 1fr; }
+  .flow-cart-item { grid-template-columns: 52px minmax(0, 1fr); }
+  .flow-cart-actions { grid-column: 1 / -1; grid-row: auto; display: flex; align-items: center; justify-content: space-between; }
+  .flow-order-list li { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .flow-confirm-actions .button, .flow-invoice-actions .button { width: 100%; }
+}

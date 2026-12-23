@@ -89,7 +89,8 @@
   function commit() {
     save();
     if (params.has('cart') || !grid) {
-      const page = grid ? 'index.html' : 'product.html';
+      const flowPage = document.body.dataset.flowPage;
+      const page = grid ? 'index.html' : (flowPage ? `${flowPage}.html` : 'product.html');
       try { history.replaceState(null, '', orderUrl(page, location.hash, grid ? filter : '')); }
       catch { /* Some browsers block history URL updates for local files. */ }
     }

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#698fc2">
+  <meta name="description" content="Manage Gstarsoft Store orders, licenses, invoices and PDF quotes.">
+  <title>Account &amp; Orders — Gstarsoft Store</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="assets/scene.css">
+  <link rel="stylesheet" href="assets/store.css">
+  <link rel="stylesheet" href="assets/brand-shell.css">
+  <link rel="stylesheet" href="assets/commerce.css">
+  <link rel="stylesheet" href="assets/flows.css">
+  <script defer src="assets/scene.js"></script>
+  <script defer src="assets/light-rays.js"></script>
+  <script defer src="assets/squares.js"></script>
+  <script defer src="assets/brand-shell.js"></script>
+  <script defer src="assets/commerce.js"></script>
+  <script defer src="assets/store.js"></script>
+  <script defer src="assets/flows.js"></script>
+</head>
+<body class="purchase-page flow-page" data-flow-page="account">
+  <a class="skip-link" href="#recent-orders">Skip to orders</a>
+  <div class="purchase-scene">
+    <div id="brand-header"></div>
+    <div class="hero-art detail-sky" aria-hidden="true">
+      <div class="ray-field">
+        <div class="ray-plane">
+          <div class="ray-fallback"></div>
+          <div id="light-rays"></div>
+        </div>
+      </div>
+      <canvas id="squares"></canvas>
+    </div>
+    <main class="purchase-atmosphere" id="flow-main">
+      <div class="shell purchase-shell flow-shell">
+        <nav class="purchase-crumb" aria-label="Breadcrumb">
+          <a href="index.html#catalog" data-return-to-store>Store</a><span aria-hidden="true">/</span>
+          <span>Account</span><span aria-hidden="true">/</span>
+          <span aria-current="page">Orders</span>
+        </nav>
+
+        <div class="flow-account-layout">
+          <aside class="frost-panel flow-panel flow-account-side" aria-label="Account navigation">
+            <div class="flow-account-identity">
+              <span class="flow-avatar" aria-hidden="true">AC</span>
+              <div>
+                <h1>Alex Chen</h1>
+                <p>alex@company.com</p>
+              </div>
+            </div>
+            <nav class="flow-account-nav" aria-label="Account sections">
+              <a href="#recent-orders" aria-current="location"><svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg>Orders</a>
+              <a href="#order-GS-2027-04821"><svg class="icon" aria-hidden="true"><use href="#icon-layers"></use></svg>License Keys</a>
+              <a href="#order-invoice"><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>Invoices</a>
+              <a href="#order-GS-2026-03477"><svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg>PDF Quotes</a>
+              <a href="#profile"><svg class="icon" aria-hidden="true"><use href="#icon-user"></use></svg>Profile &amp; Privacy (GDPR)</a>
+            </nav>
+          </aside>
+
+          <div class="flow-account-main">
+            <section class="frost-panel flow-panel" id="recent-orders" aria-labelledby="orders-title">
+              <div class="flow-panel-head">
+                <h2 id="orders-title">Recent Orders &amp; Quotes</h2>
+                <a class="button secondary flow-small" href="index.html#catalog" data-return-to-store>Buy Another Product</a>
+              </div>
+              <div class="flow-table-wrap">
+                <table class="flow-table">
+                  <thead>
+                    <tr><th>Order / Quote</th><th>Date</th><th>Product</th><th>Status</th><th>Action</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr id="order-GS-2027-04821">
+                      <td class="flow-order-id">#GS-2027-04821</td>
+                      <td><time datetime="2027-01-03">2027-01-03</time></td>
+                      <td>GstarCAD 2027 Pro</td>
+                      <td><span class="flow-status">Completed</span></td>
+                      <td><button class="button secondary flow-small" type="button" data-view-license data-license-order="GS-2027-04821" data-license-product="GstarCAD 2027 Pro">View License</button></td>
+                    </tr>
+                    <tr id="order-GS-2026-03918">
+                      <td class="flow-order-id">#GS-2026-03918</td>
+                      <td><time datetime="2026-11-18">2026-11-18</time></td>
+                      <td>GstarCAD 3D</td>
+                      <td><span class="flow-status">Completed</span></td>
+                      <td><button class="button secondary flow-small" type="button" data-view-license data-license-order="GS-2026-03918" data-license-product="GstarCAD 3D">View License</button></td>
+                    </tr>
+                    <tr id="order-GS-2026-03477">
+                      <td class="flow-order-id">#GS-2026-03477</td>
+                      <td><time datetime="2026-10-07">2026-10-07</time></td>
+                      <td>GstarCAD Architecture</td>
+                      <td><span class="flow-status is-quote">PDF Quote</span></td>
+                      <td><button class="button secondary flow-small" type="button" id="accountQuoteDownload">Download PDF</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="frost-panel flow-panel" id="order-invoice" aria-labelledby="invoice-title">
+              <div class="flow-invoice-grid">
+                <div>
+                  <h2 id="invoice-title">Invoice <small>#GS-2027-04821</small></h2>
+                  <p class="flow-note">GstarCAD 2027 Pro · Perpetual · 1 Seat · 1-Year Maintenance</p>
+                </div>
+                <div class="flow-invoice-actions">
+                  <div class="flow-invoice-total"><span>Total</span><strong>$699.00</strong></div>
+                  <button class="button secondary flow-small" type="button" id="accountInvoiceDownload">Download Invoice (PDF)</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="frost-panel flow-panel" id="profile" aria-labelledby="profile-title">
+              <div class="flow-panel-head">
+                <h2 id="profile-title">Profile &amp; Privacy</h2>
+                <button class="button secondary flow-small" type="button" data-open="privacy">Cookie Preferences</button>
+              </div>
+              <div class="flow-form-grid">
+                <label class="flow-field">Name<input value="Alex Chen" readonly></label>
+                <label class="flow-field">Email<input value="alex@company.com" readonly></label>
+                <label class="flow-field">Company<input value="Example Engineering Ltd." readonly></label>
+                <label class="flow-field">Country / Region<input value="United States" readonly></label>
+              </div>
+              <p class="flow-note">Sample account data for prototype review. Guest orders can be linked to a Gstarsoft ID after sign-in.</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div id="brand-footer"></div>
+
+  <dialog class="store-dialog" id="store-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-frame">
+      <div class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <form method="dialog"><button type="submit" class="icon-button" aria-label="Close"><span aria-hidden="true">×</span></button></form>
+      </div>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+
+  <dialog class="store-dialog" id="license-dialog" aria-labelledby="license-title">
+    <div class="dialog-frame">
+      <div class="dialog-head">
+        <h2 id="license-title">License details</h2>
+        <form method="dialog"><button type="submit" class="icon-button" aria-label="Close"><span aria-hidden="true">×</span></button></form>
+      </div>
+      <div id="license-content"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

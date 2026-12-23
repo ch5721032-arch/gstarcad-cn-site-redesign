@@ -89,6 +89,8 @@
       <span>${formatPrice(linePrice(item), true)}</span></li>`).join('');
     const link = document.querySelector('[data-official-link]');
     link.href = links.official;
+    const checkoutLink = document.querySelector('[data-checkout-link]');
+    if (checkoutLink) checkoutLink.href = orderUrl('checkout.html');
     review.showModal();
   }
   selector.addEventListener('change', () => { selected = selector.value; render(); });
