@@ -53,6 +53,23 @@
     });
   });
 
+  Array.prototype.slice.call(document.querySelectorAll(".store-card .version-picker")).forEach(function(picker){
+    var card = picker.closest(".store-card");
+    var options = Array.prototype.slice.call(picker.querySelectorAll(".version-option"));
+    var priceValue = card ? card.querySelector("[data-price-value]") : null;
+    picker.addEventListener("click", function(e){
+      var option = e.target.closest(".version-option");
+      if(!option || !picker.contains(option)) return;
+      options.forEach(function(item){
+        var active = item === option;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      if(card) card.setAttribute("data-selected-version", option.getAttribute("data-version") || "");
+      if(priceValue) priceValue.textContent = option.getAttribute("data-price") || "";
+    });
+  });
+
   var initial = location.hash ? location.hash.replace("#","") : "home";
   showPage(initial, false);
 
