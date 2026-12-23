@@ -64,7 +64,9 @@
 
   var cartCount = document.querySelector(".store-cart .cart-count");
   var cartHint = document.querySelector("#page-cart .checkout-panel .hint");
-  var cartProductLine = document.querySelector("#page-cart .cart-line");
+  var cartLines = Array.prototype.slice.call(document.querySelectorAll("#page-cart .cart-line"));
+  var cartProductLine = cartLines[0] || null;
+  var cartMaintenanceLine = cartLines[1] || null;
   var cartProductName = cartProductLine ? cartProductLine.querySelector("h4") : null;
   var cartProductMeta = cartProductLine ? cartProductLine.querySelector(".info p") : null;
   var cartQtyValue = cartProductLine ? cartProductLine.querySelector(".qty span") : null;
@@ -73,19 +75,24 @@
   var cartSummaryLines = Array.prototype.slice.call(document.querySelectorAll("#page-cart .summary-line"));
   var cartSubtotal = cartSummaryLines[0] ? cartSummaryLines[0].querySelector("span:last-child") : null;
   var cartTotal = document.querySelector("#page-cart .summary-line.total span:last-child");
-  var activeCart = {productName: "GstarCAD 2027", edition: "Professional", unitPrice: 699, quantity: 1};
+  var activeCart = {productName: "GstarCAD 2027", edition: "Professional", license: "Perpetual", unitPrice: 699, quantity: 1};
 
   function renderCart(){
     var lineTotal = activeCart.unitPrice * activeCart.quantity;
-    var maintenance = 199;
+    var license = activeCart.license || "Perpetual";
+    var maintenance = license === "Perpetual" ? 199 : 0;
+    var licenseDetail = license === "Perpetual" ? "1 year maintenance" : license === "Subscription" ? "12 month subscription" : "upgrade license";
+    var cartItemName = activeCart.productName + (activeCart.edition ? " · " + activeCart.edition : "") + (license ? " · " + license : "");
     if(cartCount) cartCount.textContent = String(activeCart.quantity);
     if(cartHint) cartHint.textContent = activeCart.quantity + (activeCart.quantity === 1 ? " license" : " licenses") + " · digital delivery";
-    if(cartProductName) cartProductName.textContent = activeCart.productName + (activeCart.edition ? " · " + activeCart.edition : "");
-    if(cartProductMeta) cartProductMeta.textContent = "Perpetual · " + activeCart.quantity + (activeCart.quantity === 1 ? " seat" : " seats") + " · 1 year maintenance";
+    if(cartProductName) cartProductName.textContent = cartItemName;
+    if(cartProductMeta) cartProductMeta.textContent = license + " · " + activeCart.quantity + (activeCart.quantity === 1 ? " seat" : " seats") + " · " + licenseDetail;
     if(cartQtyValue) cartQtyValue.textContent = String(activeCart.quantity);
     if(cartLinePrice) cartLinePrice.textContent = formatPrice(lineTotal);
     if(cartSubtotal) cartSubtotal.textContent = lineTotal.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
     if(cartTotal) cartTotal.textContent = (lineTotal + maintenance).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    if(cartMaintenanceLine) cartMaintenanceLine.style.display = maintenance ? "" : "none";
+    if(cartSummaryLines[1]) cartSummaryLines[1].style.display = maintenance ? "" : "none";
     if(cartQtyButtons[0]) cartQtyButtons[0].disabled = activeCart.quantity <= 1;
     if(cartQtyButtons[1]) cartQtyButtons[1].disabled = activeCart.quantity >= 99;
   }
@@ -105,7 +112,10 @@
   storeCards.forEach(function(card){
     var picker = card.querySelector(".version-picker");
     var options = picker ? Array.prototype.slice.call(picker.querySelectorAll(".version-option")) : [];
+    var licensePicker = card.querySelector(".license-picker");
+    var licenseOptions = licensePicker ? Array.prototype.slice.call(licensePicker.querySelectorAll(".license-option")) : [];
     var priceValue = card.querySelector("[data-price-value]");
+    var priceNote = card.querySelector("[data-price-note]");
     var versionName = card.querySelector("[data-version-name]");
     var versionDesc = card.querySelector("[data-version-desc]");
     var qtyMinus = card.querySelector(".qty-minus");
@@ -118,14 +128,51 @@
       return picker ? picker.querySelector(".version-option.is-active") : null;
     }
 
-    function updateQuantity(){
+    function activeLicense(){
+      return licensePicker ? licensePicker.querySelector(".license-option.is-active") : null;
+    }
+
+    function currentLicenseType(){
+      var license = activeLicense();
+      return license ? license.getAttribute("data-license") || "perpetual" : "perpetual";
+    }
+
+    function currentLicenseLabel(){
+      var license = activeLicense();
+      return license ? license.textContent.trim() : "Perpetual";
+    }
+
+    function priceAttributeFor(licenseType){
+      return licenseType === "perpetual" ? "data-price" : "data-price-" + licenseType;
+    }
+
+    function selectedUnitPrice(){
       var option = activeOption();
-      var unitPrice = parsePrice(option ? option.getAttribute("data-price") : priceValue ? priceValue.textContent : "");
+      if(!option) return parsePrice(priceValue ? priceValue.textContent : "");
+      return parsePrice(option.getAttribute(priceAttributeFor(currentLicenseType())));
+    }
+
+    function updateQuantity(){
+      var unitPrice = selectedUnitPrice();
       if(qtyValue) qtyValue.textContent = String(quantity);
       if(totalPrice) totalPrice.textContent = formatPrice(unitPrice * quantity);
       if(qtyMinus) qtyMinus.disabled = quantity <= 1;
       if(qtyPlus) qtyPlus.disabled = quantity >= 99;
       card.setAttribute("data-quantity", String(quantity));
+    }
+
+    function updateVersionButtonPrices(){
+      var attr = priceAttributeFor(currentLicenseType());
+      options.forEach(function(item){
+        var versionPrice = item.querySelector(".version-price");
+        if(versionPrice) versionPrice.textContent = formatPrice(parsePrice(item.getAttribute(attr)));
+      });
+    }
+
+    function updateSelectionDetails(){
+      if(priceValue) priceValue.textContent = formatPrice(selectedUnitPrice());
+      if(priceNote) priceNote.textContent = currentLicenseLabel() + " · sample";
+      updateQuantity();
     }
 
     function selectVersion(option){
@@ -136,12 +183,31 @@
         item.setAttribute("aria-pressed", active ? "true" : "false");
       });
       card.setAttribute("data-selected-version", option.getAttribute("data-version") || "");
-      if(priceValue) priceValue.textContent = option.getAttribute("data-price") || "";
       if(versionName) versionName.textContent = option.getAttribute("data-label") || option.querySelector(".version-name").textContent;
       if(versionDesc) versionDesc.textContent = option.getAttribute("data-description") || "";
-      updateQuantity();
+      updateSelectionDetails();
     }
 
+    function selectLicense(option){
+      if(!option) return;
+      licenseOptions.forEach(function(item){
+        var active = item === option;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      card.setAttribute("data-selected-license", option.getAttribute("data-license") || "");
+      updateVersionButtonPrices();
+      updateSelectionDetails();
+    }
+
+    if(licensePicker){
+      selectLicense(licensePicker.querySelector(".license-option.is-active") || licenseOptions[0]);
+      licensePicker.addEventListener("click", function(e){
+        var option = e.target.closest(".license-option");
+        if(!option || !licensePicker.contains(option)) return;
+        selectLicense(option);
+      });
+    }
     if(picker){
       selectVersion(picker.querySelector(".version-option.is-active") || options[0]);
       picker.addEventListener("click", function(e){
@@ -165,7 +231,8 @@
         var option = activeOption();
         activeCart.productName = card.querySelector("h3").textContent.trim();
         activeCart.edition = option ? option.getAttribute("data-label") || "" : "";
-        activeCart.unitPrice = parsePrice(option ? option.getAttribute("data-price") : priceValue ? priceValue.textContent : "");
+        activeCart.license = currentLicenseLabel();
+        activeCart.unitPrice = selectedUnitPrice();
         activeCart.quantity = quantity;
         renderCart();
       }, true);
