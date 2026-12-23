@@ -56,18 +56,32 @@ body{padding-top:var(--proto-h);background:#F5F7FA}
 .state-contact{background:#F0F3F7;color:#76869B}
 .store-card .state{margin-bottom:1px}
 .store-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.store-card{display:flex;flex-direction:column;min-height:270px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:8px;transition:.18s}
+.store-card{display:flex;flex-direction:column;min-height:360px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:8px;transition:.18s}
 .store-card:hover{transform:translateY(-3px);border-color:#B8C9E8;box-shadow:0 12px 28px rgba(11,23,41,.08)}
 .store-card h3{font-size:17px;line-height:1.35;font-weight:800;margin-top:10px}
 .store-card h3 a{color:inherit}
 .store-card h3 a:hover{color:var(--brand-dark)}
 .store-card .sku{font-size:9.5px;color:#93A2B6;letter-spacing:.6px;margin-top:3px}
-.store-card p{font-size:12px;line-height:1.7;color:var(--muted);margin-top:8px;flex:1}
-.store-card .version-picker{display:flex;gap:5px;padding:4px;margin-top:12px;background:#F1F4F9;border:1px solid var(--line-soft);border-radius:6px}
-.store-card .version-option{appearance:none;min-width:0;flex:1 1 0;height:30px;padding:0 5px;border:0;border-radius:4px;background:transparent;color:#65768B;font:inherit;font-size:10.5px;font-weight:750;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
-.store-card .version-option:hover{background:#E5ECF6;color:var(--ink)}
-.store-card .version-option.is-active{background:#fff;color:var(--brand-dark);box-shadow:0 1px 3px rgba(11,23,41,.12),inset 0 0 0 1px rgba(21,83,214,.16)}
-.store-card .version-option:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.store-card>p{font-size:12px;line-height:1.7;color:var(--muted);margin-top:8px;flex:1}
+.store-card .version-picker{display:flex;gap:6px;margin-top:14px}
+.store-card .version-option{appearance:none;min-width:0;min-height:46px;flex:1 1 0;padding:5px 4px;border:1px solid #D5DFED;border-radius:6px;background:#fff;color:var(--ink-2);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 1px 2px rgba(11,23,41,.04);transition:background .15s,border-color .15s,color .15s,box-shadow .15s,transform .15s}
+.store-card .version-option:hover{border-color:#93B3EA;background:#F5F8FE;color:var(--brand-dark);transform:translateY(-1px)}
+.store-card .version-option.is-active{border-color:var(--brand);background:var(--brand);color:#fff;box-shadow:0 5px 14px rgba(21,83,214,.24)}
+.store-card .version-option:focus-visible{outline:2px solid #7AA2F2;outline-offset:2px}
+.store-card .version-name{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;font-weight:800;line-height:1.2;white-space:nowrap}
+.store-card .version-price{display:block;font-size:9px;font-weight:700;line-height:1.1;color:#7C8DA3;white-space:nowrap}
+.store-card .version-option:hover .version-price{color:#4D6FA9}
+.store-card .version-option.is-active .version-price{color:#DCE8FF}
+.store-card .version-detail{margin-top:12px;padding:11px 12px 12px;background:#F5F8FC;border-left:3px solid var(--brand);border-radius:0 6px 6px 0}
+.store-card .version-detail-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.store-card .version-detail-top>span:first-child{min-width:0}
+.store-card .version-detail-top small{display:block;font-size:8.5px;line-height:1.2;font-weight:800;letter-spacing:.45px;text-transform:uppercase;color:#8493A8}
+.store-card .version-detail-name,.store-card [data-version-name]{display:block;margin-top:2px;font-size:13px;line-height:1.25;font-weight:800;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.store-card .version-detail-price{display:flex;flex-direction:column;align-items:flex-end;flex:none}
+.store-card .version-detail-price b{font-size:21px;line-height:1;font-weight:800;color:var(--ink);white-space:nowrap}
+.store-card .version-detail-price small{margin-top:3px;font-size:8.5px;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600}
+.store-card .version-detail p{margin-top:7px;font-size:10.5px;line-height:1.55;color:var(--muted)}
+.store-card .card-action{display:flex;justify-content:flex-end;margin-top:10px}
 .store-card .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft)}
 .store-card .price{font-size:19px;font-weight:800;line-height:1.2}
 .store-card .price b{font-weight:800}

@@ -57,9 +57,10 @@
     var card = picker.closest(".store-card");
     var options = Array.prototype.slice.call(picker.querySelectorAll(".version-option"));
     var priceValue = card ? card.querySelector("[data-price-value]") : null;
-    picker.addEventListener("click", function(e){
-      var option = e.target.closest(".version-option");
-      if(!option || !picker.contains(option)) return;
+    var versionName = card ? card.querySelector("[data-version-name]") : null;
+    var versionDesc = card ? card.querySelector("[data-version-desc]") : null;
+    function selectVersion(option){
+      if(!option) return;
       options.forEach(function(item){
         var active = item === option;
         item.classList.toggle("is-active", active);
@@ -67,6 +68,14 @@
       });
       if(card) card.setAttribute("data-selected-version", option.getAttribute("data-version") || "");
       if(priceValue) priceValue.textContent = option.getAttribute("data-price") || "";
+      if(versionName) versionName.textContent = option.getAttribute("data-label") || option.querySelector(".version-name").textContent;
+      if(versionDesc) versionDesc.textContent = option.getAttribute("data-description") || "";
+    }
+    selectVersion(picker.querySelector(".version-option.is-active") || options[0]);
+    picker.addEventListener("click", function(e){
+      var option = e.target.closest(".version-option");
+      if(!option || !picker.contains(option)) return;
+      selectVersion(option);
     });
   });
 

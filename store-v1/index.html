@@ -96,7 +96,7 @@
     </div>
     <section class="section" id="store-pricing" style="padding-top:42px">
       <div class="container">
-        <div class="section-head-row"><div><div class="section-label">PRODUCTS</div><h2>Choose your edition.</h2><p>Select a version in each product card to see its price. Prices shown are sample values for prototype review. Availability depends on your region and the dealer authorization matrix.</p></div></div>
+        <div class="section-head-row"><div><div class="section-label">PRODUCTS</div><h2>Choose your edition.</h2><p>Click a version button in each product card to update the edition details and price below. Prices shown are sample values for prototype review. Availability depends on your region and the dealer authorization matrix.</p></div></div>
         <div class="store-grid">
           <article class="store-card" data-product-type="2d" data-default-version="professional" data-selected-version="professional">
             <span class="store-state state-buy">BUY ONLINE</span>
@@ -104,11 +104,15 @@
             <span class="sku">SKU: GC-2027</span>
             <p>2D CAD with full DWG support, familiar commands and professional workflows.</p>
             <div class="version-picker" role="group" aria-label="GstarCAD 2027 edition">
-              <button type="button" class="version-option" data-version="standard" data-price="$399" aria-pressed="false">Standard</button>
-              <button type="button" class="version-option is-active" data-version="professional" data-price="$699" aria-pressed="true">Professional</button>
-              <button type="button" class="version-option" data-version="premium" data-price="$899" aria-pressed="false">Premium</button>
+              <button type="button" class="version-option" data-version="standard" data-label="Standard" data-price="$399" data-description="Core 2D drafting, editing and plotting for individual designers." aria-pressed="false"><span class="version-name">Standard</span><span class="version-price">$399</span></button>
+              <button type="button" class="version-option is-active" data-version="professional" data-label="Professional" data-price="$699" data-description="Advanced productivity tools, block editor and professional CAD workflows." aria-pressed="true"><span class="version-name">Professional</span><span class="version-price">$699</span></button>
+              <button type="button" class="version-option" data-version="premium" data-label="Premium" data-price="$899" data-description="Professional tools plus parametric constraints for full 2D design." aria-pressed="false"><span class="version-name">Premium</span><span class="version-price">$899</span></button>
             </div>
-            <div class="row"><span class="price" aria-live="polite"><b data-price-value>$699</b> <small>sample</small></span><a class="btn btn-primary" href="#product" data-page="product">View / buy</a></div>
+            <div class="version-detail" aria-live="polite">
+              <div class="version-detail-top"><span><small>Selected edition</small><strong data-version-name>Professional</strong></span><span class="version-detail-price"><b data-price-value>$699</b><small>sample</small></span></div>
+              <p data-version-desc>Advanced productivity tools, block editor and professional CAD workflows.</p>
+            </div>
+            <div class="card-action"><a class="btn btn-primary" href="#product" data-page="product">View / buy</a></div>
           </article>
           <article class="store-card" data-product-type="industry" data-default-version="professional" data-selected-version="professional">
             <span class="store-state state-reseller">AVAILABLE FROM RESELLER</span>
@@ -116,10 +120,14 @@
             <span class="sku">SKU: GC-ARCH</span>
             <p>Architectural drafting and documentation for building design teams.</p>
             <div class="version-picker" role="group" aria-label="GstarCAD Architecture edition">
-              <button type="button" class="version-option" data-version="standard" data-price="$599" aria-pressed="false">Standard</button>
-              <button type="button" class="version-option is-active" data-version="professional" data-price="$899" aria-pressed="true">Professional</button>
+              <button type="button" class="version-option" data-version="standard" data-label="Standard" data-price="$599" data-description="Architectural drafting and building documentation essentials." aria-pressed="false"><span class="version-name">Standard</span><span class="version-price">$599</span></button>
+              <button type="button" class="version-option is-active" data-version="professional" data-label="Professional" data-price="$899" data-description="Parametric building components and synchronized 2D/3D design." aria-pressed="true"><span class="version-name">Professional</span><span class="version-price">$899</span></button>
             </div>
-            <div class="row"><span class="price" aria-live="polite"><b data-price-value>$899</b> <small>sample</small></span><a class="btn btn-ghost" href="#product" data-page="product">View options</a></div>
+            <div class="version-detail" aria-live="polite">
+              <div class="version-detail-top"><span><small>Selected edition</small><strong data-version-name>Professional</strong></span><span class="version-detail-price"><b data-price-value>$899</b><small>sample</small></span></div>
+              <p data-version-desc>Parametric building components and synchronized 2D/3D design.</p>
+            </div>
+            <div class="card-action"><a class="btn btn-ghost" href="#product" data-page="product">View options</a></div>
           </article>
           <article class="store-card" data-product-type="industry" data-default-version="professional" data-selected-version="professional">
             <span class="store-state state-reseller">AVAILABLE FROM RESELLER</span>
@@ -127,10 +135,14 @@
             <span class="sku">SKU: GC-MECH</span>
             <p>Parts, assemblies and BOM workflows for mechanical design teams.</p>
             <div class="version-picker" role="group" aria-label="GstarCAD Mechanical edition">
-              <button type="button" class="version-option is-active" data-version="professional" data-price="$799" aria-pressed="true">Professional</button>
-              <button type="button" class="version-option" data-version="plus" data-price="$999" aria-pressed="false">Plus</button>
+              <button type="button" class="version-option is-active" data-version="professional" data-label="Professional" data-price="$799" data-description="Mechanical drafting, parts, assemblies and BOM workflows." aria-pressed="true"><span class="version-name">Professional</span><span class="version-price">$799</span></button>
+              <button type="button" class="version-option" data-version="plus" data-label="Plus" data-price="$999" data-description="Professional mechanical tools plus advanced standards and symbol libraries." aria-pressed="false"><span class="version-name">Plus</span><span class="version-price">$999</span></button>
             </div>
-            <div class="row"><span class="price" aria-live="polite"><b data-price-value>$799</b> <small>sample</small></span><a class="btn btn-ghost" href="#product" data-page="product">View options</a></div>
+            <div class="version-detail" aria-live="polite">
+              <div class="version-detail-top"><span><small>Selected edition</small><strong data-version-name>Professional</strong></span><span class="version-detail-price"><b data-price-value>$799</b><small>sample</small></span></div>
+              <p data-version-desc>Mechanical drafting, parts, assemblies and BOM workflows.</p>
+            </div>
+            <div class="card-action"><a class="btn btn-ghost" href="#product" data-page="product">View options</a></div>
           </article>
           <article class="store-card" data-product-type="3d" data-default-version="professional" data-selected-version="professional">
             <span class="store-state state-buy">BUY ONLINE</span>
@@ -138,11 +150,15 @@
             <span class="sku">SKU: GC-3D</span>
             <p>3D modelling, assemblies and drawing output for product design teams.</p>
             <div class="version-picker" role="group" aria-label="GstarCAD 3D edition">
-              <button type="button" class="version-option" data-version="standard" data-price="$899" aria-pressed="false">Standard</button>
-              <button type="button" class="version-option is-active" data-version="professional" data-price="$1,199" aria-pressed="true">Professional</button>
-              <button type="button" class="version-option" data-version="premium" data-price="$1,499" aria-pressed="false">Premium</button>
+              <button type="button" class="version-option" data-version="standard" data-label="Standard" data-price="$899" data-description="3D modelling and drawing output for individual product designers." aria-pressed="false"><span class="version-name">Standard</span><span class="version-price">$899</span></button>
+              <button type="button" class="version-option is-active" data-version="professional" data-label="Professional" data-price="$1,199" data-description="Assemblies, design validation and team-ready 3D workflows." aria-pressed="true"><span class="version-name">Professional</span><span class="version-price">$1,199</span></button>
+              <button type="button" class="version-option" data-version="premium" data-label="Premium" data-price="$1,499" data-description="Advanced large-model tools and product design automation." aria-pressed="false"><span class="version-name">Premium</span><span class="version-price">$1,499</span></button>
             </div>
-            <div class="row"><span class="price" aria-live="polite"><b data-price-value>$1,199</b> <small>sample</small></span><a class="btn btn-primary" href="#product" data-page="product">View / buy</a></div>
+            <div class="version-detail" aria-live="polite">
+              <div class="version-detail-top"><span><small>Selected edition</small><strong data-version-name>Professional</strong></span><span class="version-detail-price"><b data-price-value>$1,199</b><small>sample</small></span></div>
+              <p data-version-desc>Assemblies, design validation and team-ready 3D workflows.</p>
+            </div>
+            <div class="card-action"><a class="btn btn-primary" href="#product" data-page="product">View / buy</a></div>
           </article>
           <article class="store-card" data-product-type="3d" data-default-version="professional" data-selected-version="professional">
             <span class="store-state state-contact">CONTACT US</span>
@@ -150,10 +166,14 @@
             <span class="sku">SKU: GC-BIM</span>
             <p>BIM coordination and collaboration for architecture and engineering teams.</p>
             <div class="version-picker" role="group" aria-label="GstarBIM edition">
-              <button type="button" class="version-option" data-version="standard" data-price="$1,299" aria-pressed="false">Standard</button>
-              <button type="button" class="version-option is-active" data-version="professional" data-price="$1,699" aria-pressed="true">Professional</button>
+              <button type="button" class="version-option" data-version="standard" data-label="Standard" data-price="$1,299" data-description="BIM modelling and documentation for single-discipline teams." aria-pressed="false"><span class="version-name">Standard</span><span class="version-price">$1,299</span></button>
+              <button type="button" class="version-option is-active" data-version="professional" data-label="Professional" data-price="$1,699" data-description="Multi-discipline coordination, IFC workflows and project collaboration." aria-pressed="true"><span class="version-name">Professional</span><span class="version-price">$1,699</span></button>
             </div>
-            <div class="row"><span class="price" aria-live="polite"><b data-price-value>$1,699</b> <small>sample</small></span><a class="btn btn-dark" href="#product" data-page="product">Contact sales</a></div>
+            <div class="version-detail" aria-live="polite">
+              <div class="version-detail-top"><span><small>Selected edition</small><strong data-version-name>Professional</strong></span><span class="version-detail-price"><b data-price-value>$1,699</b><small>sample</small></span></div>
+              <p data-version-desc>Multi-discipline coordination, IFC workflows and project collaboration.</p>
+            </div>
+            <div class="card-action"><a class="btn btn-dark" href="#product" data-page="product">Contact sales</a></div>
           </article>
         </div>
         <p class="store-note">Three purchase states are shown before the click: Buy Online, Available from Reseller, and Contact Sales. The final state is determined by product × region authorization data.</p>
