@@ -44,11 +44,12 @@ body{padding-top:var(--proto-h);background:#F5F7FA}
 .store-hero-card .mini-list{display:flex;flex-direction:column;gap:7px;margin-top:14px}
 .store-hero-card .mini-list span{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#D7E2F1}
 .store-hero-card .mini-list .icon{color:#7FD4F5;width:14px;height:14px}
-.store-filter-panel{background:#fff;border:1px solid var(--line);border-radius:9px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.store-filter-panel{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 14px;display:flex;align-items:center;justify-content:flex-start;gap:12px;margin-top:22px;flex-wrap:wrap}
 .store-filter-panel .group{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.store-filter-panel label{font-size:10.5px;font-weight:800;letter-spacing:.4px;color:#8493A8;text-transform:uppercase}
-.store-filter-panel select{height:33px;border:1px solid var(--line);border-radius:5px;padding:0 9px;background:#fff;font:inherit;font-size:12px;color:var(--ink)}
-.store-filter-panel .filter-link{font-size:11.5px;font-weight:700;color:var(--brand-dark)}
+.store-filter-panel button.pill{border:0;height:34px;padding:0 13px;border-radius:5px;cursor:pointer;font-size:11.5px;font-weight:750;letter-spacing:0;background:#F0F3F7;color:#65768B}
+.store-filter-panel button.pill:hover{background:#E5EDF7;color:var(--ink)}
+.store-filter-panel button.pill.pill-blue{background:var(--brand-soft);color:var(--brand-dark);box-shadow:inset 0 0 0 1px rgba(21,83,214,.14)}
+.store-grid .store-card[hidden]{display:none}
 .store-state{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:4px;font-size:9.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase}
 .state-buy{background:#E8F5F1;color:#0E7C66}
 .state-reseller{background:var(--orange-soft);color:var(--orange-dark)}

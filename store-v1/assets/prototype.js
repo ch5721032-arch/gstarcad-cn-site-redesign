@@ -34,6 +34,25 @@
     });
   });
 
+  var productFilterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-product-filter]"));
+  var storeCards = Array.prototype.slice.call(document.querySelectorAll(".store-card[data-product-type]"));
+  function applyProductFilter(filter){
+    productFilterButtons.forEach(function(button){
+      var active = button.getAttribute("data-product-filter") === filter;
+      button.classList.toggle("pill-blue", active);
+      button.classList.toggle("pill-light", !active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    storeCards.forEach(function(card){
+      card.hidden = !(filter === "all" || card.getAttribute("data-product-type") === filter);
+    });
+  }
+  productFilterButtons.forEach(function(button){
+    button.addEventListener("click", function(){
+      applyProductFilter(button.getAttribute("data-product-filter"));
+    });
+  });
+
   var initial = location.hash ? location.hash.replace("#","") : "home";
   showPage(initial, false);
 
