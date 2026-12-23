@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浩辰CAD 2027｜产品详情页原型</title>
+<meta name="description" content="浩辰CAD 2027 中文产品详情页交互原型，依据产品详情页样例文档搭建。">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/cad-product.css">
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H6a4 4 0 0 1-.3-8 7 7 0 0 1 13.6 1.8A3.2 3.2 0 0 1 17.5 19z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 21h20M4 21V9l6 4V9l6 4V9l4 3v9"/><path d="M8 17h.01M12 17h.01M16 17h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7h-5V2"/><path d="M20 7a9 9 0 1 0 2 8"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="m9 15 6-6M9 9h6v6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m3 17 14-14 4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 4.8L18.5 9.5l-4.7 1.7L12 16l-1.8-4.8-4.7-1.7 4.7-1.7z"/><path d="m19 15 .8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+</svg>
+
+<div class="proto-bar">
+  <div class="proto-inner">
+    <span class="proto-label">PROTOTYPE · 浩辰CAD 2027 中文产品详情页</span>
+    <span class="proto-note">按《浩辰CAD2027_产品详情页样例》搭建 · 页面可交互</span>
+    <a class="proto-link" href="#download-buy">下载与购买 ↓</a>
+  </div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="浩辰软件首页">
+      <span class="brand-mark">G</span>
+      <span class="brand-text"><strong>浩辰软件</strong><small>GSTARSOFT</small></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="#overview">产品</a>
+      <a href="#why">解决方案</a>
+      <a href="#customers">客户案例</a>
+      <a href="#download-buy">下载</a>
+      <a href="#support">支持与服务</a>
+      <a href="#footer">关于浩辰</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-demo-action="站内搜索" aria-label="搜索"><svg class="icon"><use href="#i-search"/></svg></button>
+      <a class="btn btn-ghost" href="#" data-demo-action="登录入口">登录</a>
+      <a class="btn btn-ghost" href="#quote">获取报价</a>
+      <a class="btn btn-primary" href="#download-buy"><svg class="icon icon-sm"><use href="#i-download"/></svg>立即下载</a>
+      <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="mainNav"><svg class="icon"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="container hero-inner">
+      <div class="breadcrumb">
+        <a href="#top">首页</a><span>/</span><a href="#overview">产品中心</a><span>/</span><a href="#overview">2D CAD</a><span>/</span><span>浩辰CAD 2027</span>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge"><i></i>国产自主内核 · 2027 全新版本</div>
+          <h1>浩辰CAD 2027<span>“芯”创造，智绘流畅，<br>新一代国产CAD效率平台</span></h1>
+          <div class="hero-claims">
+            <div class="hero-claim"><span class="claim-icon"><svg class="icon"><use href="#i-cpu"/></svg></span><p><strong>芯力驱动</strong>设计智能内核，参数驱动高效精准</p></div>
+            <div class="hero-claim"><span class="claim-icon"><svg class="icon"><use href="#i-spark"/></svg></span><p><strong>智能交互</strong>感知输入场景，无感切换流畅设计</p></div>
+            <div class="hero-claim"><span class="claim-icon"><svg class="icon"><use href="#i-users"/></svg></span><p><strong>协同效率</strong>平台重构工作流，多窗联动协作无界</p></div>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-orange btn-lg" href="#download-buy"><svg class="icon icon-sm"><use href="#i-download"/></svg>立即下载</a>
+            <a class="btn btn-glass btn-lg" href="#quote">获取报价</a>
+          </div>
+          <div class="hero-proof">
+            <span><svg class="icon"><use href="#i-shield"/></svg>自主内核</span>
+            <span><svg class="icon"><use href="#i-file"/></svg>全面兼容</span>
+            <span><svg class="icon"><use href="#i-cpu"/></svg>国产信创</span>
+            <span><svg class="icon"><use href="#i-globe"/></svg>全球用户超 1 亿</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="浩辰CAD 2027 新界面主视觉示意">
+          <div class="cad-window">
+            <div class="cad-titlebar">
+              <span class="cad-dots"><i></i><i></i><i></i></span>
+              <span class="cad-file">工程总图_2027.dwg</span>
+              <span class="status">DWG 2018 · 1:100</span>
+            </div>
+            <div class="cad-main">
+              <div class="cad-canvas">
+                <div class="cad-toolbar" aria-hidden="true"><span>L</span><span>⌁</span><span>▱</span><span>⌖</span><span>◫</span><span>⌕</span></div>
+                <div class="cad-plan">
+                  <svg viewBox="0 0 620 400" fill="none" aria-hidden="true">
+                    <g stroke="rgba(145,183,226,.64)" stroke-width="1.35">
+                      <path d="M58 58h202v142H58z"/><path d="M260 58h126v80H260z"/><path d="M386 58h176v142H386z"/>
+                      <path d="M58 200h202v142H58z"/><path d="M260 138h126v204H260z"/><path d="M386 200h176v142H386z"/>
+                      <path d="M112 58V34M112 200H76M468 58V34M468 342h48"/>
+                      <circle cx="323" cy="254" r="32"/><path d="M291 254h-24M355 254h24M323 222v-24M323 286v24"/>
+                      <path d="M84 264h46M144 264h50M84 264v44M144 264v44"/>
+                      <path d="m437 270 48-34 48 34-48 34z"/><path d="M437 270v43l48 34 48-34v-43"/>
+                    </g>
+                    <g fill="rgba(167,198,234,.9)" font-family="Consolas,monospace" font-size="10">
+                      <text x="108" y="49">8400</text><text x="495" y="49">3600</text><text x="18" y="174">4600</text><text x="306" y="310">R32</text>
+                    </g>
+                    <g stroke="#f26522" stroke-width="1.8"><path d="M58 58h202v142H58z"/><path d="M260 138h126v204H260z"/></g>
+                    <g fill="#7fd4f5"><rect x="53" y="53" width="8" height="8"/><rect x="255" y="53" width="8" height="8"/><rect x="53" y="195" width="8" height="8"/><rect x="255" y="195" width="8" height="8"/><rect x="255" y="337" width="8" height="8"/><rect x="381" y="337" width="8" height="8"/></g>
+                    <g fill="#1553d6" fill-opacity=".17" stroke="#7fd4f5"><rect x="82" y="82" width="78" height="45"/><rect x="166" y="82" width="68" height="45"/><rect x="283" y="166" width="78" height="52"/></g>
+                    <g stroke="rgba(127,212,245,.48)" stroke-width=".8" stroke-dasharray="4 4"><path d="M58 316 260 342M386 316l176-42M323 254l110 88"/></g>
+                  </svg>
+                </div>
+                <div class="cad-command"><b>Command:</b> _DIMLINEAR 指定第一条尺寸界线原点或 &lt;选择对象&gt;</div>
+              </div>
+              <aside class="cad-sidebar">
+                <h4>LAYERS / 图层</h4>
+                <div class="layer-row"><i></i>WALL 墙体</div>
+                <div class="layer-row"><i></i>DOORS 门</div>
+                <div class="layer-row"><i class="warm"></i>DIM 标注</div>
+                <div class="layer-row"><i class="green"></i>TEXT 文字</div>
+                <div class="group"><h4>PROPERTIES / 特性</h4></div>
+                <div class="property-row"><span>颜色</span><span>BYLAYER</span></div>
+                <div class="property-row"><span>线型</span><span>CONTINUOUS</span></div>
+                <div class="property-row"><span>线宽</span><span>0.25</span></div>
+                <div class="property-row"><span>比例</span><span>1:100</span></div>
+              </aside>
+            </div>
+            <div class="cad-float one"><svg class="icon"><use href="#i-zap"/></svg><span><b>显示性能提升</b><span>平均 30%～80%</span></span></div>
+            <div class="cad-float two"><svg class="icon"><use href="#i-file"/></svg><span><b>DWG 全版本兼容</b><span>图纸数据无损复用</span></span></div>
+          </div>
+          <div class="visual-caption">2027 新界面主视觉示意 · 正式素材可在后续替换</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="anchor-nav" id="anchorNav">
+    <div class="container anchor-inner">
+      <a href="#overview" class="active">产品概述</a>
+      <a href="#why">核心价值</a>
+      <a href="#features">核心功能</a>
+      <a href="#whats-new">新版特性</a>
+      <a href="#customers">客户案例</a>
+      <a href="#download-buy">下载购买</a>
+      <a class="anchor-cta" href="#quote">获取报价 <svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+
+  <section class="section" id="overview">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <div class="section-label">01 / 产品概述</div>
+          <h2>浩辰CAD 2027</h2>
+          <p>让访客在 30 秒内确认：这是国产 2D CAD 平台、能无缝替代，并且现在就能下载试用。</p>
+        </div>
+      </div>
+      <div class="overview-lead-grid reveal">
+        <div class="overview-copy">
+          <h3>拥有自主核心技术的国产 2D CAD 平台软件</h3>
+          <p>浩辰CAD是一款拥有自主核心技术的国产 2D CAD 平台软件。历经二十余年的不断研发创新和场景深耕，浩辰CAD在兼容适配、整体性能、图纸解析、云端协同等多项关键技术达到国内外领先水平，为工程建设、制造等行业领域提供安全可控的设计应用支撑，全球用户超 1 亿。</p>
+          <div class="overview-points">
+            <div class="overview-point"><svg class="icon"><use href="#i-shield"/></svg>自主内核，安全可控</div>
+            <div class="overview-point"><svg class="icon"><use href="#i-file"/></svg>DWG / DXF 全版本兼容</div>
+            <div class="overview-point"><svg class="icon"><use href="#i-zap"/></svg>多核并行 + GPU 加速</div>
+            <div class="overview-point"><svg class="icon"><use href="#i-cloud"/></svg>多终端云端协同</div>
+          </div>
+        </div>
+        <div class="video-card" id="videoButton" role="button" tabindex="0" aria-label="播放浩辰CAD 2027 产品宣传视频">
+          <span class="video-bg" aria-hidden="true">
+            <svg viewBox="0 0 420 260" fill="none">
+              <g stroke="rgba(127,212,245,.6)" stroke-width="1.2">
+                <path d="M42 44h164v112H42zM206 44h88v56h-88zM294 44h84v112h-84zM42 156h164v62H42zM206 100h88v118h-88zM294 156h84v62h-84z"/>
+                <circle cx="250" cy="158" r="25"/><path d="M225 158h-18M275 158h18M250 133v-18M250 183v18"/>
+              </g>
+              <g stroke="#f26522" stroke-width="1.5"><path d="M42 44h164v112H42z"/><path d="M206 100h88v118h-88z"/></g>
+              <g fill="#7fd4f5"><rect x="38" y="40" width="6" height="6"/><rect x="202" y="40" width="6" height="6"/><rect x="202" y="96" width="6" height="6"/><rect x="202" y="214" width="6" height="6"/></g>
+            </svg>
+          </span>
+          <div class="video-copy">
+            <span class="video-play"><svg class="icon"><use href="#i-play"/></svg></span>
+            <div><h3>浩辰CAD 2027 产品宣传视频</h3><p>点击播放 · 视频素材位（原型演示）</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="stats-grid reveal">
+        <div class="stat-card"><b>20 年+</b><span>核心技术积累</span></div>
+        <div class="stat-card"><b>300+</b><span>核心研发力量</span></div>
+        <div class="stat-card"><b>175</b><span>覆盖国家或地区</span></div>
+        <div class="stat-card"><b>1 亿+</b><span>全球累计用户</span></div>
+        <div class="stat-card"><b>70%+</b><span>国央企应用</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft" id="why">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <div class="section-label">02 / 产品价值</div>
+          <h2>为什么选择浩辰CAD</h2>
+          <p>围绕安全可控、平滑迁移、性能、协同、信创与生态六个企业最关心的问题展开。</p>
+        </div>
+        <a class="side-link" href="#features">查看核心功能 <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="value-grid">
+        <article class="value-card reveal">
+          <span class="value-icon"><svg class="icon"><use href="#i-shield"/></svg></span>
+          <h3>自主内核可控</h3>
+          <p>二十余年专注自主内核技术，企业图纸数据与设计应用更安全。</p>
+          <div class="value-proof"><strong>200+</strong> 著作权证书 · <strong>20+</strong> 专利</div>
+        </article>
+        <article class="value-card reveal">
+          <span class="value-icon"><svg class="icon"><use href="#i-refresh"/></svg></span>
+          <h3>无缝切换迁移</h3>
+          <p>全面兼容 CAD 文件格式与操作习惯，零门槛切换，图纸数据无缝复用。</p>
+          <div class="value-proof">兼容 DWG / DXF / DWT / DWS 等格式及数据配置文件</div>
+        </article>
+        <article class="value-card reveal">
+          <span class="value-icon"><svg class="icon"><use href="#i-zap"/></svg></span>
+          <h3>高性能 流畅稳定</h3>
+          <p>多核并行计算 + GPU 硬件加速，超大复杂图纸响应速度领先。</p>
+          <div class="value-proof">2027 显示优化：平均性能提升 <strong>30%～80%</strong>，部分复杂图纸操作提速超 <strong>90%</strong></div>
+        </article>
+        <article class="value-card reveal">
+          <span class="value-icon"><svg class="icon"><use href="#i-cloud"/></svg></span>
+          <h3>云端协同设计</h3>
+          <p>云端图纸同步、多终端实时批注与协同设计，项目全流程管控。</p>
+          <div class="value-proof">图纸锁定编辑 · 在线引用参照 · 图形增量存储</div>
+        </article>
+        <article class="value-card reveal">
+          <span class="value-icon"><svg class="icon"><use href="#i-cpu"/></svg></span>
+          <h3>国产信创适配</h3>
+          <p>全栈适配国产芯片与操作系统，覆盖党政、军工、企业。</p>
+          <div class="chip-row"><span class="chip">龙芯</span><span class="chip">鲲鹏</span><span class="chip">统信</span><span class="chip">麒麟</span></div>
+        </article>
+        <article class="value-card reveal">
+          <span class="value-icon"><svg class="icon"><use href="#i-code"/></svg></span>
+          <h3>开放生态聚力</h3>
+          <p>开放 API 接口与 SDK，共建垂直领域工具链与集成方案。</p>
+          <div class="value-proof"><strong>300+</strong> 生态伙伴 · 百余种二次开发应用软件</div>
+          <div class="chip-row"><span class="chip">LISP</span><span class="chip">C++</span><span class="chip">VB/VBA</span><span class="chip">.NET</span><span class="chip">Python</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <div class="section-label">03 / 核心功能</div>
+          <h2>覆盖设计全流程的核心能力</h2>
+          <p>从兼容迁移到高效绘图、三维交互、协同设计、插件集成与 AI 赋能。</p>
+        </div>
+      </div>
+      <div class="feature-shell reveal">
+        <div class="feature-tabs" role="tablist" aria-label="核心功能分类">
+          <button class="feature-tab on" type="button" role="tab" aria-selected="true" aria-controls="panel-compat" id="tab-compat" data-feature="compat"><svg class="icon"><use href="#i-file"/></svg>全面兼容</button>
+          <button class="feature-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-efficiency" id="tab-efficiency" data-feature="efficiency"><svg class="icon"><use href="#i-zap"/></svg>提效功能</button>
+          <button class="feature-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-3d" id="tab-3d" data-feature="3d"><svg class="icon"><use href="#i-box"/></svg>三维交互</button>
+          <button class="feature-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-collab" id="tab-collab" data-feature="collab"><svg class="icon"><use href="#i-users"/></svg>协同设计</button>
+          <button class="feature-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-plugins" id="tab-plugins" data-feature="plugins"><svg class="icon"><use href="#i-grid"/></svg>插件集成</button>
+          <button class="feature-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-ai" id="tab-ai" data-feature="ai"><svg class="icon"><use href="#i-spark"/></svg>AI赋能</button>
+        </div>
+
+        <div class="feature-panel active" id="panel-compat" role="tabpanel" aria-labelledby="tab-compat" data-panel="compat">
+          <div class="feature-copy">
+            <h3>全面兼容，原有图纸与工作习惯直接复用</h3>
+            <p>从文件格式、命令操作到二次开发接口，降低替换 CAD 平台的学习和迁移成本。</p>
+            <ul class="feature-list">
+              <li><svg class="icon"><use href="#i-check"/></svg><span><strong>格式文件兼容：</strong>全版本兼容 AutoCAD 图纸格式（DWG/DXF/DWT/DWS 等）及数据配置文件，图纸数据无损复用。</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><span><strong>功能命令一致：</strong>熟悉的命令与相同的快捷键，无需重复学习。</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><span><strong>二次开发接口：</strong>支持 LISP/C++/VBA/.NET/Python，代码级兼容 API，无缝迁移原有插件。</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><span><strong>办公软件交互：</strong>支持 Excel、WPS 表格的输入与编辑。</span></li>
+            </ul>
+          </div>
+          <div class="feature-visual" aria-hidden="true">
+            <div class="feature-visual-content">
+              <div class="fv-title"><span>文件兼容矩阵</span><b>100% 数据复用</b></div>
+              <div class="format-grid">
+                <div class="format-tile"><b>DWG</b><span>R12–最新</span></div>
+                <div class="format-tile"><b>DXF</b><span>全版本</span></div>
+                <div class="format-tile"><b>DWT</b><span>模板复用</span></div>
+                <div class="format-tile"><b>DWS</b><span>标准文件</span></div>
+              </div>
+              <div class="metric-bars">
+                <div class="metric-bar"><span><em>图层 / 线型 / 样式</em><em>无损保留</em></span><i style="--w:100%"></i></div>
+                <div class="metric-bar"><span><em>外部参照 / 图块</em><em>完整识别</em></span><i style="--w:96%"></i></div>
+                <div class="metric-bar"><span><em>打印配置</em><em>直接复用</em></span><i style="--w:94%"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-panel" id="panel-efficiency" role="tabpanel" aria-labelledby="tab-efficiency" data-panel="efficiency" hidden>
+          <div class="feature-copy">
+            <h3>高性能底座与百余项提效工具</h3>
+            <p>采用多核并行运算与 GPU 硬件加速等技术，深度释放计算机硬件性能，构建高性能、高稳定的设计环境。</p>
+            <div class="feature-tags">
+              <span>参数化模块</span><span>图形比较</span><span>动态块</span><span>批量打印</span><span>布尔运算</span><span>自动排图</span><span>自动图层</span><span>数字签名</span><span>鼠标手势</span><span>语音注释</span><span>适配 3D 鼠标</span><span>扩展工具</span>
+            </div>
+          </div>
+          <div class="feature-visual" aria-hidden="true">
+            <div class="feature-visual-content">
+              <div class="fv-title"><span>硬件性能加速</span><b>多核 + GPU</b></div>
+              <div class="metric-bars">
+                <div class="metric-bar"><span><em>复杂图纸重生成</em><em>+10% 以上</em></span><i style="--w:72%"></i></div>
+                <div class="metric-bar"><span><em>缩放 / 平移</em><em>+10% 以上</em></span><i style="--w:78%"></i></div>
+                <div class="metric-bar"><span><em>平均显示性能</em><em>30%～80%</em></span><i style="--w:88%"></i></div>
+                <div class="metric-bar"><span><em>关图性能</em><em>8 倍以上</em></span><i style="--w:96%"></i></div>
+              </div>
+              <ul class="compact-updates" style="margin-top:20px">
+                <li style="color:#aebfd3">多核并行计算</li><li style="color:#aebfd3">内存池优化</li><li style="color:#aebfd3">GPU 综合利用率提升</li><li style="color:#aebfd3">百余项设计提效工具</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-panel" id="panel-3d" role="tabpanel" aria-labelledby="tab-3d" data-panel="3d" hidden>
+          <div class="feature-copy">
+            <h3>从 2D 图纸延伸到三维设计与数据交互</h3>
+            <p>连接 2D 设计、3D 建模、制造业数据与 BIM 信息，减少跨专业、跨格式的数据重复转换。</p>
+            <ul class="feature-list">
+              <li><svg class="icon"><use href="#i-check"/></svg><span><strong>3D 建模设计：</strong>特征建模、模型编辑、工程分析、实时渲染。</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><span><strong>制造业数据转换（STEP/IGES）：</strong>打通 2D 与 3D 设计数据壁垒。</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><span><strong>BIM 数据交互（IFC/RVT）：</strong>IFC 导入导出、RVT 导入，解析并编辑 BIM 属性集。</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><span><strong>点云工具集：</strong>导入三维激光扫描点云数据，输出 BIM 模型与 2D 图纸。</span></li>
+            </ul>
+          </div>
+          <div class="feature-visual" aria-hidden="true">
+            <div class="feature-visual-content">
+              <div class="fv-title"><span>3D / BIM 数据链路</span><b>2D ↔ 3D</b></div>
+              <div class="isometric-grid">
+                <div class="iso-card"><b>STEP / IGES</b><span>制造业数据转换</span></div>
+                <div class="iso-card"><b>IFC / RVT</b><span>BIM 属性解析与编辑</span></div>
+                <div class="iso-card"><b>点云</b><span>扫描数据导入</span></div>
+                <div class="iso-card"><b>2D 图纸</b><span>模型出图与交付</span></div>
+              </div>
+              <div class="org-flow">
+                <div class="org-node"><b>输入</b>点云 / RVT</div>
+                <div class="org-node"><b>处理</b>建模 / 解析</div>
+                <div class="org-node"><b>输出</b>BIM / DWG</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-panel" id="panel-collab" role="tabpanel" aria-labelledby="tab-collab" data-panel="collab" hidden>
+          <div class="feature-copy">
+            <h3>云端协同，让跨专业、跨地区设计同步推进</h3>
+            <p>以图纸为核心连接多端设计人员、审核人员与项目管理者。</p>
+            <ul class="feature-list">
+              <li><svg class="icon"><use href="#i-check"/></svg><span><strong>协同设计组件：</strong>图纸锁定编辑、在线引用参照、基于图形增量存储、多语言跨国家/区域协同。</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><span><strong>云批注与图档管理：</strong>批注反馈与图纸校审；安全可控的图文档管理机制。</span></li>
+            </ul>
+          </div>
+          <div class="feature-visual" aria-hidden="true">
+            <div class="feature-visual-content">
+              <div class="fv-title"><span>跨区域协同链路</span><b>实时同步</b></div>
+              <div class="org-flow">
+                <div class="org-node"><b>图纸锁定</b>在线引用参照</div>
+                <div class="org-node"><b>云端同步</b>多终端批注</div>
+                <div class="org-node"><b>增量存储</b>图纸校审</div>
+              </div>
+              <div class="metric-bars">
+                <div class="metric-bar"><span><em>设计端</em><em>在线</em></span><i style="--w:95%"></i></div>
+                <div class="metric-bar"><span><em>审核端</em><em>实时批注</em></span><i style="--w:88%"></i></div>
+                <div class="metric-bar"><span><em>项目端</em><em>版本可追溯</em></span><i style="--w:90%"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-panel" id="panel-plugins" role="tabpanel" aria-labelledby="tab-plugins" data-panel="plugins" hidden>
+          <div class="feature-copy">
+            <h3>百余种二次开发应用，覆盖细分行业场景</h3>
+            <p>百余种二次开发应用软件，覆盖建筑设计、水利水电、勘察测绘、模具、钣金、机械设计等细分领域。</p>
+            <div class="feature-tags">
+              <span>建筑设计</span><span>水利水电</span><span>勘察测绘</span><span>模具</span><span>钣金</span><span>机械设计</span>
+            </div>
+          </div>
+          <div class="feature-visual" aria-hidden="true">
+            <div class="feature-visual-content">
+              <div class="fv-title"><span>开放生态与应用矩阵</span><b>300+ 生态伙伴</b></div>
+              <div class="isometric-grid">
+                <div class="iso-card"><b>建筑</b><span>行业工具集</span></div>
+                <div class="iso-card"><b>机械</b><span>设计与出图插件</span></div>
+                <div class="iso-card"><b>测绘</b><span>数据转换与处理</span></div>
+                <div class="iso-card"><b>钣金 / 模具</b><span>专业工作流扩展</span></div>
+              </div>
+              <div class="ai-terminal"><span class="prompt">API / SDK</span><span class="answer" style="margin-left:8px">LISP · C++ · VB/VBA · .NET · Python</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" data-panel="ai" hidden>
+          <div class="feature-copy">
+            <h3>AI设计助手，让 CAD 操作进入自然语言交互</h3>
+            <p>AI设计助手深度融入浩辰CAD软件中，将CAD软件中的传统命令行操作或点击菜单操作，升级为自然语言驱动的智能交互模式，降低操作门槛，提升设计效率。</p>
+            <ul class="feature-list">
+              <li><svg class="icon"><use href="#i-check"/></svg><span>自然语言理解设计意图</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><span>从描述直接触发绘图或编辑操作</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><span>降低复杂命令记忆与操作门槛</span></li>
+            </ul>
+          </div>
+          <div class="feature-visual" aria-hidden="true">
+            <div class="feature-visual-content">
+              <div class="fv-title"><span>AI设计助手</span><b>自然语言交互</b></div>
+              <div class="ai-terminal">
+                <div><span class="prompt">用户：</span><span class="answer">在 2 轴与 5 轴之间增加 3000 间距的轴线，并补齐尺寸标注</span></div>
+                <div style="margin-top:12px"><span class="prompt">AI 助手：</span><span class="answer">已识别 2 轴 / 5 轴对象，生成 2 条中间轴线并关联尺寸标注</span></div>
+                <div style="margin-top:12px"><span class="prompt">系统：</span><span class="answer">操作完成 · 点击确认写入当前图纸</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="whats-new">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <div class="section-label">04 / 新版特性</div>
+          <h2>浩辰CAD 2027 新版本亮点功能</h2>
+          <p>浩辰CAD 2027专注提升用户使用体验，大幅优化提升复杂三维图纸的“移动、镜像、旋转、复制”等常规变换操作的性能提升。同时新增动态块参数化约束、输入法自动切换等多项实用功能，减少绘图中的重复低效操作，释放强大设计潜能。</p>
+        </div>
+      </div>
+
+      <div class="highlight-grid reveal">
+        <article class="highlight-card">
+          <button class="highlight-toggle" type="button" aria-expanded="false"><span class="highlight-no">01</span><span class="highlight-title">动态块参数化约束</span><svg class="icon"><use href="#i-chevron"/></svg></button>
+          <div class="highlight-body">可将约束参数应用于选定对象，或将标注约束转换为参数约束，图形尺寸与位置精准联动。</div>
+        </article>
+        <article class="highlight-card">
+          <button class="highlight-toggle" type="button" aria-expanded="false"><span class="highlight-no">02</span><span class="highlight-title">输入法自动切换</span><svg class="icon"><use href="#i-chevron"/></svg></button>
+          <div class="highlight-body">根据软件使用场景智能切换中英文输入法，减少手动操作。</div>
+        </article>
+        <article class="highlight-card">
+          <button class="highlight-toggle" type="button" aria-expanded="false"><span class="highlight-no">03</span><span class="highlight-title">中心线与圆心标记</span><svg class="icon"><use href="#i-chevron"/></svg></button>
+          <div class="highlight-body">清晰定义图形几何特征，补充工程设计语言。</div>
+        </article>
+        <article class="highlight-card">
+          <button class="highlight-toggle" type="button" aria-expanded="false"><span class="highlight-no">04</span><span class="highlight-title">性能提升</span><svg class="icon"><use href="#i-chevron"/></svg></button>
+          <div class="highlight-body">内存池优化；复杂图纸重生成、重画、图层开关解冻、缩放平移提升 10% 以上，关图性能提升 8 倍以上。</div>
+        </article>
+        <article class="highlight-card">
+          <button class="highlight-toggle" type="button" aria-expanded="false"><span class="highlight-no">05</span><span class="highlight-title">多顶层窗口</span><svg class="icon"><use href="#i-chevron"/></svg></button>
+          <div class="highlight-body">图形文件选项卡可拖离为浮动窗口，多图同时显示，便于对比与复制粘贴。</div>
+        </article>
+        <article class="highlight-card">
+          <button class="highlight-toggle" type="button" aria-expanded="false"><span class="highlight-no">06</span><span class="highlight-title">显示优化</span><svg class="icon"><use href="#i-chevron"/></svg></button>
+          <div class="highlight-body">提升 GPU 综合利用率，平均性能提升 30%～80%，部分复杂图纸操作提速超 90%。</div>
+        </article>
+      </div>
+
+      <div class="highlight-full reveal">
+        <h3>完整更新内容</h3>
+        <ul class="compact-updates">
+          <li>批量打印：打印多份图档时可设置顺序，按页打印或按份打印。</li>
+          <li>DWG 复制粘贴：可灵活调整复制粘贴的对象格式、粘贴范围和颜色。</li>
+          <li>命令行重构：可拖拽调整命令行宽高，支持点选或快捷键选择命令分支，上方显示命令临时提示。</li>
+          <li>填充优化：新增“使用当前图纸”选项，搜索边界扩展到视口之外。</li>
+          <li>全屏退出提示：误触进入全屏模式时，界面上方提示退出方式。</li>
+          <li>打印预览改进：工具条升级为模块化功能面板，可停靠或悬浮，缩短操作路径。</li>
+        </ul>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="timeline-head"><h3>版本演进</h3><span>2023—2026 代表特性</span></div>
+        <div class="timeline-grid">
+          <div class="timeline-card"><b>2026</b><ul><li>自动合图</li><li>DWG 比较</li><li>视图显示效果切换</li><li>打印驱动</li><li>输入 XTP 文件</li><li>CODE 39 条形码</li></ul></div>
+          <div class="timeline-card"><b>2025</b><ul><li>参数化约束</li><li>硬件加速</li><li>IFC/RVT/STEP/IGS 导入导出</li><li>语音注释</li><li>适配 3D 鼠标</li></ul></div>
+          <div class="timeline-card"><b>2024</b><ul><li>支持 BIM 文件格式</li><li>动态标注输入</li><li>批量数字签名</li><li>视口边界调整</li></ul></div>
+          <div class="timeline-card"><b>2023</b><ul><li>视图导航工具</li><li>Visual LISP 编辑器</li><li>视口同步</li><li>布局融合</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="customers">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <div class="section-label">05 / 客户案例与背书</div>
+          <h2>来自真实行业场景的应用验证</h2>
+          <p>覆盖水利工程、机电设计、轨道交通、新能源等细分行业。</p>
+        </div>
+        <a class="side-link" href="#" data-demo-action="案例库">查看全部案例 <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="case-grid reveal">
+        <article class="case-card featured" data-case-title="黄河勘测规划设计研究院" data-case-sector="水利工程" data-case-summary="黄河设计院选择了与浩辰软件达成深度战略合作，将浩辰 CAD 纳入整体数字化设计体系。双方以精准匹配需求、平稳过渡迁移、长期价值共创为目标，推进合作落地，构建了从初期调研到全面落地应用的全周期协同模式。">
+          <span class="case-sector">水利工程</span>
+          <h3>黄河勘测规划设计研究院</h3>
+          <p>黄河设计院选择了与浩辰软件达成深度战略合作，将浩辰 CAD 纳入整体数字化设计体系。双方以精准匹配需求、平稳过渡迁移、长期价值共创为目标，推进合作落地，构建了从初期调研到全面落地应用的全周期协同模式。</p>
+          <button class="case-more" type="button">查看案例详情 <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </article>
+        <article class="case-card" data-case-title="福建省机电沿海建筑设计研究院" data-case-sector="机电设计" data-case-summary="应用浩辰 CAD 之后，大型图纸加载与操作效率提升 30% 以上，彻底解决了大体积图纸卡顿的痛点；云端实时同步打破了专业间的信息孤岛，跨专业协同沟通成本大幅降低，信息不对称导致的设计差错同步减少；全院统一软件平台后，重复性导图、格式转换类工作显著减少，设计师得以把更多精力投入到方案创作本身。">
+          <span class="case-sector">机电设计</span>
+          <h3>福建省机电沿海建筑设计研究院</h3>
+          <p>应用浩辰 CAD 之后，大型图纸加载与操作效率提升 30% 以上，彻底解决了大体积图纸卡顿的痛点；云端实时同步打破了专业间的信息孤岛，跨专业协同沟通成本大幅降低，信息不对称导致的设计差错同步减少；全院统一软件平台后，重复性导图、格式转换类工作显著减少，设计师得以把更多精力投入到方案创作本身。</p>
+          <button class="case-more" type="button">查看案例详情 <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </article>
+        <article class="case-card" data-case-title="中车戚墅堰机车车辆工艺研究所" data-case-sector="轨道交通" data-case-summary="浩辰 CAD 全面支持 DWG 格式，企业数十年积累的海量历史图纸可直接打开、编辑、保存，图形与标注信息完整无损；同时软件开放二次开发接口，全面兼容 LISP、VBA、.NET 等主流开发语言，已适配塑胶模、电气、钣金、土建等行业第三方工具插件，设计师原有工作流无需调整，实现零门槛平滑切换。">
+          <span class="case-sector">轨道交通</span>
+          <h3>中车戚墅堰机车车辆工艺研究所</h3>
+          <p>浩辰 CAD 全面支持 DWG 格式，企业数十年积累的海量历史图纸可直接打开、编辑、保存，图形与标注信息完整无损；同时软件开放二次开发接口，全面兼容 LISP、VBA、.NET 等主流开发语言，已适配塑胶模、电气、钣金、土建等行业第三方工具插件，设计师原有工作流无需调整，实现零门槛平滑切换。</p>
+          <button class="case-more" type="button">查看案例详情 <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </article>
+        <article class="case-card" data-case-title="苏州同泰新能源科技股份有限公司" data-case-sector="新能源" data-case-summary="接线盒设计涉及结构、模具、材料等多个专业领域，浩辰软件为更多细分领域的二次开发插件 / 软件工具提供发展的土壤。针对同泰新能源的实际应用需求，浩辰软件提供了浩辰 CAD + 燕秀工具箱的行业解决方案，为企业模具设计赋予更多创新价值。">
+          <span class="case-sector">新能源</span>
+          <h3>苏州同泰新能源科技股份有限公司</h3>
+          <p>接线盒设计涉及结构、模具、材料等多个专业领域，浩辰软件为更多细分领域的二次开发插件 / 软件工具提供发展的土壤。针对同泰新能源的实际应用需求，浩辰软件提供了浩辰 CAD + 燕秀工具箱的行业解决方案，为企业模具设计赋予更多创新价值。</p>
+          <button class="case-more" type="button">查看案例详情 <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft" id="download-buy">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <div class="section-label">06 / 下载与购买</div>
+          <h2>选择你的平台，立即开始体验</h2>
+          <p>Windows 版本可直接立即下载，其他平台入口同步提供。</p>
+        </div>
+        <a class="side-link" href="#quote">获取报价 <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="platform-grid reveal">
+        <article class="platform-card featured">
+          <span class="platform-icon"><svg class="icon"><use href="#i-grid"/></svg></span>
+          <h3>Windows</h3>
+          <p>对应版本：浩辰CAD 2027。推荐大多数桌面设计场景优先下载。</p>
+          <button class="btn btn-orange btn-block" type="button" data-download="Windows 版浩辰CAD 2027"><svg class="icon icon-sm"><use href="#i-download"/></svg>立即下载</button>
+        </article>
+        <article class="platform-card">
+          <span class="platform-icon"><svg class="icon"><use href="#i-code"/></svg></span>
+          <h3>Linux</h3>
+          <p>对应版本：浩辰CAD Linux 版 2027。适用于国产化桌面环境。</p>
+          <button class="btn btn-ghost btn-block" type="button" data-download="浩辰CAD Linux 版 2027">前往下载</button>
+        </article>
+        <article class="platform-card">
+          <span class="platform-icon"><svg class="icon"><use href="#i-cpu"/></svg></span>
+          <h3>华为鸿蒙</h3>
+          <p>对应版本：浩辰CAD 鸿蒙版 2027。适配鸿蒙终端使用场景。</p>
+          <button class="btn btn-ghost btn-block" type="button" data-download="浩辰CAD 鸿蒙版 2027">前往下载</button>
+        </article>
+        <article class="platform-card">
+          <span class="platform-icon"><svg class="icon"><use href="#i-layers"/></svg></span>
+          <h3>macOS</h3>
+          <p>对应版本：浩辰CAD Mac 版 2027。适用于 macOS 设计环境。</p>
+          <button class="btn btn-ghost btn-block" type="button" data-download="浩辰CAD Mac 版 2027">前往下载</button>
+        </article>
+      </div>
+
+      <div class="other-products reveal">
+        <div class="subhead"><h3>跳转到其他产品</h3><span>延伸更多 3D、BIM 与云端协同场景</span></div>
+        <div class="other-grid">
+          <a class="other-card" href="#" data-demo-action="浩辰 3D 产品详情页"><span><b>浩辰 3D</b><span>三维设计平台</span></span><svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="other-card" href="#" data-demo-action="GstarBIM 产品详情页"><span><b>GstarBIM</b><span>BIM 建模与协同</span></span><svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="other-card" href="#" data-demo-action="浩辰 CAD 365 产品详情页"><span><b>浩辰 CAD 365</b><span>云端 CAD 与协作</span></span><svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="other-card" href="#" data-demo-action="浩辰 CAD 看图王产品详情页"><span><b>浩辰 CAD 看图王</b><span>跨终端图纸查看</span></span><svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="support">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <div class="section-label">07 / 服务与支持</div>
+          <h2>从安装到使用，提供完整支持路径</h2>
+        </div>
+      </div>
+      <div class="support-grid reveal">
+        <article class="support-card">
+          <span class="value-icon"><svg class="icon"><use href="#i-file"/></svg></span>
+          <h3>文档</h3>
+          <p>各平台安装向导、注册向导、帮助手册。</p>
+          <a href="#" data-demo-action="安装注册文档">查看帮助文档 <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="support-card">
+          <span class="value-icon"><svg class="icon"><use href="#i-play"/></svg></span>
+          <h3>学习</h3>
+          <p>产品视频教程、经验技巧资讯、浩辰问答社区。</p>
+          <a href="#" data-demo-action="产品视频教程">进入学习中心 <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="support-card">
+          <span class="value-icon"><svg class="icon"><use href="#i-phone"/></svg></span>
+          <h3>支持</h3>
+          <p>在线技术支持，及时响应安装、授权与使用问题。</p>
+          <span class="phone">400-800-1418</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft" id="faq">
+    <div class="container faq-layout">
+      <div class="faq-intro reveal">
+        <div class="section-label">常见问题</div>
+        <h2>关于浩辰CAD 2027 的常见问题</h2>
+        <p>围绕操作系统、图纸兼容、插件迁移与信创环境等高频疑问。</p>
+      </div>
+      <div class="faq-list reveal">
+        <article class="faq-item open">
+          <button class="faq-question" type="button" aria-expanded="true">浩辰CAD 2027 支持哪些操作系统？<svg class="icon"><use href="#i-chevron"/></svg></button>
+          <div class="faq-answer">支持 Windows、Linux、华为鸿蒙、macOS，跨终端图纸无缝流转。</div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">现有的 AutoCAD 图纸能直接打开吗？<svg class="icon"><use href="#i-chevron"/></svg></button>
+          <div class="faq-answer">全版本兼容 DWG/DXF/DWT/DWS 等图纸格式及数据配置文件，图纸数据无损复用。</div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">公司原有的插件能迁移过来吗？<svg class="icon"><use href="#i-chevron"/></svg></button>
+          <div class="faq-answer">支持 LISP、C++、VB/VBA、.NET、Python 等开发语言，提供代码级兼容的 API 接口，原有插件可快速移植。</div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">是否支持信创环境？<svg class="icon"><use href="#i-chevron"/></svg></button>
+          <div class="faq-answer">全栈适配龙芯、鲲鹏等芯片及统信、麒麟等操作系统，可提供覆盖党政、军工、企业的全国产自主 CAD 解决方案。</div>
+        </article>
+        <div class="faq-pending">文档标注常见问题共 8 条，当前样例提供了 4 条；其余 4 条待业务补充后可直接补入本区域。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-section" id="quote">
+    <div class="container quote-layout">
+      <div class="quote-copy reveal">
+        <div class="section-label">获取报价 / 立即体验</div>
+        <h2>现在开始，用真实图纸验证浩辰CAD 2027</h2>
+        <p>立即下载试用，或提交企业采购需求。我们会在评估版本、授权方式和应用场景后与您联系。</p>
+        <div class="quote-actions">
+          <a class="btn btn-orange btn-lg" href="#download-buy"><svg class="icon icon-sm"><use href="#i-download"/></svg>立即下载</a>
+          <a class="btn btn-glass btn-lg" href="#quoteForm">获取报价</a>
+        </div>
+        <div class="quote-contact">
+          <a href="tel:4008001418"><svg class="icon"><use href="#i-phone"/></svg><span>致电 400-800-1418</span></a>
+          <a href="#" data-demo-action="在线咨询"><svg class="icon"><use href="#i-chat"/></svg><span>在线咨询</span></a>
+        </div>
+      </div>
+      <div class="quote-form-card reveal" id="quoteForm">
+        <h3>提交报价需求</h3>
+        <p>带 <i style="color:var(--orange);font-style:normal">*</i> 为必填项，信息仅用于本次业务咨询。</p>
+        <form class="quote-form" id="leadForm" novalidate>
+          <div class="form-field"><label for="company">公司名称 <i>*</i></label><input id="company" name="company" type="text" placeholder="请输入公司名称"><span class="form-error">请填写公司名称</span></div>
+          <div class="form-field"><label for="contact">联系人 <i>*</i></label><input id="contact" name="contact" type="text" placeholder="请输入联系人"><span class="form-error">请填写联系人</span></div>
+          <div class="form-field"><label for="phone">联系电话 <i>*</i></label><input id="phone" name="phone" type="tel" placeholder="请输入联系电话"><span class="form-error">请填写联系电话</span></div>
+          <div class="form-field"><label for="industry">所属行业</label><select id="industry" name="industry"><option value="">请选择所属行业</option><option>工程建设</option><option>制造</option><option>水利水电</option><option>轨道交通</option><option>新能源</option><option>党政 / 军工</option><option>其他</option></select></div>
+          <div class="form-field full"><label for="product">所需产品</label><select id="product" name="product"><option>浩辰CAD 2027</option><option>浩辰CAD Linux 版 2027</option><option>浩辰CAD 鸿蒙版 2027</option><option>浩辰CAD Mac 版 2027</option><option>浩辰CAD 365</option><option>GstarBIM</option><option>浩辰 3D</option><option>其他</option></select></div>
+          <div class="form-field full"><label for="note">需求备注</label><textarea id="note" name="note" placeholder="例如：采购数量、部署环境、二次开发插件需求等"></textarea></div>
+          <button class="btn btn-orange btn-submit" type="submit">提交报价需求</button>
+          <div class="form-note">提交后即表示同意我方就本次产品咨询与您联系。</div>
+        </form>
+        <div class="form-success" id="formSuccess" role="status">报价需求已提交（原型演示）。正式上线时接入现有表单提交与线索流转接口。</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" style="color:#fff">
+          <span class="brand-mark">G</span>
+          <span class="brand-text"><strong style="color:#fff">浩辰软件</strong><small style="color:#7891ae">GSTARSOFT</small></span>
+        </a>
+        <p>浩辰CAD是一款拥有自主核心技术的国产 2D CAD 平台软件，为工程建设、制造等行业提供安全可控的设计应用支撑。</p>
+      </div>
+      <div class="footer-col">
+        <h4>相关产品</h4>
+        <ul>
+          <li><a href="#" data-demo-action="浩辰CAD 365">浩辰CAD 365</a></li>
+          <li><a href="#" data-demo-action="浩辰CAD 看图王">浩辰CAD 看图王</a></li>
+          <li><a href="#" data-demo-action="GstarBIM">GstarBIM</a></li>
+          <li><a href="#" data-demo-action="浩辰 3D">浩辰 3D</a></li>
+          <li><a href="#" data-demo-action="AI 产品矩阵">浩辰 AI 助手 / AI 识图 / GstarRender</a></li>
+          <li><a href="#" data-demo-action="行业版产品">行业版：建筑 / 暖通 / 电力 / 给排水 / 电气 / 机械</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>学习与支持</h4>
+        <ul>
+          <li><a href="#" data-demo-action="安装注册文档">安装注册文档</a></li>
+          <li><a href="#" data-demo-action="学习帮助文档">学习帮助文档</a></li>
+          <li><a href="#" data-demo-action="产品视频教程">产品视频教程</a></li>
+          <li><a href="#" data-demo-action="经验技巧资讯">经验技巧资讯</a></li>
+          <li><a href="#" data-demo-action="浩辰问答社区">浩辰问答社区</a></li>
+          <li><a href="#customers">案例库</a> · <a href="#" data-demo-action="新闻资讯">新闻资讯</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>联系与采购</h4>
+        <ul>
+          <li>销售热线</li>
+          <li><a class="footer-phone" href="tel:4008001418">400-800-1418</a></li>
+          <li><a class="footer-lead" href="#quote">获取报价 <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a></li>
+          <li>在线咨询 · 预约产品演示</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2027 浩辰软件 Gstarsoft. 产品详情页原型 · 页面内容依据样例文档搭建</span>
+      <nav><a href="#" data-demo-action="隐私政策">隐私政策</a><a href="#" data-demo-action="法律声明">法律声明</a><a href="#" data-demo-action="网站地图">网站地图</a></nav>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="caseModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div><h3 id="caseModalTitle">客户案例</h3><p id="caseModalSector"></p></div>
+      <button class="modal-close" type="button" data-close-modal aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body" id="caseModalBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="videoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div><h3 id="videoModalTitle">浩辰CAD 2027 产品宣传视频</h3><p>产品概述视觉素材位</p></div>
+      <button class="modal-close" type="button" data-close-modal aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body video-modal-body">
+      <div class="video-placeholder">
+        <div>
+          <span class="video-play"><svg class="icon"><use href="#i-play"/></svg></span>
+          <h4>视频素材待接入</h4>
+          <p>原型阶段展示视频播放交互，正式视频、封面和时长将在设计开发阶段补充。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="back-top" id="backTop" type="button" aria-label="返回顶部"><svg class="icon"><use href="#i-arrow" style="transform:rotate(-90deg);transform-origin:center"/></svg></button>
+
+<script src="assets/cad-product.js"></script>
+</body>
+</html>
