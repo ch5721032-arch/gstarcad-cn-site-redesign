@@ -82,6 +82,8 @@ body{padding-top:var(--proto-h);background:#F5F7FA}
 .store-card .version-detail-price small{margin-top:3px;font-size:8.5px;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600}
 .store-card .version-detail p{margin-top:7px;font-size:10.5px;line-height:1.55;color:var(--muted)}
 .store-card .card-action{display:flex;justify-content:flex-end;margin-top:10px}
+.store-card .card-action.is-split{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.store-card .card-action.is-split .btn{width:100%;height:34px;padding:0 8px;justify-content:center;font-size:11px}
 .store-card .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft)}
 .store-card .price{font-size:19px;font-weight:800;line-height:1.2}
 .store-card .price b{font-weight:800}
