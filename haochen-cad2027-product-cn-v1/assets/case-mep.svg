@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="280" viewBox="0 0 720 280" role="img" aria-labelledby="title desc">
+  <title id="title">机电设计 CAD 封面</title>
+  <desc id="desc">蓝色线框风格建筑机电剖面、管线与暖通设备示意。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07182c"/>
+      <stop offset=".58" stop-color="#0a2f4c"/>
+      <stop offset="1" stop-color="#124a66"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#7fd4f5" stroke-opacity=".10" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="720" height="280" fill="url(#bg)"/>
+  <rect width="720" height="280" fill="url(#grid)"/>
+  <g fill="none" stroke="#bfe9f8" stroke-width="1.6">
+    <path d="M74 66h476v154H74z"/>
+    <path d="M74 130h476M74 194h476M220 66v154M382 66v154M526 66v154"/>
+    <path d="M110 92h72v38h-72zM258 92h86v38h-86zM418 92h70v38h-70z"/>
+    <path d="M108 158h86v36h-86zM256 158h98v36h-98zM416 158h72v36h-72z"/>
+  </g>
+  <g fill="none" stroke="#7fd4f5" stroke-width="1.5" stroke-opacity=".7">
+    <path d="M74 44h280v22M354 44v48M526 44h120v96"/>
+    <path d="M150 66V44M382 66V44M610 140v80"/>
+    <circle cx="354" cy="102" r="20"/>
+    <circle cx="354" cy="102" r="7"/>
+    <path d="M354 82v-12M354 122v12M334 102h-12M374 102h12"/>
+  </g>
+  <g fill="none" stroke="#f26522" stroke-width="2" stroke-linecap="round">
+    <path d="M92 220h250v-24M388 216h220v-44"/>
+    <circle cx="92" cy="220" r="4"/>
+    <circle cx="342" cy="196" r="4"/>
+    <circle cx="608" cy="172" r="4"/>
+  </g>
+  <g fill="none" stroke="#7ee2c1" stroke-width="1.8" stroke-linecap="round">
+    <path d="m264 112 9 9 18-20M420 112l9 9 18-20M264 176l9 9 18-20M420 176l9 9 18-20"/>
+  </g>
+  <g fill="#f26522">
+    <rect x="358" y="148" width="7" height="7" rx="1"/>
+    <rect x="468" y="148" width="7" height="7" rx="1"/>
+  </g>
+  <g fill="none" stroke="#7fd4f5" stroke-width="1.2" stroke-opacity=".45">
+    <path d="M590 72h82M590 88h56M590 104h70"/>
+  </g>
+</svg>
