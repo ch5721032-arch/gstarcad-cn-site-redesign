@@ -53,12 +53,81 @@
     });
   });
 
-  Array.prototype.slice.call(document.querySelectorAll(".store-card .version-picker")).forEach(function(picker){
-    var card = picker.closest(".store-card");
-    var options = Array.prototype.slice.call(picker.querySelectorAll(".version-option"));
-    var priceValue = card ? card.querySelector("[data-price-value]") : null;
-    var versionName = card ? card.querySelector("[data-version-name]") : null;
-    var versionDesc = card ? card.querySelector("[data-version-desc]") : null;
+  function parsePrice(value){
+    var numeric = String(value || "").replace(/[^0-9.]/g, "");
+    return numeric ? Number(numeric) : 0;
+  }
+
+  function formatPrice(value){
+    return "$" + Number(value || 0).toLocaleString("en-US", {maximumFractionDigits: 0});
+  }
+
+  var cartCount = document.querySelector(".store-cart .cart-count");
+  var cartHint = document.querySelector("#page-cart .checkout-panel .hint");
+  var cartProductLine = document.querySelector("#page-cart .cart-line");
+  var cartProductName = cartProductLine ? cartProductLine.querySelector("h4") : null;
+  var cartProductMeta = cartProductLine ? cartProductLine.querySelector(".info p") : null;
+  var cartQtyValue = cartProductLine ? cartProductLine.querySelector(".qty span") : null;
+  var cartQtyButtons = cartProductLine ? Array.prototype.slice.call(cartProductLine.querySelectorAll(".qty button")) : [];
+  var cartLinePrice = cartProductLine ? cartProductLine.querySelector(".price") : null;
+  var cartSummaryLines = Array.prototype.slice.call(document.querySelectorAll("#page-cart .summary-line"));
+  var cartSubtotal = cartSummaryLines[0] ? cartSummaryLines[0].querySelector("span:last-child") : null;
+  var cartTotal = document.querySelector("#page-cart .summary-line.total span:last-child");
+  var activeCart = {productName: "GstarCAD 2027", edition: "Professional", unitPrice: 699, quantity: 1};
+
+  function renderCart(){
+    var lineTotal = activeCart.unitPrice * activeCart.quantity;
+    var maintenance = 199;
+    if(cartCount) cartCount.textContent = String(activeCart.quantity);
+    if(cartHint) cartHint.textContent = activeCart.quantity + (activeCart.quantity === 1 ? " license" : " licenses") + " · digital delivery";
+    if(cartProductName) cartProductName.textContent = activeCart.productName + (activeCart.edition ? " · " + activeCart.edition : "");
+    if(cartProductMeta) cartProductMeta.textContent = "Perpetual · " + activeCart.quantity + (activeCart.quantity === 1 ? " seat" : " seats") + " · 1 year maintenance";
+    if(cartQtyValue) cartQtyValue.textContent = String(activeCart.quantity);
+    if(cartLinePrice) cartLinePrice.textContent = formatPrice(lineTotal);
+    if(cartSubtotal) cartSubtotal.textContent = lineTotal.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    if(cartTotal) cartTotal.textContent = (lineTotal + maintenance).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    if(cartQtyButtons[0]) cartQtyButtons[0].disabled = activeCart.quantity <= 1;
+    if(cartQtyButtons[1]) cartQtyButtons[1].disabled = activeCart.quantity >= 99;
+  }
+
+  if(cartQtyButtons[0]){
+    cartQtyButtons[0].addEventListener("click", function(){
+      if(activeCart.quantity > 1){ activeCart.quantity -= 1; renderCart(); }
+    });
+  }
+  if(cartQtyButtons[1]){
+    cartQtyButtons[1].addEventListener("click", function(){
+      if(activeCart.quantity < 99){ activeCart.quantity += 1; renderCart(); }
+    });
+  }
+  renderCart();
+
+  storeCards.forEach(function(card){
+    var picker = card.querySelector(".version-picker");
+    var options = picker ? Array.prototype.slice.call(picker.querySelectorAll(".version-option")) : [];
+    var priceValue = card.querySelector("[data-price-value]");
+    var versionName = card.querySelector("[data-version-name]");
+    var versionDesc = card.querySelector("[data-version-desc]");
+    var qtyMinus = card.querySelector(".qty-minus");
+    var qtyPlus = card.querySelector(".qty-plus");
+    var qtyValue = card.querySelector("[data-quantity-value]");
+    var totalPrice = card.querySelector("[data-total-price]");
+    var quantity = 1;
+
+    function activeOption(){
+      return picker ? picker.querySelector(".version-option.is-active") : null;
+    }
+
+    function updateQuantity(){
+      var option = activeOption();
+      var unitPrice = parsePrice(option ? option.getAttribute("data-price") : priceValue ? priceValue.textContent : "");
+      if(qtyValue) qtyValue.textContent = String(quantity);
+      if(totalPrice) totalPrice.textContent = formatPrice(unitPrice * quantity);
+      if(qtyMinus) qtyMinus.disabled = quantity <= 1;
+      if(qtyPlus) qtyPlus.disabled = quantity >= 99;
+      card.setAttribute("data-quantity", String(quantity));
+    }
+
     function selectVersion(option){
       if(!option) return;
       options.forEach(function(item){
@@ -66,17 +135,42 @@
         item.classList.toggle("is-active", active);
         item.setAttribute("aria-pressed", active ? "true" : "false");
       });
-      if(card) card.setAttribute("data-selected-version", option.getAttribute("data-version") || "");
+      card.setAttribute("data-selected-version", option.getAttribute("data-version") || "");
       if(priceValue) priceValue.textContent = option.getAttribute("data-price") || "";
       if(versionName) versionName.textContent = option.getAttribute("data-label") || option.querySelector(".version-name").textContent;
       if(versionDesc) versionDesc.textContent = option.getAttribute("data-description") || "";
+      updateQuantity();
     }
-    selectVersion(picker.querySelector(".version-option.is-active") || options[0]);
-    picker.addEventListener("click", function(e){
-      var option = e.target.closest(".version-option");
-      if(!option || !picker.contains(option)) return;
-      selectVersion(option);
+
+    if(picker){
+      selectVersion(picker.querySelector(".version-option.is-active") || options[0]);
+      picker.addEventListener("click", function(e){
+        var option = e.target.closest(".version-option");
+        if(!option || !picker.contains(option)) return;
+        selectVersion(option);
+      });
+    }
+    if(qtyMinus){
+      qtyMinus.addEventListener("click", function(){
+        if(quantity > 1){ quantity -= 1; updateQuantity(); }
+      });
+    }
+    if(qtyPlus){
+      qtyPlus.addEventListener("click", function(){
+        if(quantity < 99){ quantity += 1; updateQuantity(); }
+      });
+    }
+    Array.prototype.slice.call(card.querySelectorAll(".card-action .btn")).forEach(function(button){
+      button.addEventListener("click", function(){
+        var option = activeOption();
+        activeCart.productName = card.querySelector("h3").textContent.trim();
+        activeCart.edition = option ? option.getAttribute("data-label") || "" : "";
+        activeCart.unitPrice = parsePrice(option ? option.getAttribute("data-price") : priceValue ? priceValue.textContent : "");
+        activeCart.quantity = quantity;
+        renderCart();
+      }, true);
     });
+    updateQuantity();
   });
 
   var initial = location.hash ? location.hash.replace("#","") : "home";
