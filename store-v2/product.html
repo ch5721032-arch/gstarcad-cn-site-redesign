@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#698fc2">
+  <meta name="description" content="Configure your GstarCAD licenses, review sample totals and download a PDF estimate.">
+  <title>Product Detail / Quote — Gstarsoft Store</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="assets/scene.css">
+  <link rel="stylesheet" href="assets/store.css">
+  <link rel="stylesheet" href="assets/brand-shell.css">
+  <link rel="stylesheet" href="assets/commerce.css">
+  <script defer src="assets/scene.js"></script>
+  <script defer src="assets/light-rays.js"></script>
+  <script defer src="assets/squares.js"></script>
+  <script defer src="assets/brand-shell.js"></script>
+  <script defer src="assets/commerce.js"></script>
+  <script defer src="assets/store.js"></script>
+  <script defer src="assets/purchase.js"></script>
+</head>
+<body class="purchase-page">
+  <a class="skip-link" href="#purchase-main">Skip to content</a>
+  <div class="purchase-scene">
+    <div id="brand-header"></div>
+    <div class="hero-art detail-sky" aria-hidden="true">
+      <div class="ray-field">
+        <div class="ray-plane">
+          <div class="ray-fallback"></div>
+          <div id="light-rays"></div>
+        </div>
+      </div>
+      <canvas id="squares"></canvas>
+    </div>
+    <main class="purchase-atmosphere" id="purchase-main">
+      <div class="shell purchase-shell">
+        <nav class="purchase-crumb" aria-label="Breadcrumb">
+          <a href="index.html#catalog" data-return-to-store>Store</a><span aria-hidden="true">/</span>
+          <span data-purchase-category>2D CAD</span><span aria-hidden="true">/</span><span aria-current="page">Product Detail / Quote</span>
+        </nav>
+        <noscript><p>Enable JavaScript to configure your products. <a href="index.html">Return to the store</a>.</p></noscript>
+        <section class="frost-panel purchase-card" id="purchase-empty" hidden>
+          <h1>Your cart is empty</h1>
+          <p>Choose a product to configure licenses or build a quote.</p>
+          <a href="index.html#catalog" data-return-to-store class="button primary">Explore products</a>
+        </section>
+        <div class="purchase-grid" id="purchase-grid" hidden>
+          <section class="frost-panel purchase-card" aria-labelledby="product-title">
+            <div class="purchase-status"><span data-purchase-region></span><span data-product-status></span></div>
+            <p class="purchase-sku" data-purchase-sku></p>
+            <h1 id="product-title"><span data-purchase-brand></span> <span data-purchase-edition></span></h1>
+            <p class="purchase-unit"><strong data-unit-price></strong><span data-unit-suffix> / seat</span></p>
+            <form id="product-config">
+              <label class="purchase-select" data-product-select>Product in your cart<select id="order-item"></select></label>
+              <fieldset class="license-field">
+                <legend>License Type</legend>
+                <div class="license-options">
+                  <label><input type="radio" name="license" value="perpetual" checked><span>Perpetual<small>Own forever</small></span></label>
+                  <label><input type="radio" name="license" value="annual"><span>Annual<small>Subscription</small></span></label>
+                </div>
+              </fieldset>
+              <div class="purchase-rule purchase-seats">
+                <div><label for="purchase-seats">Seats Quantity</label><p class="purchase-note">10+ seats: ask about volume pricing.</p></div>
+                <div class="seat-control">
+                  <button type="button" data-quantity-step="-1" aria-label="Decrease seat quantity">−</button>
+                  <input type="number" id="purchase-seats" name="seats" min="1" max="99" step="1" value="1" inputmode="numeric" required>
+                  <button type="button" data-quantity-step="1" aria-label="Increase seat quantity">+</button>
+                </div>
+              </div>
+              <div class="purchase-rule purchase-maintenance"><span>Maintenance &amp; Updates</span><small>1 year included</small></div>
+              <div class="purchase-rule purchase-total">
+                <div><span data-line-label>Estimated total</span><small data-purchase-currency></small></div>
+                <strong data-purchase-total aria-live="polite"></strong>
+              </div>
+              <div class="purchase-actions">
+                <button class="button primary" type="submit" id="review-order">Continue to Checkout</button>
+                <a class="button primary" id="quote-contact" target="_blank" rel="noopener" hidden>Contact Sales<svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg></a>
+                <button class="button secondary" type="button" id="download-quote">Generate Formal Quote (PDF)<svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg></button>
+              </div>
+              <p class="purchase-note" data-quote-note></p>
+            </form>
+          </section>
+          <div class="purchase-story">
+            <figure class="frost-panel purchase-showcase" id="detail-showcase" data-product="pro">
+              <img id="detail-art" width="1080" height="720" alt="" fetchpriority="high">
+            </figure>
+            <section class="frost-panel purchase-overview" aria-labelledby="overview-title">
+              <h2 id="overview-title">Product overview</h2>
+              <p data-purchase-description></p>
+            </section>
+            <section class="purchase-features" data-pro-features aria-label="Professional CAD features">
+              <article class="frost-panel"><svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg><h3>Full DWG Support</h3><p>Open existing drawings without conversion loss.</p></article>
+              <article class="frost-panel"><svg class="icon" aria-hidden="true"><use href="#icon-layers"></use></svg><h3>Familiar Workflows</h3><p>Keep commands, shortcuts, and standards.</p></article>
+            </section>
+            <section class="purchase-faq" aria-labelledby="faq-title">
+              <h2 id="faq-title">Frequently Asked Questions</h2>
+              <details class="frost-panel"><summary>Can I buy in my country?</summary><p>Choose your region to review prices. Partner and enterprise products require confirmation from a reseller or Gstarsoft.</p></details>
+              <details class="frost-panel"><summary>Can I get a formal PDF quote?</summary><p>Configure the items in your cart and generate a sample PDF for procurement review. Confirm final terms and prices with Gstarsoft.</p></details>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div id="brand-footer"></div>
+  <dialog class="store-dialog" id="store-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-frame">
+      <div class="dialog-head"><h2 id="dialog-title"></h2><form method="dialog"><button type="submit" class="icon-button" aria-label="Close"><span aria-hidden="true">×</span></button></form></div>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+  <dialog class="store-dialog" id="order-review" aria-labelledby="review-title">
+    <div class="dialog-frame">
+      <div class="dialog-head"><h2 id="review-title">Review Your Order</h2><form method="dialog"><button type="submit" class="icon-button" aria-label="Close"><span aria-hidden="true">×</span></button></form></div>
+      <p data-review-market></p>
+      <ul class="review-lines" data-review-lines></ul>
+      <div class="dialog-total"><span data-review-label>Sample subtotal</span><strong data-review-total></strong></div>
+      <p>Review your configuration here. Gstarsoft confirms pricing and handles checkout.</p>
+      <div class="dialog-actions"><form method="dialog"><button type="submit" class="button secondary">Edit configuration</button></form><a class="button primary" data-official-link target="_blank" rel="noopener">Visit Gstarsoft <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg></a></div>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
