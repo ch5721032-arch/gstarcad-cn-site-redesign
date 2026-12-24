@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GstarBIM 2027 | 3D CAD/BIM Software for Architecture &amp; Interior Design | Gstarsoft</title>
+<meta name="description" content="GstarBIM 2027 is an innovative 3D CAD/BIM software covering every phase of architectural and interior design — from the first concept to detailed technical documentation.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/prototype.css">
+<link rel="stylesheet" href="assets/v4.css">
+<link rel="stylesheet" href="assets/product.css">
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7L12 3z"/><path d="M19 14l.7 1.9L21.6 17l-1.9.7L19 19.6l-.7-1.9L16.4 17l1.9-.7L19 14z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 21h20M4 21V9l6 4V9l6 4V9l4 3v9"/><path d="M8 17h.01M12 17h.01M16 17h.01"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6z"/><path d="M9 3v15M15 6v15"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1L12 2z"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7h-5V2"/><path d="M20 7a9 9 0 1 0 2 8"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="m9 15 6-6M9 9h6v6"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m3 17 14-14 4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H6a4 4 0 0 1-.3-8 7 7 0 0 1 13.6 1.8A3.2 3.2 0 0 1 17.5 19z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-.8.6-1.7 1.2-1.7 2.2"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+</svg>
+
+<div class="proto-bar">
+  <div class="proto-inner">
+    <span class="proto-label">GSTARBIM 2027 / PRODUCT DETAIL</span>
+    <nav class="proto-tabs" aria-label="Product page sections">
+      <button class="on" data-scroll="#overview">Overview</button>
+      <button data-scroll="#whats-new">What's New</button>
+      <button data-scroll="#switch">Switch to GstarBIM</button>
+      <a class="proto-tabs-link" href="../gstarsoft-store-v1/index.html#catalog">Buy in Store &nearr;</a>
+    </nav>
+    <button class="proto-switch" id="slotToggle" type="button" aria-pressed="false">CMS slots</button>
+    <a class="proto-switch" href="../gstarsoft-prototype-v4/index.html">Site prototype &nearr;</a>
+  </div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container nav-inner">
+    <a class="logo" href="../gstarsoft-prototype-v4/index.html#home" aria-label="Gstarsoft home">
+      <span class="logo-mark">G</span>
+      <span class="logo-text"><strong>Gstarsoft</strong><span>GLOBAL</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <div class="nav-item has-mega">
+        <button class="nav-link" aria-expanded="false">Products <svg class="icon"><use href="#i-chevron"/></svg></button>
+        <div class="mega">
+          <div class="mega-in">
+            <div class="mega-grid">
+              <div>
+                <div class="mega-col-title">By product family</div>
+                <div class="mega-list">
+                  <a href="#overview">2D CAD <span>GstarCAD 2027</span></a>
+                  <a href="../gstarsoft-prototype-v4/index.html#products">Architecture <span>AEC</span></a>
+                  <a href="../gstarsoft-prototype-v4/index.html#products">Mechanical <span>MFG</span></a>
+                  <a href="../gstarsoft-prototype-v4/index.html#products">3D &amp; BIM <span>GstarCAD 3D / GstarBIM</span></a>
+                  <a href="../gstarsoft-prototype-v4/index.html#products">Viewer &amp; Mobile <span>DWG FastView</span></a>
+                  <a href="../gstarsoft-prototype-v4/index.html#products">AI applications <span>4 products</span></a>
+                </div>
+              </div>
+              <div>
+                <div class="mega-ai">
+                  <div class="mega-ai-head"><strong>AI APPLICATIONS</strong><span class="tag-new">NEW</span></div>
+                  <div class="ai-grid">
+                    <a class="ai-mini" href="../gstarsoft-prototype-v4/index.html#product"><b>GstarRender</b><span>AI rendering</span></a>
+                    <a class="ai-mini" href="../gstarsoft-prototype-v4/index.html#product"><b>AI Assistant</b><span>Natural language</span></a>
+                    <a class="ai-mini" href="../gstarsoft-prototype-v4/index.html#product"><b>Image to CAD</b><span>Scan to DWG</span></a>
+                    <a class="ai-mini" href="../gstarsoft-prototype-v4/index.html#product"><b>AI Design Agent</b><span>Concept to plan</span></a>
+                  </div>
+                </div>
+                <div class="mega-col-title">CAD / BIM product matrix</div>
+                <div class="mega-cad">
+                  <a href="#overview"><i></i>GstarCAD 2027</a>
+                  <a href="../gstarsoft-prototype-v4/index.html#products"><i></i>GstarCAD Architecture</a>
+                  <a href="../gstarsoft-prototype-v4/index.html#products"><i></i>GstarCAD Mechanical</a>
+                  <a href="../gstarsoft-prototype-v4/index.html#products"><i></i>GstarCAD 3D</a>
+                  <a href="../gstarsoft-prototype-v4/index.html#products"><i></i>GstarBIM</a>
+                  <a href="../gstarsoft-prototype-v4/index.html#products"><i></i>GstarCAD Viewer</a>
+                </div>
+              </div>
+              <div class="mega-focus">
+                <span class="tag-new">FEATURED</span>
+                <h3>GstarCAD 2027 Pro</h3>
+                <p>Full DWG support. Professional workflows. Own it once, own it forever.</p>
+                <a href="../gstarsoft-store-v1/index.html#product">Explore GstarCAD <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+              </div>
+            </div>
+            <div class="mega-foot">
+              <a class="hot" href="../gstarsoft-prototype-v4/index.html#download"><svg class="icon icon-sm"><use href="#i-download"/></svg>Download Center</a>
+              <a href="../gstarsoft-store-v1/index.html#catalog">Store</a>
+              <a href="../gstarsoft-store-v1/index.html#catalog">Store &amp; Licensing</a>
+              <a href="../gstarsoft-prototype-v4/index.html#products">All Products</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item has-mega">
+        <button class="nav-link" aria-expanded="false">Industries <svg class="icon"><use href="#i-chevron"/></svg></button>
+        <div class="mega">
+          <div class="mega-in">
+            <div class="mega-grid" style="grid-template-columns:1fr 1fr 1fr">
+              <div><div class="mega-col-title">AEC</div><div class="mega-list"><a href="../gstarsoft-prototype-v4/index.html#industries">Architecture</a><a href="../gstarsoft-prototype-v4/index.html#industries">MEP</a><a href="../gstarsoft-prototype-v4/index.html#industries">Infrastructure</a><a href="../gstarsoft-prototype-v4/index.html#industries">AEC solutions</a></div></div>
+              <div><div class="mega-col-title">Manufacturing</div><div class="mega-list"><a href="../gstarsoft-prototype-v4/index.html#industries">Machinery</a><a href="../gstarsoft-prototype-v4/index.html#industries">Equipment</a><a href="../gstarsoft-prototype-v4/index.html#industries">Automotive</a><a href="../gstarsoft-prototype-v4/index.html#industries">Manufacturing solutions</a></div></div>
+              <div><div class="mega-col-title">Customer stories</div><div class="mega-list"><a href="../gstarsoft-prototype-v4/index.html#industries">All customer stories</a><a href="../gstarsoft-prototype-v4/index.html#industries">Filter by industry</a><a href="../gstarsoft-prototype-v4/index.html#industries">Filter by region</a></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="../gstarsoft-prototype-v4/index.html#pricing">Pricing</a>
+      </div>
+      <div class="nav-item has-mega">
+        <button class="nav-link" aria-expanded="false">Ecosystem <svg class="icon"><use href="#i-chevron"/></svg></button>
+        <div class="mega">
+          <div class="mega-in">
+            <div class="mega-grid" style="grid-template-columns:1fr 1fr 1fr">
+              <div><div class="mega-col-title">Buy locally</div><div class="mega-list"><a href="../gstarsoft-prototype-v4/index.html#partners">Find a Reseller</a><a href="../gstarsoft-prototype-v4/index.html#partners">Become a Reseller</a><a href="../gstarsoft-prototype-v4/index.html#partners">Reseller login</a></div></div>
+              <div><div class="mega-col-title">Solution Apps</div><div class="mega-list"><a href="../gstarsoft-prototype-v4/index.html#partners">Browse applications</a><a href="../gstarsoft-prototype-v4/index.html#partners">Become an ISV</a><a href="../gstarsoft-prototype-v4/index.html#partners">Application directory</a></div></div>
+              <div><div class="mega-col-title">Developers</div><div class="mega-list"><a href="../gstarsoft-prototype-v4/index.html#partners">Developer Center</a><a href="../gstarsoft-prototype-v4/index.html#partners">APIs &amp; SDKs</a><a href="../gstarsoft-prototype-v4/index.html#partners">Developer community</a></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item has-mega">
+        <button class="nav-link" aria-expanded="false">Resources <svg class="icon"><use href="#i-chevron"/></svg></button>
+        <div class="mega">
+          <div class="mega-in">
+            <div class="mega-grid" style="grid-template-columns:1fr 1fr 1fr">
+              <div><div class="mega-col-title">Get started</div><div class="mega-list"><a href="../gstarsoft-prototype-v4/index.html#download">Download Center</a><a href="#specs">System requirements</a><a href="#faq">Installation</a><a href="#faq">License &amp; activation</a></div></div>
+              <div><div class="mega-col-title">Learn</div><div class="mega-list"><a href="../gstarsoft-prototype-v4/index.html#support">Help Center</a><a href="../gstarsoft-prototype-v4/index.html#support">Video tutorials</a><a href="#faq">FAQ</a><a href="../gstarsoft-prototype-v4/index.html#support">Documentation</a></div></div>
+              <div><div class="mega-col-title">Explore</div><div class="mega-list"><a href="https://blog.gstarcad.net/" target="_blank" rel="noopener">Blog</a><a href="../gstarsoft-prototype-v4/index.html#tools">Free online tools</a><a href="../gstarsoft-prototype-v4/index.html#partners">Developer docs</a><a href="../gstarsoft-prototype-v4/index.html#contact">Contact support</a></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item has-mega">
+        <button class="nav-link" aria-expanded="false">About <svg class="icon"><use href="#i-chevron"/></svg></button>
+        <div class="mega">
+          <div class="mega-in">
+            <div class="mega-grid" style="grid-template-columns:1fr 1fr 1fr">
+              <div><div class="mega-col-title">Company</div><div class="mega-list"><a href="../gstarsoft-prototype-v4/index.html#home">About Gstarsoft</a><a href="../gstarsoft-prototype-v4/index.html#home">Global presence</a><a href="../gstarsoft-prototype-v4/index.html#news">Newsroom</a><a href="../gstarsoft-prototype-v4/index.html#home">Events</a></div></div>
+              <div><div class="mega-col-title">Trust</div><div class="mega-list"><a href="#customers">Customer stories</a><a href="#customers">Certifications</a><a href="#specs">Security &amp; compliance</a></div></div>
+              <div><div class="mega-col-title">Contact</div><div class="mega-list"><a href="../gstarsoft-prototype-v4/index.html#contact">Contact us</a><a href="../gstarsoft-prototype-v4/index.html#partners">Find a Reseller</a><a href="../gstarsoft-prototype-v4/index.html#partners">Partner with us</a></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" aria-label="Search"><svg class="icon"><use href="#i-search"/></svg></button>
+      <button class="btn btn-ghost lang-btn" type="button">EN &or;</button>
+      <a class="btn btn-ghost login-btn" href="../gstarsoft-store-v1/index.html#account">Sign In</a>
+      <a class="btn btn-primary trial-btn" href="../gstarsoft-prototype-v4/index.html#download">Free Trial</a>
+      <a class="btn btn-store store-btn" href="../gstarsoft-store-v1/index.html#catalog">Store &nearr;</a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><svg class="icon"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="product-page">
+  <section class="product-hero" id="overview">
+    <div class="container product-hero-inner">
+      <div class="breadcrumb product-breadcrumb">
+        <a href="../gstarsoft-prototype-v4/index.html#home">Home</a><span>/</span>
+        <a href="../gstarsoft-prototype-v4/index.html#products">Products</a><span>/</span>
+        <a href="#overview">BIM</a><span>/</span>
+        <span>GstarBIM 2027</span>
+      </div>
+      <div class="product-hero-grid">
+        <div class="product-hero-copy">
+          <div class="product-kicker" data-slot="Product family / badge"><span class="tag-new">BIM</span> 3D CAD / BIM / ARCHITECTURE / INTERIOR</div>
+          <h1 data-slot="Product name">GstarBIM 2027<span>From first concept to detailed documentation.</span></h1>
+          <p class="product-hero-lead" data-slot="Short product summary">An innovative 3D CAD/BIM solution covering every phase of architectural and interior design — from the first concept to detailed technical documentation, built on 30 years of ARCHLine.XP expertise.</p>
+          <div class="product-rating" data-slot="Ratings and social proof">
+            <span><strong>30+ years</strong> of ARCHLine.XP expertise</span>
+            <span>|</span>
+            <span>OpenBIM &middot; IFC certified &middot; 50+ formats</span>
+          </div>
+          <div class="product-hero-actions">
+            <a class="btn btn-download" href="../gstarsoft-prototype-v4/index.html#download"><svg class="icon icon-sm"><use href="#i-download"/></svg> Download Free Trial</a>
+            <a class="btn btn-store" href="../gstarsoft-store-v1/index.html#product">Buy in Store &nearr;</a>
+          </div>
+          <div class="product-hero-proof" data-slot="Product badges">
+            <span><svg class="icon"><use href="#i-file"/></svg>50+ file formats</span>
+            <span><svg class="icon"><use href="#i-shield"/></svg>IFC 2x3 / 4.x</span>
+            <span><svg class="icon"><use href="#i-layers"/></svg>Parametric 3D / BIM</span>
+            <span><svg class="icon"><use href="#i-globe"/></svg>Global partner support</span>
+          </div>
+        </div>
+        <div class="product-visual-wrap" data-slot="Product hero visual">
+          <div class="product-cad" aria-label="GstarBIM interface illustration">
+            <div class="product-cad-bar">
+              <span class="product-cad-dots"><i></i><i></i><i></i></span>
+              <span class="product-cad-file">office-tower-model.ifc</span>
+              <span class="status">BIM 2027 | 3D VIEW</span>
+            </div>
+            <div class="product-cad-body">
+              <div class="product-cad-tools" aria-hidden="true">
+                <i class="active"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="product-cad-canvas">
+                <svg viewBox="0 0 620 420" fill="none" aria-hidden="true">
+                  <g stroke="rgba(153,188,232,.74)" stroke-width="1.35">
+                    <path d="M56 62h205v146H56z"/>
+                    <path d="M261 62h124v81H261z"/>
+                    <path d="M385 62h179v146H385z"/>
+                    <path d="M56 208h205v151H56z"/>
+                    <path d="M261 143h124v216H261z"/>
+                    <path d="M385 208h179v151H385z"/>
+                    <path d="M115 62V40M115 208H77M474 62V40M474 359h44"/>
+                    <circle cx="323" cy="264" r="33"/>
+                    <path d="M290 264h-24M356 264h24M323 231v-24M323 297v24"/>
+                    <path d="M84 274h46M150 274h50M84 274v45M150 274v45"/>
+                    <path d="m438 280 48-34 48 34-48 34z"/>
+                    <path d="M438 280v45l48 34 48-34v-45"/>
+                  </g>
+                  <g fill="rgba(176,201,245,.9)" font-family="Consolas, monospace" font-size="10">
+                    <text x="112" y="53">8400</text>
+                    <text x="495" y="53">3600</text>
+                    <text x="14" y="176">4600</text>
+                    <text x="307" y="322">R33</text>
+                  </g>
+                  <g stroke="#F26522" stroke-width="1.7">
+                    <path d="M56 62h205v146H56z"/>
+                    <path d="M261 143h124v216H261z"/>
+                  </g>
+                  <g fill="#7FD4F5">
+                    <rect x="51" y="57" width="8" height="8"/>
+                    <rect x="256" y="57" width="8" height="8"/>
+                    <rect x="51" y="203" width="8" height="8"/>
+                    <rect x="256" y="203" width="8" height="8"/>
+                    <rect x="256" y="354" width="8" height="8"/>
+                    <rect x="380" y="354" width="8" height="8"/>
+                  </g>
+                  <g fill="#1553D6" fill-opacity=".16" stroke="#7FD4F5" stroke-width="1">
+                    <rect x="80" y="86" width="80" height="46"/>
+                    <rect x="166" y="86" width="70" height="46"/>
+                    <rect x="284" y="170" width="78" height="52"/>
+                  </g>
+                  <g stroke="rgba(127,212,245,.5)" stroke-width=".8" stroke-dasharray="4 4">
+                    <path d="M56 330 261 359M385 330l179-43M323 264 474 350"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="product-cad-panel">
+                <b>PROJECT</b>
+                <span class="layer"><i class="fill"></i>WALLS</span>
+                <span class="layer"><i></i>DOORS</span>
+                <span class="layer"><i class="warm"></i>WINDOWS</span>
+                <span class="layer"><i></i>SLABS</span>
+                <span class="layer"><i></i>ROOMS</span>
+                <b style="margin-top:18px">PROPERTIES</b>
+                <span class="layer">Level&nbsp;&nbsp;03</span>
+                <span class="layer">Elevation&nbsp;&nbsp;12.40 m</span>
+                <span class="layer">Phase&nbsp;&nbsp;Design</span>
+                <span class="layer">IFC&nbsp;&nbsp;2x3 / 4.x</span>
+              </div>
+            </div>
+            <div class="product-cad-command"><b>Command:</b> _WALL Specify next point or [Arc / Close / Undo]</div>
+          </div>
+          <div class="product-float compat">
+            <svg class="icon"><use href="#i-check"/></svg>
+            <span>Model checked<small>IFC export ready</small></span>
+          </div>
+          <div class="product-float compare">
+            <svg class="icon"><use href="#i-refresh"/></svg>
+            <span>2D &amp; 3D in sync<small>Drawings updated</small></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="product-anchor" id="productAnchor">
+    <div class="container product-anchor-inner">
+      <a class="active" href="#overview">Overview</a>
+      <a href="#whats-new">What's New</a>
+      <a href="#switch">Switch to GstarBIM</a>
+      <a href="../gstarsoft-store-v1/index.html#catalog">Buy in Store &nearr;</a>
+      <a class="anchor-cta" href="../gstarsoft-prototype-v4/index.html#download">Free Trial</a>
+    </div>
+  </div>
+
+  <div class="proof-band">
+    <div class="container proof-band-inner" data-slot="Key product proof points">
+      <div class="proof-band-item">
+        <svg class="icon"><use href="#i-file"/></svg>
+        <div><strong>50+ file formats</strong><span>Import, export and link Revit, SketchUp, CAD, IFC and more.</span></div>
+      </div>
+      <div class="proof-band-item">
+        <svg class="icon"><use href="#i-shield"/></svg>
+        <div><strong>OpenBIM &amp; IFC</strong><span>buildingSMART bSDD integrated; IFC 2x3 certified, IFC 4.x supported.</span></div>
+      </div>
+      <div class="proof-band-item">
+        <svg class="icon"><use href="#i-layers"/></svg>
+        <div><strong>Parametric modeling</strong><span>Intelligent objects update automatically across the project.</span></div>
+      </div>
+      <div class="proof-band-item">
+        <svg class="icon"><use href="#i-refresh"/></svg>
+        <div><strong>2D &amp; 3D in sync</strong><span>Plans, elevations and sections update instantly from the model.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="product-section" id="why">
+    <div class="container">
+      <div class="product-section-head">
+        <div>
+          <div class="section-label">WHY GSTARBIM</div>
+          <h2>One BIM solution for architecture and interior design.</h2>
+          <p>CAD precision meets visual design — with the data exchange, parametric tools and documentation needed from concept to delivery.</p>
+        </div>
+      </div>
+      <div class="bento">
+        <div class="bento-main" data-slot="Primary value proposition">
+          <span class="tag-new">OPENBIM FIRST</span>
+          <h3>Bring your existing data into one coordinated BIM workflow.</h3>
+          <p>GstarBIM offers deep compatibility with 50+ formats — including Revit, SketchUp and CAD — so teams can exchange data, coordinate across disciplines and deliver projects with confidence.</p>
+          <div class="compat-sheet">
+            <div class="compat-file">
+              <span><svg class="icon icon-sm"><use href="#i-file"/></svg>Incoming project data</span>
+              <strong>DWG · RVT · IFC · SKP<br>PDF · 3DS · FBX · RCP · E57</strong>
+            </div>
+            <div class="compat-file working">
+              <span><svg class="icon icon-sm"><use href="#i-check"/></svg>Ready to coordinate</span>
+              <strong>Linked, imported and exported<br>without losing project data</strong>
+            </div>
+          </div>
+        </div>
+        <div class="bento-stack">
+          <article class="bento-card">
+            <svg class="icon"><use href="#i-grid"/></svg>
+            <h3>Deep data exchange</h3>
+            <p>Import, export and link 50+ formats including Revit, SketchUp, CAD, IFC and point clouds — seamless collaboration in one workflow.</p>
+          </article>
+          <article class="bento-card">
+            <svg class="icon"><use href="#i-layers"/></svg>
+            <h3>Parametric intelligent modeling</h3>
+            <p>Coordinated intelligent objects update automatically project-wide in response to any design change.</p>
+          </article>
+          <article class="bento-card">
+            <svg class="icon"><use href="#i-refresh"/></svg>
+            <h3>One-click documentation</h3>
+            <p>Plans, elevations and sections regenerate instantly, with multi-scale viewports on a single layout sheet.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-section dark" id="whats-new">
+    <div class="container">
+      <div class="product-section-head">
+        <div>
+          <div class="section-label">RELEASE HIGHLIGHTS</div>
+          <h2>What's new in GstarBIM 2027.</h2>
+          <p>New features across architecture, interior design and the user interface — switch between the three areas to explore.</p>
+        </div>
+      </div>
+      <div class="version-head">
+        <p style="color:#AFC0D6;font-size:11.5px">Explore GstarBIM 2027 highlights by area: architecture, interior design and interface.</p>
+        <div class="version-tabs" role="tablist" aria-label="What's new categories">
+          <button class="on" type="button" role="tab" aria-selected="true" data-version="architecture">Architecture</button>
+          <button type="button" role="tab" aria-selected="false" data-version="interior">Interior</button>
+          <button type="button" role="tab" aria-selected="false" data-version="interface">Interface</button>
+        </div>
+      </div>
+      <div class="version-panel active" data-version-panel="architecture" data-slot="Release highlights / architecture">
+        <article class="version-card">
+          <div class="version-visual" aria-hidden="true">
+            <svg viewBox="0 0 360 150" fill="none">
+              <g stroke="rgba(127,212,245,.24)" stroke-width="1">
+                <path d="M40 30h280M40 60h280M40 90h280M40 120h280M70 18v118M120 18v118M170 18v118M220 18v118M270 18v118M320 18v118"/>
+              </g>
+              <g stroke="#7FD4F5" stroke-width="1.4">
+                <path d="M70 60h150M70 90h150M70 60v60M220 60v60M120 60v60M170 60v60"/>
+              </g>
+              <g stroke="#F26522" stroke-width="1.8"><path d="M70 34h250M70 16v36"/></g>
+              <circle cx="70" cy="34" r="4" fill="#F26522"/>
+            </svg>
+          </div>
+          <div class="version-body">
+            <span class="feature-no">01</span>
+            <h3>Architectural Grid</h3>
+            <p>The enhanced architectural grid makes design simpler and faster, while allowing you to easily customize its appearance to your needs.</p>
+            <span class="fine">ARCHITECTURAL INNOVATION</span>
+          </div>
+        </article>
+        <article class="version-card">
+          <div class="version-visual" aria-hidden="true">
+            <svg viewBox="0 0 360 150" fill="none">
+              <g stroke="rgba(127,212,245,.45)" stroke-width="1">
+                <path d="M60 50h240M60 66h240M60 82h240M60 98h240"/>
+              </g>
+              <g fill="rgba(127,212,245,.18)"><rect x="82" y="34" width="36" height="80"/><rect x="180" y="34" width="62" height="80"/></g>
+              <g stroke="#7FD4F5" stroke-width="1.5"><rect x="60" y="34" width="240" height="80"/></g>
+              <g stroke="#F26522" stroke-width="1.8"><path d="M82 34v80M118 34v80M180 34v80M242 34v80M286 34v80"/></g>
+            </svg>
+          </div>
+          <div class="version-body">
+            <span class="feature-no">02</span>
+            <h3>Adding a layer to a wall</h3>
+            <p>Add a new layer to a wall and define its function, material, thickness and position — flexibly adapt wall structures to your design requirements.</p>
+            <span class="fine">WALL &amp; STRUCTURE</span>
+          </div>
+        </article>
+        <article class="version-card">
+          <div class="version-visual" aria-hidden="true">
+            <svg viewBox="0 0 360 150" fill="none">
+              <rect x="60" y="26" width="180" height="98" rx="4" stroke="#7FD4F5" stroke-width="1.5"/>
+              <path d="M60 100l50-38 40 26 42-30 48 34" stroke="#7FD4F5" stroke-width="1.4" stroke-linejoin="round"/>
+              <circle cx="210" cy="48" r="9" stroke="#7FD4F5" stroke-width="1.4"/>
+              <g stroke="#F26522" stroke-width="1.6"><path d="m280 40 6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/></g>
+              <g stroke="rgba(127,212,245,.4)" stroke-width="1.2"><path d="M292 96h40M292 108h28"/></g>
+            </svg>
+          </div>
+          <div class="version-body">
+            <span class="feature-no">03</span>
+            <h3>AI Rendering &amp; GstarRender</h3>
+            <p>New AI rendering accelerates architectural, interior and landscape design — with model-free Inspire and detail-preserving Detailed Rendering. Import models to GstarRender for quality renders via templates and prompts.</p>
+            <span class="fine">AI RENDERING</span>
+          </div>
+        </article>
+      </div>
+      <div class="version-panel" data-version-panel="interior" data-slot="Release highlights / interior">
+        <article class="version-card">
+          <div class="version-visual" aria-hidden="true">
+            <svg viewBox="0 0 360 150" fill="none">
+              <g stroke="rgba(127,212,245,.3)" stroke-width="1"><rect x="34" y="34" width="86" height="80" rx="4"/><rect x="137" y="34" width="86" height="80" rx="4"/><rect x="240" y="34" width="86" height="80" rx="4"/></g>
+              <g stroke="#7FD4F5" stroke-width="1.5"><rect x="34" y="34" width="86" height="80" rx="4"/><path d="M56 96V64h40v32M56 78h40M76 64v32"/></g>
+              <g stroke="#7FD4F5" stroke-width="1.5"><rect x="137" y="34" width="86" height="80" rx="4"/><path d="M158 96V60h46v36M158 78h46M182 60v36"/></g>
+              <g stroke="#F26522" stroke-width="1.6"><rect x="240" y="34" width="86" height="80" rx="4"/><path d="M262 96V56h40v40M262 76h40"/></g>
+            </svg>
+          </div>
+          <div class="version-body">
+            <span class="feature-no">01</span>
+            <h3>Object variants</h3>
+            <p>Create unlimited object variants in the library and manage them in one place. Speed up editing of repetitive elements and test multiple design options in moments.</p>
+            <span class="fine">INTERIOR DESIGN</span>
+          </div>
+        </article>
+        <article class="version-card">
+          <div class="version-visual" aria-hidden="true">
+            <svg viewBox="0 0 360 150" fill="none">
+              <g stroke="rgba(127,212,245,.35)" stroke-width="1.2"><path d="M60 120 180 96l120-30M60 120V36M60 120l220 16"/></g>
+              <g stroke="#7FD4F5" stroke-width="1.5"><path d="M120 104 176 60l52 28-52 22z"/></g>
+              <g stroke="#F26522" stroke-width="1.6"><path d="M176 60V28"/><circle cx="176" cy="30" r="5"/></g>
+              <g stroke="#7FD4F5" stroke-width="1.2"><path d="M176 60l76 34"/></g>
+            </svg>
+          </div>
+          <div class="version-body">
+            <span class="feature-no">02</span>
+            <h3>New Sketch mode</h3>
+            <p>Discover the new 3D sketch environment for solid and surface elements. With a clean interface, creating and modifying shapes is now much easier.</p>
+            <span class="fine">3D MODELING</span>
+          </div>
+        </article>
+        <article class="version-card">
+          <div class="version-visual" aria-hidden="true">
+            <svg viewBox="0 0 360 150" fill="none">
+              <g stroke="#7FD4F5" stroke-width="1.5"><path d="M60 104c20-50 60-74 120-74s100 24 120 74"/><path d="M60 104h240"/></g>
+              <g stroke="rgba(127,212,245,.45)" stroke-width="1.2"><path d="M84 104c16-36 46-54 96-54s80 18 96 54M84 104h192"/></g>
+              <g stroke="#F26522" stroke-width="1.6"><path d="M180 30v74M180 30l-14 16M180 30l14 16"/></g>
+              <path d="M60 104c20-50 60-74 120-74s100 24 120 74" stroke="#7EE2C1" stroke-width="1.2" stroke-dasharray="5 4"/>
+            </svg>
+          </div>
+          <div class="version-body">
+            <span class="feature-no">03</span>
+            <h3>Slab vault types</h3>
+            <p>Expanded modeling options with tunnel vaults, cross vaults, cloister vaults, trough vaults, bohemian vaults and domes — offering greater architectural freedom.</p>
+            <span class="fine">INTERIOR &amp; ARCHITECTURE</span>
+          </div>
+        </article>
+      </div>
+      <div class="version-panel" data-version-panel="interface" data-slot="Release highlights / interface">
+        <article class="version-card">
+          <div class="version-visual" aria-hidden="true">
+            <svg viewBox="0 0 360 150" fill="none">
+              <rect x="44" y="26" width="272" height="98" rx="4" stroke="rgba(127,212,245,.4)" stroke-width="1.2"/>
+              <g stroke="#7FD4F5" stroke-width="1.4"><path d="M64 46h34M106 46h18M132 46h18M206 46h18"/></g>
+              <g stroke="#7FD4F5" stroke-width="1.4"><path d="m264 64 20-10 20 10-20 10zM264 64v20l20 10 20-10V64M284 74v20"/></g>
+              <g stroke="#F26522" stroke-width="1.6"><path d="M64 84h120M64 104h80"/></g>
+            </svg>
+          </div>
+          <div class="version-body">
+            <span class="feature-no">01</span>
+            <h3>New view control bar &amp; Navicube</h3>
+            <p>The most frequently used view control commands sit in one collapsible panel, leaving more space for drawing views. Navicube navigation gives fast, intuitive orientation in complex 3D models.</p>
+            <span class="fine">INTERFACE</span>
+          </div>
+        </article>
+        <article class="version-card">
+          <div class="version-visual" aria-hidden="true">
+            <svg viewBox="0 0 360 150" fill="none">
+              <g stroke="rgba(127,212,245,.4)" stroke-width="1.2"><path d="M70 118 180 96l110-26M70 118V42M180 96V24"/></g>
+              <g stroke="#7FD4F5" stroke-width="1.5"><path d="M70 118h110M70 118V42"/></g>
+              <g stroke="#F26522" stroke-width="1.8"><path d="M180 96h70M180 96V24"/><circle cx="180" cy="96" r="5"/></g>
+              <g stroke="#7EE2C1" stroke-width="1.4"><path d="M180 96l40-10"/></g>
+            </svg>
+          </div>
+          <div class="version-body">
+            <span class="feature-no">02</span>
+            <h3>3D input cursor constraint</h3>
+            <p>Guide the cursor precisely along the X, Y and Z axes or parallel to a plane — enabling even more precise 3D modeling.</p>
+            <span class="fine">PRECISION</span>
+          </div>
+        </article>
+        <article class="version-card">
+          <div class="version-visual" aria-hidden="true">
+            <svg viewBox="0 0 360 150" fill="none">
+              <g stroke="rgba(127,212,245,.35)" stroke-width="1.2"><path d="M70 120V30"/></g>
+              <g fill="#7FD4F5"><circle cx="70" cy="44" r="4"/><circle cx="70" cy="74" r="4"/><circle cx="70" cy="104" r="4"/></g>
+              <g stroke="#7FD4F5" stroke-width="1.3"><path d="M92 40h190M92 70h160M92 100h190"/></g>
+              <g stroke="#F26522" stroke-width="1.6"><path d="M92 44h120"/><circle cx="70" cy="74" r="7"/></g>
+              <g stroke="rgba(127,212,245,.45)" stroke-width="1.2"><path d="M92 58h120M92 88h110"/></g>
+            </svg>
+          </div>
+          <div class="version-body">
+            <span class="feature-no">03</span>
+            <h3>Version history &amp; Structure tab</h3>
+            <p>See the complete editing history of your project in one place and access any previous version. The new Structure tab gathers all structural design tools in one dedicated workspace.</p>
+            <span class="fine">WORKFLOW</span>
+          </div>
+        </article>
+      </div>
+      <p style="color:#AFC0D6;font-size:11.5px;margin-top:18px">Also new in 2027: Autodesk Construction Cloud (CDE) integration, enhanced RFA import, custom 2D door symbols, group modification commands, terrain point elevation in 3D, shadow resolution, Gstar Cloud Service integration, Revit collaboration and a refined user interface.</p>
+    </div>
+  </section>
+
+  <section class="product-section" id="workflows">
+    <div class="container">
+      <div class="product-section-head">
+        <div>
+          <div class="section-label">WORKFLOW FIT</div>
+          <h2>From first concept to project delivery in one BIM workflow.</h2>
+          <p>Three practical steps show how GstarBIM fits the way architecture and interior teams already work.</p>
+        </div>
+      </div>
+      <div class="workflow-grid" data-slot="Workflow cards">
+        <article class="workflow-card">
+          <div class="workflow-visual" aria-hidden="true">
+            <svg viewBox="0 0 360 132" fill="none">
+              <g stroke="#9BB8EB" stroke-width="1.2">
+                <path d="M28 34h92v64H28zM140 30h70v72h-70zM230 34h102v64H230z"/>
+                <path d="M48 52h52M48 64h64M48 76h40"/>
+              </g>
+              <g stroke="#1553D6" stroke-width="1.5"><path d="M140 30h70v72h-70z"/><path d="M158 50h34M158 64h34M158 78h22"/></g>
+              <g stroke="#F26522" stroke-width="1.6"><path d="M120 66h20M210 66h20"/></g>
+              <g stroke="#0E7C66" stroke-width="1.6"><path d="m250 66 10 10 22-24"/></g>
+            </svg>
+          </div>
+          <span class="workflow-step">STEP 01 / CONCEPT</span>
+          <h3>Start from concept and your existing data.</h3>
+          <p>Link DWG, PDF and image files, and import Revit, SketchUp and CAD data to begin modeling without rebuilding your project.</p>
+          <ul>
+            <li><svg class="icon"><use href="#i-check"/></svg>Link DWG, PDF and images</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Import 50+ formats</li>
+          </ul>
+        </article>
+        <article class="workflow-card">
+          <div class="workflow-visual" aria-hidden="true">
+            <svg viewBox="0 0 360 132" fill="none">
+              <g stroke="#9BB8EB" stroke-width="1.2"><path d="M40 26h280v84H40z"/><path d="M40 50h280M40 84h280"/></g>
+              <g stroke="#1553D6" stroke-width="1.5"><path d="M120 46h60v48h-60zM200 46h50v48h-50z"/></g>
+              <g stroke="#F26522" stroke-width="1.4" stroke-dasharray="5 3"><path d="M180 46v48M180 70h20"/></g>
+              <g fill="#F26522"><circle cx="180" cy="70" r="4"/></g>
+            </svg>
+          </div>
+          <span class="workflow-step">STEP 02 / DESIGN</span>
+          <h3>Model, coordinate and visualize in one place.</h3>
+          <p>Parametric objects, 2D/3D synchronization, MEP and interior design tools keep architecture and interiors coordinated.</p>
+          <ul>
+            <li><svg class="icon"><use href="#i-check"/></svg>Parametric modeling with auto-updates</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Plans, elevations and sections in sync</li>
+          </ul>
+        </article>
+        <article class="workflow-card">
+          <div class="workflow-visual" aria-hidden="true">
+            <svg viewBox="0 0 360 132" fill="none">
+              <g stroke="#9BB8EB" stroke-width="1.2"><path d="M46 24h150v90H46z"/><path d="M214 38h92v64h-92z"/></g>
+              <g stroke="#1553D6" stroke-width="1.4"><path d="M66 44h60M66 58h100M66 72h84M66 86h50"/></g>
+              <g stroke="#F26522" stroke-width="1.6"><path d="M236 56h56M236 70h40"/></g>
+              <g stroke="#0E7C66" stroke-width="1.6"><path d="m236 90 8 8 18-20"/></g>
+            </svg>
+          </div>
+          <span class="workflow-step">STEP 03 / DELIVER</span>
+          <h3>Document, quantify and deliver with openBIM.</h3>
+          <p>One-click drawings, schedules and quantity takeoffs, with IFC 2x3 certified export and IFC 4.x support for reliable project delivery.</p>
+          <ul>
+            <li><svg class="icon"><use href="#i-check"/></svg>One-click documentation</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>IFC 2x3 / 4.x exchange</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-section" id="customers">
+    <div class="container">
+      <div class="product-section-head">
+        <div>
+          <div class="section-label">CUSTOMER PROOF</div>
+          <h2>Reduce migration risk before the whole team switches.</h2>
+          <p>Bring your existing drawings, Revit families and IFC models with you — and keep the way your team works.</p>
+        </div>
+      </div>
+      <div class="customer-band">
+        <div class="customer-quote" data-slot="Customer quote">
+          <svg class="icon"><use href="#i-file"/></svg>
+          <blockquote>"We brought our existing drawings and Revit families into GstarBIM, kept our project templates, and moved the team onto one BIM workflow."</blockquote>
+          <div class="customer-signature">
+            <span class="pill pill-blue">ARCHITECTURE</span>
+            <div><b>Customer story placeholder</b><span>Architecture studio / Europe</span></div>
+          </div>
+        </div>
+        <div class="customer-metrics" data-slot="Customer outcome metrics">
+          <div class="customer-metric"><b>30 years</b><span>of ARCHLine.XP expertise in Europe</span></div>
+          <div class="customer-metric"><b>50+</b><span>formats supported for import, export and linking</span></div>
+          <div class="customer-metric"><b>IFC 2x3 / 4.x</b><span>openBIM data exchange, bSDD integrated</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-section soft">
+    <div class="container">
+      <div class="product-section-head">
+        <div>
+          <div class="section-label">RELATED PRODUCTS</div>
+          <h2>Continue with the right product family.</h2>
+          <p>Combine GstarBIM with GstarCAD and GstarRender for a complete design-to-delivery workflow.</p>
+        </div>
+      </div>
+      <div class="related-grid" data-slot="Related products">
+        <a class="related-card" href="../product-detail-prototype-20261210/"><svg class="icon"><use href="#i-grid"/></svg><h3>GstarCAD 2027</h3><p>Professional DWG-compatible 2D/3D CAD for everyday drafting.</p><span>Explore product <svg class="icon icon-sm"><use href="#i-arrow"/></svg></span></a>
+        <a class="related-card" href="../gstarsoft-prototype-v4/index.html#products"><svg class="icon"><use href="#i-building"/></svg><h3>GstarCAD Architecture</h3><p>Architectural drafting and documentation for AEC teams.</p><span>Explore product <svg class="icon icon-sm"><use href="#i-arrow"/></svg></span></a>
+        <a class="related-card" href="../gstarsoft-prototype-v4/index.html#products"><svg class="icon"><use href="#i-layers"/></svg><h3>GstarCAD 3D</h3><p>Move from 2D drafting into 3D modelling and assemblies.</p><span>Explore product <svg class="icon icon-sm"><use href="#i-arrow"/></svg></span></a>
+        <a class="related-card" href="../gstarsoft-prototype-v4/index.html#products"><svg class="icon"><use href="#i-spark"/></svg><h3>GstarRender</h3><p>AI-powered rendering for models, interiors and landscapes.</p><span>Explore product <svg class="icon icon-sm"><use href="#i-arrow"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-section switch-section" id="switch">
+    <div class="container">
+      <div class="product-section-head">
+        <div>
+          <div class="section-label">SWITCH TO GSTARBIM</div>
+          <h2>Keep your design assets. Move to a smarter BIM workflow.</h2>
+          <p>Whether you are transitioning from traditional CAD or another BIM platform, GstarBIM helps you leverage existing project data, streamline design workflows and adopt an integrated BIM solution with confidence.</p>
+        </div>
+      </div>
+      <div class="switch-layout" data-slot="Migration steps">
+        <div class="switch-steps">
+          <article class="switch-step">
+            <span>01</span>
+            <div><h3>Assess your existing workflows</h3><p>Review your existing CAD drawings, BIM models, object libraries, project templates and design standards to identify your migration needs.</p></div>
+          </article>
+          <article class="switch-step">
+            <span>02</span>
+            <div><h3>Set up your BIM environment</h3><p>Configure project templates, reusable objects and documentation standards to align GstarBIM with your team's design practices.</p></div>
+          </article>
+          <article class="switch-step">
+            <span>03</span>
+            <div><h3>Test with a real project</h3><p>Experience the complete BIM workflow in a real project, from parametric modeling and visualization to drawing documentation and quantity takeoffs.</p></div>
+          </article>
+          <article class="switch-step">
+            <span>04</span>
+            <div><h3>Roll out with local support</h3><p>Adopt GstarBIM at your own pace with professional training, technical assistance and flexible deployment options.</p></div>
+          </article>
+        </div>
+        <aside class="switch-panel" data-slot="Migration compatibility summary">
+          <span class="tag-new">SMOOTH BIM MIGRATION</span>
+          <h3>What stays with you</h3>
+          <ul class="switch-list">
+            <li><svg class="icon"><use href="#i-file"/></svg><div><b>Existing project data</b><span>Bring your existing DWG, RVT, IFC and SketchUp files into your new BIM workflow through extensive file compatibility.</span></div></li>
+            <li><svg class="icon"><use href="#i-layers"/></svg><div><b>Reusable design assets</b><span>Leverage existing BIM objects, furniture libraries and design resources, reducing the need to rebuild your assets from scratch.</span></div></li>
+            <li><svg class="icon"><use href="#i-grid"/></svg><div><b>Established design practices</b><span>Combine familiar CAD-based drafting methods with intuitive parametric modeling and automated documentation, reducing the learning curve.</span></div></li>
+            <li><svg class="icon"><use href="#i-globe"/></svg><div><b>OpenBIM collaboration</b><span>Maintain collaboration with other disciplines and software platforms through IFC-based data exchange and multi-format interoperability.</span></div></li>
+          </ul>
+          <div class="switch-panel-actions">
+            <a class="btn btn-primary" href="../gstarsoft-prototype-v4/index.html#download">Download Trial</a>
+            <a class="btn btn-ghost" href="../gstarsoft-prototype-v4/index.html#contact">Contact Sales</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-section soft" id="specs">
+    <div class="container">
+      <div class="product-section-head">
+        <div>
+          <div class="section-label">SYSTEM &amp; COMPATIBILITY</div>
+          <h2>Built for openBIM and the formats your projects use.</h2>
+          <p>From CAD drawings to Revit families, IFC models and point clouds — GstarBIM connects with the data you already work with.</p>
+        </div>
+      </div>
+      <div class="spec-layout">
+        <aside class="spec-summary" data-slot="System requirements summary">
+          <h3>Data exchange</h3>
+          <p>GstarBIM offers deep compatibility with 50+ formats and integrates buildingSMART's bSDD data dictionary service for standardized, lossless data exchange.</p>
+          <div class="spec-platforms">
+            <div class="spec-platform"><svg class="icon"><use href="#i-shield"/></svg><div><b>IFC 2x3 certified</b><span>buildingSMART-certified IFC import and export; IFC 4.x also supported.</span></div></div>
+            <div class="spec-platform"><svg class="icon"><use href="#i-globe"/></svg><div><b>bSDD integrated</b><span>Standardized data dictionary for reliable project delivery.</span></div></div>
+            <div class="spec-platform"><svg class="icon"><use href="#i-file"/></svg><div><b>50+ formats</b><span>Revit, SketchUp, CAD, PDF, point clouds and more.</span></div></div>
+          </div>
+          <div class="spec-download">
+            <a class="btn btn-primary" href="../gstarsoft-prototype-v4/index.html#download">Download Trial</a>
+            <a class="btn btn-ghost" href="../gstarsoft-prototype-v4/index.html#contact">Contact Sales</a>
+          </div>
+        </aside>
+        <div class="spec-table-wrap" data-slot="Detailed system requirements">
+          <table class="spec-table">
+            <thead><tr><th>Data exchange</th><th>Supported formats</th></tr></thead>
+            <tbody>
+              <tr><td>Import</td><td>DWG, 3DS, SKP, FBX, IFC, RFA, RVT, PDF, JPG, PLY, E57, RCP, etc.</td></tr>
+              <tr><td>Export</td><td>DWG, IFC, RVT, PDF, PDF3D, SKP, FBX, OBJ, JPG, etc.</td></tr>
+              <tr><td>Linked formats</td><td>DWG, DXF, IFC, RVT, PDF, PLY, E57, RCP, etc.</td></tr>
+              <tr><td>OpenBIM</td><td>IFC 2x3 (buildingSMART certified), IFC 4.x import and export</td></tr>
+              <tr><td>Libraries</td><td>SketchUp 3D Warehouse, AL warehouse, .skp / .rfa / .3ds components</td></tr>
+              <tr><td>System</td><td>Windows desktop — confirm final system requirements with product management before launch</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-section soft" id="faq">
+    <div class="container faq-layout">
+      <div class="faq-intro">
+        <div class="section-label">FAQ</div>
+        <h2>Questions before you download or buy.</h2>
+        <p>Common questions about GstarBIM compatibility, openBIM and migration.</p>
+        <a class="side-link" href="../gstarsoft-prototype-v4/index.html#support">Visit Support Center <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="faq-list" data-slot="Product FAQ">
+        <div class="faq-item open">
+          <button class="faq-question" type="button" aria-expanded="true">Can GstarBIM open Revit and SketchUp files?<svg class="icon"><use href="#i-chevron"/></svg></button>
+          <div class="faq-answer">Yes. GstarBIM imports RVT and RFA families as well as SKP, 3DS and FBX — part of 50+ supported formats. Imported Revit families are automatically organized into variants for clearer data management.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">Does GstarBIM support IFC and openBIM?<svg class="icon"><use href="#i-chevron"/></svg></button>
+          <div class="faq-answer">Yes. GstarBIM is buildingSMART-certified for IFC 2x3 import and export and also supports IFC 4.x. It integrates buildingSMART's bSDD data dictionary service for standardized, lossless data exchange.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">Are 2D drawings linked to the 3D model?<svg class="icon"><use href="#i-chevron"/></svg></button>
+          <div class="faq-answer">Yes. The 3D model and 2D drawings stay in sync: plans, elevations and sections update automatically, and multi-scale viewports can be placed on a single layout sheet for printing.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">Can I keep my existing CAD drawings and BIM objects?<svg class="icon"><use href="#i-chevron"/></svg></button>
+          <div class="faq-answer">Yes. GstarBIM links DWG, DXF, PDF and image files for BIM modeling, and lets you reuse existing BIM objects, furniture libraries and design resources — reducing the need to rebuild assets from scratch.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button" aria-expanded="false">How do I get a quote for my team?<svg class="icon"><use href="#i-chevron"/></svg></button>
+          <div class="faq-answer">Contact sales for a quote based on seats and deployment requirements, or start a free trial to test the BIM workflow on a real project.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta" id="finalCta">
+    <div class="container final-cta-inner">
+      <div>
+        <h2>Try GstarBIM 2027 on a real project.</h2>
+        <p>Bring in your existing drawings and models, test the BIM workflow and see how GstarBIM fits your team.</p>
+      </div>
+      <div class="final-cta-actions">
+        <a class="btn btn-primary" href="../gstarsoft-prototype-v4/index.html#download"><svg class="icon icon-sm"><use href="#i-download"/></svg> Download Free Trial</a>
+        <a class="btn btn-store" href="../gstarsoft-store-v1/index.html#product">Buy in Store &nearr;</a>
+        <a class="btn btn-ghost" href="../gstarsoft-prototype-v4/index.html#contact">Contact Sales</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="../gstarsoft-prototype-v4/index.html#home">
+          <span class="logo-mark">G</span>
+          <span class="logo-text"><strong>Gstarsoft</strong><span>GLOBAL</span></span>
+        </a>
+        <p>Professional CAD software with full DWG support, global partners and permanent licensing options.</p>
+        <div class="footer-contact">
+          <span><svg class="icon icon-sm"><use href="#i-globe"/></svg>90+ countries</span>
+          <a href="../gstarsoft-prototype-v4/index.html#partners"><svg class="icon icon-sm"><use href="#i-pin"/></svg>Find a Reseller</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Products</h4><ul><li><a href="#overview">GstarBIM 2027</a></li><li><a href="../gstarsoft-prototype-v4/index.html#products">GstarCAD 3D</a></li><li><a href="../gstarsoft-prototype-v4/index.html#products">GstarCAD Mechanical</a></li><li><a href="../gstarsoft-store-v1/index.html#catalog">Store</a></li></ul></div>
+      <div class="footer-col"><h4>Industries</h4><ul><li><a href="../gstarsoft-prototype-v4/index.html#industries">AEC</a></li><li><a href="../gstarsoft-prototype-v4/index.html#industries">Manufacturing</a></li><li><a href="#customers">Customer stories</a></li></ul></div>
+      <div class="footer-col"><h4>Partners</h4><ul><li><a href="../gstarsoft-prototype-v4/index.html#partners">Find a Reseller</a></li><li><a href="../gstarsoft-prototype-v4/index.html#partners">Solution Apps</a></li><li><a href="../gstarsoft-prototype-v4/index.html#partners">Developers</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="../gstarsoft-prototype-v4/index.html#home">About</a></li><li><a href="../gstarsoft-prototype-v4/index.html#home">Global presence</a></li><li><a href="../gstarsoft-prototype-v4/index.html#contact">Contact</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Gstarsoft. GstarBIM 2027 product detail prototype.</span>
+      <nav><a href="#">Privacy</a><a href="#">Cookie settings</a><a href="#">Sitemap</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/product.js"></script>
+</body>
+</html>
