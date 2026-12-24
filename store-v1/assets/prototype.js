@@ -334,3 +334,46 @@
     });
   }
 })();
+
+
+/* Account / Orders interactive tabs */
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-account-tab]"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll("[data-account-panel]"));
+  if(!tabs.length || !panels.length) return;
+  function showTab(name){
+    tabs.forEach(function(t){ t.classList.toggle("on", t.getAttribute("data-account-tab") === name); });
+    panels.forEach(function(p){ p.classList.toggle("active", p.getAttribute("data-account-panel") === name); });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(event){
+      event.preventDefault();
+      showTab(t.getAttribute("data-account-tab"));
+    });
+  });
+  Array.prototype.slice.call(document.querySelectorAll("[data-copy]")).forEach(function(btn){
+    btn.addEventListener("click", function(event){
+      event.preventDefault();
+      var text = btn.getAttribute("data-copy");
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).catch(function(){}); }
+      var old = btn.textContent;
+      btn.textContent = "Copied";
+      setTimeout(function(){ btn.textContent = old; }, 1400);
+    });
+  });
+  Array.prototype.slice.call(document.querySelectorAll("[data-download]")).forEach(function(btn){
+    btn.addEventListener("click", function(event){
+      event.preventDefault();
+      var old = btn.textContent;
+      btn.textContent = "Preparing…";
+      setTimeout(function(){ btn.textContent = old; }, 900);
+    });
+  });
+  var saveBtn = document.querySelector("[data-profile-save]");
+  if (saveBtn) {
+    saveBtn.addEventListener("click", function(){
+      var msg = document.querySelector("[data-profile-msg]");
+      if (msg) { msg.classList.add("show"); setTimeout(function(){ msg.classList.remove("show"); }, 2600); }
+    });
+  }
+})();

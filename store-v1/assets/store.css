@@ -261,3 +261,22 @@ body{padding-top:var(--proto-h);background:#F5F7FA}
   .store-footer-bottom{display:block}
   .store-footer-bottom nav{margin-top:9px}
 }
+
+
+/* Account / Orders tabs */
+.account-panel{display:none}
+.account-panel.active{display:block}
+.account-table-wrap{overflow-x:auto}
+.account-table-wrap .account-table{margin-top:0;min-width:640px}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:16px}
+.profile-field{display:flex;flex-direction:column;gap:5px;font-size:10.5px;font-weight:800;color:#53687F}
+.profile-field input{height:38px;border:1px solid var(--line);border-radius:5px;padding:0 10px;font:inherit;font-size:12px;font-weight:500;color:var(--ink)}
+.profile-field input[readonly]{background:var(--bg-soft);color:var(--muted)}
+.profile-sub{font-size:12px;font-weight:800;margin-top:18px}
+.profile-methods{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.profile-msg{display:none;font-size:11.5px;color:#0E7C66;font-weight:700;margin-top:12px}
+.profile-msg.show{display:block}
+@media(max-width:639px){
+  .profile-grid{grid-template-columns:1fr}
+  .account-table-wrap .account-table th:nth-child(2),.account-table-wrap .account-table td:nth-child(2){display:table-cell}
+}

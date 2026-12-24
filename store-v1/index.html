@@ -311,9 +311,86 @@
   </section>
 
   <!-- ACCOUNT -->
+    <!-- ACCOUNT -->
   <section class="page" id="page-account">
     <div class="page-head" style="padding:34px 0 24px"><div class="container"><div class="breadcrumb"><a href="#catalog" data-page="catalog">Store</a><span>/</span><span>Account / Orders</span></div><h1 class="page-title">Account &amp; orders</h1><p class="page-lead">Manage orders, license keys, invoices and quotes in one place.</p></div></div>
-    <section class="section" style="padding-top:22px"><div class="container"><div class="account-layout"><aside class="account-sidebar"><div class="account-user"><b>Alex Chen</b><span>alex@company.com</span></div><a class="on" href="#account" data-page="account"><svg class="icon"><use href="#i-order"/></svg>Orders</a><a href="#account" data-page="account"><svg class="icon"><use href="#i-key"/></svg>Licenses</a><a href="#account" data-page="account"><svg class="icon"><use href="#i-invoice"/></svg>Invoices</a><a href="#account" data-page="account"><svg class="icon"><use href="#i-file"/></svg>Quotes</a><a href="#account" data-page="account"><svg class="icon"><use href="#i-user"/></svg>Profile</a></aside><div class="account-content"><div class="account-card"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><h3>Recent orders</h3><p class="hint">Orders and digital delivery status.</p></div><a class="btn btn-ghost" href="#catalog" data-page="catalog">Buy another product</a></div><table class="account-table"><thead><tr><th>Order</th><th>Date</th><th>Product</th><th>Status</th><th>Action</th></tr></thead><tbody><tr><td>#GS-2027-04821</td><td>2027/01/03</td><td>GstarCAD 2027 Pro</td><td><span class="account-badge green">Completed</span></td><td><a href="#order" data-page="order">View</a></td></tr><tr><td>#GS-2026-03918</td><td>2026/11/18</td><td>GstarCAD 3D</td><td><span class="account-badge green">Completed</span></td><td><a href="#order" data-page="order">View</a></td></tr><tr><td>#GS-2026-03477</td><td>2026/10/07</td><td>GstarCAD Architecture</td><td><span class="account-badge orange">Quote</span></td><td><a href="#product" data-page="product">View quote</a></td></tr></tbody></table></div><div class="login-card"><div class="login-main"><h3>Sign in / Register</h3><p>Link your guest order to a Gstarsoft ID to manage licenses and invoices.</p><div class="login-actions"><button class="btn btn-ghost">Continue with Google</button><button class="btn btn-ghost">Continue with Microsoft</button></div><div class="login-divider">or use work email</div><div class="login-form"><input placeholder="Work email"><button class="btn btn-primary">Email me a sign-in link</button></div></div><div class="login-side"><h3>Your license, one place.</h3><p>After sign-in, orders, license keys, invoices and PDF quotes are grouped under the same Gstarsoft ID.</p><div class="mini-list"><span><svg class="icon"><use href="#i-check"/></svg>No password required</span><span><svg class="icon"><use href="#i-check"/></svg>Google / Microsoft SSO</span><span><svg class="icon"><use href="#i-check"/></svg>Guest order activation</span></div></div></div></div></div></div></section>
+    <section class="section" style="padding-top:22px"><div class="container"><div class="account-layout">
+      <aside class="account-sidebar">
+        <div class="account-user"><b>Alex Chen</b><span>alex@company.com</span></div>
+        <a class="on" href="#account" data-account-tab="orders"><svg class="icon"><use href="#i-order"/></svg>Orders</a>
+        <a href="#account" data-account-tab="licenses"><svg class="icon"><use href="#i-key"/></svg>Licenses</a>
+        <a href="#account" data-account-tab="invoices"><svg class="icon"><use href="#i-invoice"/></svg>Invoices</a>
+        <a href="#account" data-account-tab="quotes"><svg class="icon"><use href="#i-file"/></svg>Quotes</a>
+        <a href="#account" data-account-tab="profile"><svg class="icon"><use href="#i-user"/></svg>Profile</a>
+      </aside>
+      <div class="account-content">
+
+        <div class="account-panel active" data-account-panel="orders">
+          <div class="account-card">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><h3>Recent orders</h3><p class="hint">Orders and digital delivery status.</p></div><a class="btn btn-ghost" href="#catalog" data-page="catalog">Buy another product</a></div>
+            <table class="account-table"><thead><tr><th>Order</th><th>Date</th><th>Product</th><th>Status</th><th>Action</th></tr></thead><tbody>
+              <tr><td>#GS-2027-04821</td><td>2027/01/03</td><td>GstarCAD 2027 Pro</td><td><span class="account-badge green">Completed</span></td><td><a href="#order" data-page="order">View</a></td></tr>
+              <tr><td>#GS-2026-03918</td><td>2026/11/18</td><td>GstarCAD 3D</td><td><span class="account-badge green">Completed</span></td><td><a href="#order" data-page="order">View</a></td></tr>
+              <tr><td>#GS-2026-03477</td><td>2026/10/07</td><td>GstarCAD Architecture</td><td><span class="account-badge orange">Quote</span></td><td><a href="#product" data-page="product">View quote</a></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+
+        <div class="account-panel" data-account-panel="licenses">
+          <div class="account-card">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><h3>Licenses</h3><p class="hint">License keys, activation status and seat usage.</p></div><a class="btn btn-ghost" href="#catalog" data-page="catalog">Add seats / renew</a></div>
+            <div class="account-table-wrap"><table class="account-table"><thead><tr><th>License key</th><th>Product</th><th>Type</th><th>Seats</th><th>Status</th><th>Action</th></tr></thead><tbody>
+              <tr><td>GS7P-4K2M-9XQ7-A1B2</td><td>GstarCAD 2027 Pro</td><td>Perpetual</td><td>3 / 3 active</td><td><span class="account-badge green">Active</span></td><td><a href="#" data-copy="GS7P-4K2M-9XQ7-A1B2">Copy key</a></td></tr>
+              <tr><td>GS3D-8H5T-2WLD-C4D5</td><td>GstarCAD 3D</td><td>Perpetual</td><td>2 / 2 active</td><td><span class="account-badge green">Active</span></td><td><a href="#" data-copy="GS3D-8H5T-2WLD-C4D5">Copy key</a></td></tr>
+              <tr><td>GSAR-7N3V-6RPL-E6F7</td><td>GstarCAD Architecture</td><td>Subscription</td><td>5 / 5 active</td><td><span class="account-badge green">Active</span></td><td><a href="#" data-copy="GSAR-7N3V-6RPL-E6F7">Copy key</a></td></tr>
+            </tbody></table></div>
+            <p class="hint" style="margin-top:12px">Keys are also available in <a href="#account" data-account-tab="orders" style="color:var(--brand-dark);font-weight:800">your orders</a> and the order confirmation email.</p>
+          </div>
+        </div>
+
+        <div class="account-panel" data-account-panel="invoices">
+          <div class="account-card">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><h3>Invoices</h3><p class="hint">Download invoices and receipts for your orders.</p></div><a class="btn btn-ghost" href="#account" data-account-tab="quotes">Request a quote</a></div>
+            <div class="account-table-wrap"><table class="account-table"><thead><tr><th>Invoice</th><th>Date</th><th>Product</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody>
+              <tr><td>INV-2027-00123</td><td>2027/01/03</td><td>GstarCAD 2027 Pro &times; 3</td><td>$1,767.00</td><td><span class="account-badge green">Paid</span></td><td><a href="#" data-download>Download PDF</a></td></tr>
+              <tr><td>INV-2026-00981</td><td>2026/11/18</td><td>GstarCAD 3D &times; 2</td><td>$1,398.00</td><td><span class="account-badge green">Paid</span></td><td><a href="#" data-download>Download PDF</a></td></tr>
+              <tr><td>INV-2026-00887</td><td>2026/10/07</td><td>GstarCAD Architecture &times; 5</td><td>$5,995.00</td><td><span class="account-badge orange">Pending</span></td><td><a href="#" data-download>Download PDF</a></td></tr>
+            </tbody></table></div>
+            <p class="hint" style="margin-top:12px">VAT and local tax are shown on the invoice based on your billing country.</p>
+          </div>
+        </div>
+
+        <div class="account-panel" data-account-panel="quotes">
+          <div class="account-card">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><h3>Quotes</h3><p class="hint">PDF quotes for procurement — valid for 30 days.</p></div><a class="btn btn-ghost" href="#product" data-page="product">Create a new quote</a></div>
+            <div class="account-table-wrap"><table class="account-table"><thead><tr><th>Quote</th><th>Date</th><th>Product</th><th>Seats</th><th>Valid until</th><th>Status</th><th>Action</th></tr></thead><tbody>
+              <tr><td>QT-2026-00341</td><td>2026/10/07</td><td>GstarCAD Architecture</td><td>5</td><td>2026/11/06</td><td><span class="account-badge orange">Awaiting approval</span></td><td><a href="#" data-download>View / PDF</a></td></tr>
+              <tr><td>QT-2026-00298</td><td>2026/09/15</td><td>GstarCAD 2027 Pro</td><td>10</td><td>2026/10/15</td><td><span class="account-badge green">Accepted</span></td><td><a href="#" data-download>View / PDF</a></td></tr>
+            </tbody></table></div>
+          </div>
+        </div>
+
+        <div class="account-panel" data-account-panel="profile">
+          <div class="account-card">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><h3>Profile</h3><p class="hint">Your Gstarsoft ID, contact details and sign-in methods.</p></div><button class="btn btn-primary" type="button" data-profile-save>Save changes</button></div>
+            <div class="profile-grid">
+              <label class="profile-field">Full name<input value="Alex Chen"></label>
+              <label class="profile-field">Work email<input value="alex@company.com" readonly></label>
+              <label class="profile-field">Company<input value="Northline Architecture"></label>
+              <label class="profile-field">Country / Region<input value="United States"></label>
+              <label class="profile-field">Phone<input value="+1 415 555 0123"></label>
+              <label class="profile-field">Gstarsoft ID<input value="GSID-4821-7730" readonly></label>
+            </div>
+            <h4 class="profile-sub">Sign-in methods</h4>
+            <div class="profile-methods"><span class="account-badge green">Email link</span><span class="account-badge">Google — not connected</span><span class="account-badge">Microsoft — not connected</span></div>
+            <p class="profile-msg" data-profile-msg>Saved. Your profile has been updated.</p>
+          </div>
+        </div>
+
+        <div class="login-card"><div class="login-main"><h3>Sign in / Register</h3><p>Link your guest order to a Gstarsoft ID to manage licenses and invoices.</p><div class="login-actions"><button class="btn btn-ghost">Continue with Google</button><button class="btn btn-ghost">Continue with Microsoft</button></div><div class="login-divider">or use work email</div><div class="login-form"><input placeholder="Work email"><button class="btn btn-primary">Email me a sign-in link</button></div></div><div class="login-side"><h3>Your license, one place.</h3><p>After sign-in, orders, license keys, invoices and PDF quotes are grouped under the same Gstarsoft ID.</p><div class="mini-list"><span><svg class="icon"><use href="#i-check"/></svg>No password required</span><span><svg class="icon"><use href="#i-check"/></svg>Google / Microsoft SSO</span><span><svg class="icon"><use href="#i-check"/></svg>Guest order activation</span></div></div></div>
+
+      </div>
+    </div></div></section>
   </section>
 </main>
 
