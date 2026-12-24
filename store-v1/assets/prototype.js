@@ -24,6 +24,10 @@
       e.preventDefault();
       var targetPage = el.getAttribute("data-page");
       showPage(targetPage);
+      var accountOpen = el.getAttribute("data-account-open");
+      if(accountOpen){
+        window.dispatchEvent(new CustomEvent("account:open", { detail: accountOpen }));
+      }
       var scrollTarget = el.getAttribute("data-scroll");
       if(scrollTarget){
         setTimeout(function(){
@@ -350,6 +354,9 @@
       event.preventDefault();
       showTab(t.getAttribute("data-account-tab"));
     });
+  });
+  window.addEventListener("account:open", function(event){
+    showTab(event.detail);
   });
   Array.prototype.slice.call(document.querySelectorAll("[data-copy]")).forEach(function(btn){
     btn.addEventListener("click", function(event){
