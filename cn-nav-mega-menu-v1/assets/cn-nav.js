@@ -5,6 +5,10 @@
   var panels = Array.prototype.slice.call(document.querySelectorAll("[data-menu-panel]"));
   var mobileToggle = document.getElementById("mobileToggle");
   var mobileMount = document.getElementById("mobileMenuMount");
+  var langButton = document.getElementById("langButton");
+  var langPopover = document.getElementById("langPopover");
+  var langLabel = document.getElementById("langLabel");
+  var langOptions = Array.prototype.slice.call(document.querySelectorAll(".lang-option"));
   var toast = document.getElementById("toast");
   var menuTimer = null;
   var toastTimer = null;
@@ -33,6 +37,12 @@
     openedByPointer = false;
   }
 
+  function closeLang(){
+    if(!langPopover || !langButton) return;
+    langPopover.hidden = true;
+    langButton.setAttribute("aria-expanded", "false");
+  }
+
   function openMega(name){
     var panel = document.querySelector('[data-menu-panel="' + name + '"]');
     var trigger = document.querySelector('[data-menu="' + name + '"]');
@@ -41,6 +51,7 @@
     triggers.forEach(function(item){ item.setAttribute("aria-expanded", item === trigger ? "true" : "false"); });
     megaHost.classList.add("open");
     megaHost.setAttribute("aria-hidden", "false");
+    closeLang();
   }
 
   function closeDrawer(){
@@ -62,6 +73,7 @@
       if(use) use.setAttribute("href", "#i-close");
     }
     closeMega();
+    closeLang();
   }
 
   function buildMobileMenu(){
@@ -142,7 +154,32 @@
     });
   }
 
+  if(langButton && langPopover){
+    langButton.addEventListener("click", function(event){
+      event.stopPropagation();
+      var willOpen = langPopover.hidden;
+      closeMega();
+      langPopover.hidden = !willOpen;
+      langButton.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
+    langOptions.forEach(function(option){
+      option.addEventListener("click", function(){
+        var language = option.getAttribute("data-lang") || "";
+        langOptions.forEach(function(item){
+          var active = item === option;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        if(langLabel) langLabel.textContent = language;
+        closeLang();
+        showToast("原型演示：已切换为 " + language + "（页面翻译将在正式站点接入）");
+      });
+    });
+  }
+
   document.addEventListener("click", function(event){
+    if(langPopover && !langPopover.hidden && !event.target.closest(".lang-wrap")) closeLang();
+
     var link = event.target.closest("[data-link]");
     if(link){
       event.preventDefault();
@@ -187,6 +224,7 @@
     if(event.key === "Escape"){
       closeMega();
       closeDrawer();
+      closeLang();
     }
   });
 

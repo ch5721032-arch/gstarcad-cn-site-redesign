@@ -38,6 +38,7 @@
   <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="m8.5 12-2 9 5.5-3 5.5 3-2-9"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-language" viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c.7 2.2 2.1 4 4.2 5.2M11 5c-.8 2.1-2 3.7-3.8 5"/><path d="m14 20 3.2-8 3.2 8M15.2 17.3h4"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
 </svg>
 
@@ -88,6 +89,22 @@
       <button class="header-search-btn" type="button" aria-label="站内搜索" data-demo-action="站内搜索">
         <svg class="icon"><use href="#i-search"/></svg>
       </button>
+      <div class="lang-wrap" id="langWrap">
+        <button class="lang-btn" id="langButton" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="langPopover" aria-label="切换语言">
+          <svg class="icon"><use href="#i-language"/></svg>
+          <span class="lang-label" id="langLabel">简体中文</span>
+          <svg class="icon chev"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="lang-popover" id="langPopover" role="listbox" aria-label="选择语言" hidden>
+          <button class="lang-option active" type="button" role="option" aria-selected="true" data-lang="简体中文"><span>简体中文</span><span class="lang-check">✓</span></button>
+          <button class="lang-option" type="button" role="option" aria-selected="false" data-lang="English"><span>English</span><span class="lang-check">✓</span></button>
+          <button class="lang-option" type="button" role="option" aria-selected="false" data-lang="Français"><span>Français</span><span class="lang-check">✓</span></button>
+          <button class="lang-option" type="button" role="option" aria-selected="false" data-lang="Español"><span>Español</span><span class="lang-check">✓</span></button>
+          <button class="lang-option" type="button" role="option" aria-selected="false" data-lang="Português"><span>Português</span><span class="lang-check">✓</span></button>
+          <button class="lang-option" type="button" role="option" aria-selected="false" data-lang="한국어"><span>한국어</span><span class="lang-check">✓</span></button>
+          <button class="lang-option" type="button" role="option" aria-selected="false" data-lang="Tiếng Việt"><span>Tiếng Việt</span><span class="lang-check">✓</span></button>
+        </div>
+      </div>
       <button class="login-btn" type="button" data-demo-action="登录">登录</button>
       <button class="download-btn" type="button" data-demo-action="下载中心">
         <svg class="icon icon-sm"><use href="#i-download"/></svg>下载中心
