@@ -240,6 +240,69 @@
     updateQuantity();
   });
 
+  var accountTabs = Array.prototype.slice.call(document.querySelectorAll("[data-account-tab]"));
+  var accountPanels = Array.prototype.slice.call(document.querySelectorAll("[data-account-panel]"));
+
+  function activateAccountTab(name){
+    accountTabs.forEach(function(button){
+      var active = button.getAttribute("data-account-tab") === name;
+      button.classList.toggle("on", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    accountPanels.forEach(function(panel){
+      panel.hidden = panel.getAttribute("data-account-panel") !== name;
+    });
+  }
+
+  accountTabs.forEach(function(button){
+    button.addEventListener("click", function(){
+      activateAccountTab(button.getAttribute("data-account-tab"));
+    });
+  });
+  if(accountTabs.length){
+    var activeAccountTab = accountTabs.find(function(button){ return button.classList.contains("on"); }) || accountTabs[0];
+    activateAccountTab(activeAccountTab.getAttribute("data-account-tab"));
+  }
+
+  var storeToast = document.getElementById("storeToast");
+  var storeToastTimer = null;
+
+  function showStoreToast(message){
+    if(!storeToast) return;
+    storeToast.textContent = message;
+    storeToast.classList.add("show");
+    window.clearTimeout(storeToastTimer);
+    storeToastTimer = window.setTimeout(function(){
+      storeToast.classList.remove("show");
+    }, 2400);
+  }
+
+  document.addEventListener("click", function(e){
+    var toastAction = e.target.closest("[data-toast-message]");
+    if(!toastAction) return;
+    e.preventDefault();
+    showStoreToast(toastAction.getAttribute("data-toast-message") || "");
+  });
+
+  var profileForm = document.getElementById("profileForm");
+  if(profileForm){
+    profileForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      var nameInput = document.getElementById("profileName");
+      var emailInput = document.getElementById("profileEmail");
+      var sidebarName = document.querySelector(".account-user b");
+      var sidebarEmail = document.querySelector(".account-user span");
+      if(sidebarName && nameInput && nameInput.value.trim()) sidebarName.textContent = nameInput.value.trim();
+      if(sidebarEmail && emailInput && emailInput.value.trim()) sidebarEmail.textContent = emailInput.value.trim();
+      var feedback = document.getElementById("profileFeedback");
+      if(feedback){
+        feedback.classList.add("show");
+        window.setTimeout(function(){ feedback.classList.remove("show"); }, 2600);
+      }
+      showStoreToast("Profile saved (prototype)");
+    });
+  }
+
   var initial = location.hash ? location.hash.replace("#","") : "home";
   showPage(initial, false);
 

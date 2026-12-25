@@ -316,7 +316,7 @@
       <div class="container">
         <div class="breadcrumb"><a href="#catalog" data-page="catalog">Store</a><span>/</span><span>Account / Orders</span></div>
         <h1 class="page-title">Account &amp; orders</h1>
-        <p class="page-lead">Manage orders, license keys and invoices in one place.</p>
+        <p class="page-lead">Manage orders, licenses, invoices and profile details in one place.</p>
       </div>
     </div>
     <section class="section" style="padding-top:22px">
@@ -324,24 +324,69 @@
         <div class="account-layout">
           <aside class="account-sidebar">
             <div class="account-user"><b>Alex Chen</b><span>alex@company.com</span></div>
-            <a class="on" href="#account" data-page="account"><svg class="icon"><use href="#i-order"/></svg>Orders</a>
-            <a href="#account" data-page="account"><svg class="icon"><use href="#i-key"/></svg>Licenses</a>
-            <a href="#account" data-page="account"><svg class="icon"><use href="#i-invoice"/></svg>Invoices</a>
-            <a href="#account" data-page="account"><svg class="icon"><use href="#i-user"/></svg>Profile</a>
+            <button class="account-tab on" type="button" data-account-tab="orders" aria-pressed="true"><svg class="icon"><use href="#i-order"/></svg>Orders</button>
+            <button class="account-tab" type="button" data-account-tab="licenses" aria-pressed="false"><svg class="icon"><use href="#i-key"/></svg>Licenses</button>
+            <button class="account-tab" type="button" data-account-tab="invoices" aria-pressed="false"><svg class="icon"><use href="#i-invoice"/></svg>Invoices</button>
+            <button class="account-tab" type="button" data-account-tab="profile" aria-pressed="false"><svg class="icon"><use href="#i-user"/></svg>Profile</button>
           </aside>
           <div class="account-content">
-            <div class="account-card">
-              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap">
-                <div><h3>Recent orders</h3><p class="hint">Orders and digital delivery status.</p></div>
-                <a class="btn btn-ghost" href="#catalog" data-page="catalog">Buy another product</a>
+            <div class="account-panel" id="account-orders" data-account-panel="orders">
+              <div class="account-card">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap">
+                  <div><h3>Recent orders</h3><p class="hint">Orders and digital delivery status.</p></div>
+                  <a class="btn btn-ghost" href="#catalog" data-page="catalog">Buy another product</a>
+                </div>
+                <table class="account-table">
+                  <thead><tr><th>Order</th><th>Date</th><th>Product</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody>
+                    <tr><td>#GS-2027-04821</td><td>2027/01/03</td><td>GstarCAD 2027 Pro</td><td><span class="account-badge green">Completed</span></td><td><a href="#order" data-page="order">View</a></td></tr>
+                    <tr><td>#GS-2026-03918</td><td>2026/11/18</td><td>GstarCAD 3D</td><td><span class="account-badge green">Completed</span></td><td><a href="#order" data-page="order">View</a></td></tr>
+                  </tbody>
+                </table>
               </div>
-              <table class="account-table">
-                <thead><tr><th>Order</th><th>Date</th><th>Product</th><th>Status</th><th>Action</th></tr></thead>
-                <tbody>
-                  <tr><td>#GS-2027-04821</td><td>2027/01/03</td><td>GstarCAD 2027 Pro</td><td><span class="account-badge green">Completed</span></td><td><a href="#order" data-page="order">View</a></td></tr>
-                  <tr><td>#GS-2026-03918</td><td>2026/11/18</td><td>GstarCAD 3D</td><td><span class="account-badge green">Completed</span></td><td><a href="#order" data-page="order">View</a></td></tr>
-                </tbody>
-              </table>
+            </div>
+
+            <div class="account-panel" id="account-licenses" data-account-panel="licenses" hidden>
+              <div class="account-card">
+                <div><h3>Licenses</h3><p class="hint">License keys delivered to your Gstarsoft ID.</p></div>
+                <table class="account-table">
+                  <thead><tr><th>License key</th><th>Product</th><th>Edition</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="license-key">GS27-9F4K-72LM-4821</span></td><td>GstarCAD 2027</td><td>Professional · Perpetual</td><td><span class="account-badge green">Active</span></td><td><button class="table-action" type="button" data-toast-message="License key copied (prototype)">Copy key</button></td></tr>
+                    <tr><td><span class="license-key">3D-7Q2M-81HX-3918</span></td><td>GstarCAD 3D</td><td>Standard · Perpetual</td><td><span class="account-badge green">Active</span></td><td><button class="table-action" type="button" data-toast-message="License key copied (prototype)">Copy key</button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="account-panel" id="account-invoices" data-account-panel="invoices" hidden>
+              <div class="account-card">
+                <div><h3>Invoices</h3><p class="hint">Download invoices for completed orders.</p></div>
+                <table class="account-table">
+                  <thead><tr><th>Invoice</th><th>Date</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody>
+                    <tr><td>INV-2027-00123</td><td>2027/01/03</td><td>$898.00</td><td><span class="account-badge green">Paid</span></td><td><button class="table-action" type="button" data-toast-message="Invoice PDF download started (prototype)">Download PDF</button></td></tr>
+                    <tr><td>INV-2026-00918</td><td>2026/11/18</td><td>$899.00</td><td><span class="account-badge green">Paid</span></td><td><button class="table-action" type="button" data-toast-message="Invoice PDF download started (prototype)">Download PDF</button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="account-panel" id="account-profile" data-account-panel="profile" hidden>
+              <div class="account-card">
+                <div><h3>Profile</h3><p class="hint">Manage the contact and billing details linked to your orders.</p></div>
+                <form class="checkout-form profile-form" id="profileForm">
+                  <div class="field"><label for="profileName">Full name</label><input id="profileName" type="text" value="Alex Chen"></div>
+                  <div class="field"><label for="profileEmail">Work email</label><input id="profileEmail" type="email" value="alex@company.com"></div>
+                  <div class="field"><label for="profileCompany">Company</label><input id="profileCompany" type="text" value="Gstarsoft Customer"></div>
+                  <div class="field"><label for="profileCountry">Country</label><select id="profileCountry"><option selected>United States</option><option>Germany</option><option>Brazil</option></select></div>
+                  <div class="field full"><label for="profileTax">VAT / Tax ID</label><input id="profileTax" type="text" placeholder="Optional"></div>
+                  <div class="profile-actions">
+                    <button class="btn btn-primary" type="submit">Save changes</button>
+                    <span class="profile-feedback" id="profileFeedback">Profile updated (prototype).</span>
+                  </div>
+                </form>
+              </div>
             </div>
           </div>
         </div>
@@ -356,6 +401,7 @@
     <div class="store-footer-bottom"><span>© 2027 Gstarsoft. Sample content for prototype review.</span><nav><a href="#">Terms</a><a href="#">Cookies</a><a href="#">Sitemap</a></nav></div>
   </div>
 </footer>
+<div class="store-toast" id="storeToast" role="status" aria-live="polite"></div>
 <script src="assets/prototype.js"></script>
 </body>
 </html>
