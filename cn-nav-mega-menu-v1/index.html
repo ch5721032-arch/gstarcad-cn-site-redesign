@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浩辰软件中文官网｜导航栏下拉原型</title>
+<meta name="description" content="浩辰软件中文官网导航栏下拉交互原型，依据《中文导航栏下拉-V2》整理。">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/cn-nav.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 4.8L18.5 9.5l-4.7 1.7L12 16l-1.8-4.8-4.7-1.7 4.7-1.7z"/><path d="m19 15 .8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1L12 2z"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 21h20M4 21V9l6 4V9l6 4V9l4 3v9"/><path d="M8 17h.01M12 17h.01M16 17h.01"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></symbol>
+  <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M8.5 14.5a6 6 0 1 1 7 0c-.8.7-1.5 1.5-1.5 2.5h-4c0-1-.7-1.8-1.5-2.5z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="m8.5 12-2 9 5.5-3 5.5 3-2-9"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+</svg>
+
+<div class="proto-bar">
+  <div class="proto-inner">
+    <span class="proto-label">PROTOTYPE · 中文官网导航栏下拉</span>
+    <span class="proto-note">内容依据《中文导航栏下拉-V2》整理，交互方式参考英文官网 V3</span>
+    <span class="proto-tag">桌面悬停 / 移动端抽屉</span>
+  </div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#" data-demo-action="浩辰软件首页" aria-label="浩辰软件首页">
+      <span class="brand-mark">G</span>
+      <span class="brand-copy"><strong>浩辰软件</strong><span>GSTARSOFT</span></span>
+    </a>
+
+    <nav class="primary-nav" id="primaryNav" aria-label="中文官网主导航">
+      <div class="nav-item">
+        <button class="nav-trigger" type="button" data-menu="products" aria-expanded="false" aria-controls="panel-products">
+          产品与下载 <svg class="icon chev"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-trigger" type="button" data-menu="industries" aria-expanded="false" aria-controls="panel-industries">
+          行业与客户 <svg class="icon chev"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-trigger" type="button" data-menu="partners" aria-expanded="false" aria-controls="panel-partners">
+          合作伙伴 <svg class="icon chev"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-trigger" type="button" data-menu="support" aria-expanded="false" aria-controls="panel-support">
+          支持 <svg class="icon chev"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-trigger" type="button" data-menu="about" aria-expanded="false" aria-controls="panel-about">
+          关于 <svg class="icon chev"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="header-actions">
+      <button class="header-search-btn" type="button" aria-label="站内搜索" data-demo-action="站内搜索">
+        <svg class="icon"><use href="#i-search"/></svg>
+      </button>
+      <button class="login-btn" type="button" data-demo-action="登录">登录</button>
+      <button class="download-btn" type="button" data-demo-action="下载中心">
+        <svg class="icon icon-sm"><use href="#i-download"/></svg>下载中心
+      </button>
+      <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mega-host" id="megaHost" aria-hidden="true">
+    <section class="mega-panel" id="panel-products" data-menu-panel="products" aria-label="产品与下载下拉菜单">
+      <div class="products-panel">
+        <div class="ai-band" aria-label="AI 产品">
+          <button class="ai-tile" type="button" data-link="浩辰AI助手">
+            <span class="ai-tile-icon"><svg class="icon"><use href="#i-spark"/></svg></span>
+            <span class="ai-tile-label">浩辰AI助手</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="ai-tile" type="button" data-link="浩辰AI识图">
+            <span class="ai-tile-icon"><svg class="icon"><use href="#i-image"/></svg></span>
+            <span class="ai-tile-label">浩辰AI识图</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="ai-tile" type="button" data-link="GstarRender AI渲染">
+            <span class="ai-tile-icon"><svg class="icon"><use href="#i-star"/></svg></span>
+            <span class="ai-tile-label">GstarRender AI渲染</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+        </div>
+
+        <div class="products-main">
+          <div class="product-groups">
+            <div class="menu-group">
+              <h3 class="group-title">2D/3D/BIM</h3>
+              <div class="menu-list">
+                <button class="menu-link" type="button" data-link="浩辰CAD"><span>浩辰CAD</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰3D"><span>浩辰3D</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="GstarBIM"><span>GstarBIM</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰CAD Cloud"><span>浩辰CAD Cloud</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰3D Cloud"><span>浩辰3D Cloud</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+              </div>
+            </div>
+            <div class="menu-group">
+              <h3 class="group-title">轻量化·协同</h3>
+              <div class="menu-list">
+                <button class="menu-link" type="button" data-link="浩辰CAD 365"><span>浩辰CAD 365</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰CAD看图王"><span>浩辰CAD看图王</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰CAD看图王 手机版"><span>浩辰CAD看图王 手机版</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰CAD看图王 电脑版"><span>浩辰CAD看图王 电脑版</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰CAD看图王 网页版"><span>浩辰CAD看图王 网页版</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰CAD测绘 PAD版"><span>浩辰CAD测绘 PAD版</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰CAD看图王 企业SDK"><span>浩辰CAD看图王 企业SDK</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+              </div>
+            </div>
+            <div class="menu-group">
+              <h3 class="group-title">行业产品</h3>
+              <div class="menu-list">
+                <button class="menu-link" type="button" data-link="浩辰CAD建筑"><span>浩辰CAD建筑</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰CAD暖通"><span>浩辰CAD暖通</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰CAD电力"><span>浩辰CAD电力</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰CAD给排水"><span>浩辰CAD给排水</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰CAD电气"><span>浩辰CAD电气</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰云建筑"><span>浩辰云建筑</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰CAD机械"><span>浩辰CAD机械</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰CAD母线槽"><span>浩辰CAD母线槽</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+              </div>
+            </div>
+            <div class="menu-group">
+              <h3 class="group-title">教育</h3>
+              <div class="menu-list">
+                <button class="menu-link" type="button" data-link="浩辰CAD图学教学平台"><span>浩辰CAD图学教学平台</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰CAD 365教育版"><span>浩辰CAD 365教育版</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰CAD 看图王教育版"><span>浩辰CAD 看图王教育版</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="GstarBIM 教育版"><span>GstarBIM 教育版</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰CAD建筑教育版"><span>浩辰CAD建筑教育版</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰CAD电气教育版"><span>浩辰CAD电气教育版</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰CAD机械教育版"><span>浩辰CAD机械教育版</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+                <button class="menu-link" type="button" data-link="浩辰3D Cloud教育版"><span>浩辰3D Cloud教育版</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="solutions-aside" aria-label="推荐方案">
+            <div class="solutions-art" aria-hidden="true">
+              <svg viewBox="0 0 190 70" fill="none">
+                <g stroke="rgba(127,212,245,.55)" stroke-width="1.2"><path d="M20 18h66v38H20zM86 18h34v20H86zM120 18h50v38h-50zM20 56h66V44H20zM86 38h34v18H86z"/></g>
+                <path d="M20 18h66v38H20zM86 38h34v18H86z" stroke="#F26522" stroke-width="1.6"/>
+                <path d="M143 28h18M143 38h18M143 48h12" stroke="rgba(127,212,245,.55)" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <button class="solution-link" type="button" data-link="政企CAD国产解决方案"><span>政企CAD国产解决方案</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="solution-link" type="button" data-link="信创行业CAD解决方案"><span>信创行业CAD解决方案</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="solution-link" type="button" data-link="政企CAD正版化解决方案"><span>政企CAD正版化解决方案</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+            <button class="solution-link" type="button" data-link="AEC全流程CAD-BIM解决方案"><span>AEC全流程CAD-BIM解决方案</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          </aside>
+        </div>
+
+        <div class="products-foot">
+          <button class="all-products-btn" type="button" data-link="全部产品→">全部产品<span class="arrow-glyph">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="mega-panel" id="panel-industries" data-menu-panel="industries" aria-label="行业与客户下拉菜单">
+      <div class="flat-panel">
+        <h3 class="panel-title">行业与客户</h3>
+        <div class="link-card-grid two-col">
+          <button class="link-card" type="button" data-link="工程建设行业案例">
+            <span class="link-card-icon"><svg class="icon"><use href="#i-building"/></svg></span>
+            <span class="label">工程建设行业案例</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="link-card" type="button" data-link="制造行业案例">
+            <span class="link-card-icon"><svg class="icon"><use href="#i-factory"/></svg></span>
+            <span class="label">制造行业案例</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="mega-panel" id="panel-partners" data-menu-panel="partners" aria-label="合作伙伴下拉菜单">
+      <div class="flat-panel">
+        <h3 class="panel-title">合作伙伴</h3>
+        <div class="link-card-grid five-col">
+          <button class="link-card" type="button" data-link="二次开发应用软件">
+            <span class="link-card-icon"><svg class="icon"><use href="#i-grid"/></svg></span>
+            <span class="label">二次开发应用软件</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="link-card" type="button" data-link="信创生态伙伴">
+            <span class="link-card-icon"><svg class="icon"><use href="#i-cpu"/></svg></span>
+            <span class="label">信创生态伙伴</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="link-card" type="button" data-link="二次开发生态">
+            <span class="link-card-icon"><svg class="icon"><use href="#i-code"/></svg></span>
+            <span class="label">二次开发生态</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="link-card" type="button" data-link="开发者工具">
+            <span class="link-card-icon"><svg class="icon"><use href="#i-terminal"/></svg></span>
+            <span class="label">开发者工具</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="link-card" type="button" data-link="渠道伙伴招募">
+            <span class="link-card-icon"><svg class="icon"><use href="#i-users"/></svg></span>
+            <span class="label">渠道伙伴招募</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="mega-panel" id="panel-support" data-menu-panel="support" aria-label="支持下拉菜单">
+      <div class="flat-panel">
+        <h3 class="panel-title">支持</h3>
+        <div class="link-card-grid five-col">
+          <button class="link-card" type="button" data-link="安装注册文档">
+            <span class="link-card-icon"><svg class="icon"><use href="#i-file"/></svg></span>
+            <span class="label">安装注册文档</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="link-card" type="button" data-link="学习帮助文档">
+            <span class="link-card-icon"><svg class="icon"><use href="#i-book"/></svg></span>
+            <span class="label">学习帮助文档</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="link-card" type="button" data-link="产品视频教程">
+            <span class="link-card-icon"><svg class="icon"><use href="#i-play"/></svg></span>
+            <span class="label">产品视频教程</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="link-card" type="button" data-link="经验技巧资讯">
+            <span class="link-card-icon"><svg class="icon"><use href="#i-lightbulb"/></svg></span>
+            <span class="label">经验技巧资讯</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="link-card" type="button" data-link="浩辰问答社区">
+            <span class="link-card-icon"><svg class="icon"><use href="#i-chat"/></svg></span>
+            <span class="label">浩辰问答社区</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="mega-panel" id="panel-about" data-menu-panel="about" aria-label="关于下拉菜单">
+      <div class="flat-panel">
+        <h3 class="panel-title">关于</h3>
+        <div class="link-card-grid four-col">
+          <button class="link-card" type="button" data-link="新闻资讯">
+            <span class="link-card-icon"><svg class="icon"><use href="#i-news"/></svg></span>
+            <span class="label">新闻资讯</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="link-card" type="button" data-link="投资者关系">
+            <span class="link-card-icon"><svg class="icon"><use href="#i-chart"/></svg></span>
+            <span class="label">投资者关系</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="link-card" type="button" data-link="关于我们">
+            <span class="link-card-icon"><svg class="icon"><use href="#i-info"/></svg></span>
+            <span class="label">关于我们</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="link-card" type="button" data-link="发展历程">
+            <span class="link-card-icon"><svg class="icon"><use href="#i-history"/></svg></span>
+            <span class="label">发展历程</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="link-card" type="button" data-link="荣誉资质">
+            <span class="link-card-icon"><svg class="icon"><use href="#i-award"/></svg></span>
+            <span class="label">荣誉资质</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="link-card" type="button" data-link="联系我们">
+            <span class="link-card-icon"><svg class="icon"><use href="#i-mail"/></svg></span>
+            <span class="label">联系我们</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="link-card" type="button" data-link="加入我们">
+            <span class="link-card-icon"><svg class="icon"><use href="#i-users"/></svg></span>
+            <span class="label">加入我们</span>
+            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</header>
+
+<aside class="mobile-drawer" id="mobileDrawer" aria-label="移动端导航">
+  <div class="mobile-drawer-inner">
+    <div id="mobileMenuMount"></div>
+    <div class="mobile-actions">
+      <button class="mobile-action-btn" type="button" data-demo-action="登录">登录</button>
+      <button class="mobile-action-btn primary" type="button" data-demo-action="下载中心">下载中心</button>
+    </div>
+  </div>
+</aside>
+
+<main>
+  <section class="demo-hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-kicker"><i></i>浩辰软件 · 中文官网</div>
+        <h1>国产工业软件<span>覆盖 CAD、BIM 与行业设计场景</span></h1>
+        <p>面向工程建设与制造领域，提供 2D/3D CAD、BIM、轻量化协同、行业产品与教育解决方案。</p>
+        <div class="hero-actions">
+          <button class="hero-btn primary" type="button" data-open-menu="products">
+            <svg class="icon icon-sm"><use href="#i-layers"/></svg>查看产品与下载
+          </button>
+          <button class="hero-btn secondary" type="button" data-demo-action="下载中心">
+            <svg class="icon icon-sm"><use href="#i-download"/></svg>下载中心
+          </button>
+        </div>
+        <div class="hero-category-row"><span>2D/3D/BIM</span><span>轻量化·协同</span><span>行业产品</span><span>教育</span></div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="cad-window">
+          <div class="cad-titlebar">
+            <span class="cad-dots"><i></i><i></i><i></i></span>
+            <span class="cad-file">工程设计_2027.dwg</span>
+            <span>DWG · 1:100</span>
+          </div>
+          <div class="cad-body">
+            <div class="cad-canvas">
+              <div class="cad-toolbar"><span>L</span><span>⌁</span><span>▱</span><span>⌖</span><span>◫</span></div>
+              <div class="cad-plan">
+                <svg viewBox="0 0 620 390" fill="none">
+                  <g stroke="rgba(145,183,226,.62)" stroke-width="1.35">
+                    <path d="M58 58h202v142H58z"/><path d="M260 58h126v80H260z"/><path d="M386 58h176v142H386z"/>
+                    <path d="M58 200h202v142H58z"/><path d="M260 138h126v204H260z"/><path d="M386 200h176v142H386z"/>
+                    <path d="M112 58V34M112 200H76M468 58V34M468 342h48"/>
+                    <circle cx="323" cy="254" r="32"/><path d="M291 254h-24M355 254h24M323 222v-24M323 286v24"/>
+                    <path d="M84 264h46M144 264h50M84 264v44M144 264v44"/>
+                    <path d="m437 270 48-34 48 34-48 34z"/><path d="M437 270v43l48 34 48-34v-43"/>
+                  </g>
+                  <g stroke="#f26522" stroke-width="1.8"><path d="M58 58h202v142H58z"/><path d="M260 138h126v204H260z"/></g>
+                  <g fill="#7fd4f5"><rect x="53" y="53" width="8" height="8"/><rect x="255" y="53" width="8" height="8"/><rect x="53" y="195" width="8" height="8"/><rect x="255" y="195" width="8" height="8"/><rect x="255" y="337" width="8" height="8"/><rect x="381" y="337" width="8" height="8"/></g>
+                  <g fill="#1553d6" fill-opacity=".17" stroke="#7fd4f5"><rect x="82" y="82" width="78" height="45"/><rect x="166" y="82" width="68" height="45"/><rect x="283" y="166" width="78" height="52"/></g>
+                  <g stroke="rgba(127,212,245,.48)" stroke-width=".8" stroke-dasharray="4 4"><path d="M58 316 260 342M386 316l176-42M323 254l110 88"/></g>
+                </svg>
+              </div>
+              <div class="cad-command"><b>Command:</b> 浩辰CAD · 支持 DWG / DXF / DWT / DWS</div>
+            </div>
+            <aside class="cad-sidebar">
+              <h4>LAYERS / 图层</h4>
+              <div class="layer-row"><i></i>WALL 墙体</div>
+              <div class="layer-row"><i class="warm"></i>DIM 标注</div>
+              <div class="layer-row"><i class="green"></i>TEXT 文字</div>
+              <h4>PROPERTIES / 特性</h4>
+              <div class="layer-row">颜色　BYLAYER</div>
+              <div class="layer-row">线型　CONTINUOUS</div>
+              <div class="layer-row">比例　1:100</div>
+            </aside>
+          </div>
+          <div class="cad-float one"><svg class="icon"><use href="#i-spark"/></svg><span><b>AI 设计辅助</b><span>自然语言交互</span></span></div>
+          <div class="cad-float two"><svg class="icon"><use href="#i-layers"/></svg><span><b>轻量化协同</b><span>多端图纸查看</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/cn-nav.js"></script>
+</body>
+</html>
