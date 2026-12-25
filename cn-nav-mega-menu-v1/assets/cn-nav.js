@@ -171,6 +171,10 @@
           item.setAttribute("aria-selected", active ? "true" : "false");
         });
         if(langLabel) langLabel.textContent = language;
+        if(langButton){
+          langButton.setAttribute("aria-label", "切换语言：" + language);
+          langButton.setAttribute("title", "切换语言：" + language);
+        }
         closeLang();
         showToast("原型演示：已切换为 " + language + "（页面翻译将在正式站点接入）");
       });
