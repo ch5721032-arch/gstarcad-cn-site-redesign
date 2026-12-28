@@ -186,6 +186,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offse
 .all-products-btn:hover .arrow-glyph{transform:translateX(3px)}
 
 .flat-panel{padding:20px}
+.panel-placeholder{margin:2px 0 4px;font-size:12px;line-height:1.6;color:#8a99ad}
 .panel-title{margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line);color:var(--blue-dark);font-size:13px;font-weight:850}
 .link-card-grid{display:grid;gap:10px}
 .link-card-grid.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
