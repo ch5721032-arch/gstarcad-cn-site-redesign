@@ -75,26 +75,31 @@
   var cartSummaryLines = Array.prototype.slice.call(document.querySelectorAll("#page-cart .summary-line"));
   var cartSubtotal = cartSummaryLines[0] ? cartSummaryLines[0].querySelector("span:last-child") : null;
   var cartTotal = document.querySelector("#page-cart .summary-line.total span:last-child");
-  var activeCart = {productName: "GstarCAD 2027", edition: "Professional", license: "Perpetual", unitPrice: 699, quantity: 1};
+  var activeCart = {productName: "GstarCAD 2027", edition: "Professional", license: "Perpetual", unitPrice: 699, quantity: 1, isUpgrade: false};
 
   function renderCart(){
+    var isUpgrade = !!activeCart.isUpgrade;
     var lineTotal = activeCart.unitPrice * activeCart.quantity;
     var license = activeCart.license || "Perpetual";
-    var maintenance = license === "Perpetual" ? 199 : 0;
+    var maintenance = isUpgrade ? 0 : (license === "Perpetual" ? 199 : 0);
     var licenseDetail = license === "Perpetual" ? "1 year maintenance" : license === "Subscription" ? "12 month subscription" : "upgrade license";
-    var cartItemName = activeCart.productName + (activeCart.edition ? " · " + activeCart.edition : "") + (license ? " · " + license : "");
-    if(cartCount) cartCount.textContent = String(activeCart.quantity);
-    if(cartHint) cartHint.textContent = activeCart.quantity + (activeCart.quantity === 1 ? " license" : " licenses") + " · digital delivery";
+    var cartItemName = isUpgrade
+      ? activeCart.productName + " · " + activeCart.upgradeFrom + " → " + activeCart.upgradeTo + " Upgrade"
+      : activeCart.productName + (activeCart.edition ? " · " + activeCart.edition : "") + (license ? " · " + license : "");
+    if(cartCount) cartCount.textContent = isUpgrade ? "1" : String(activeCart.quantity);
+    if(cartHint) cartHint.textContent = isUpgrade ? "1 upgrade · digital delivery" : activeCart.quantity + (activeCart.quantity === 1 ? " license" : " licenses") + " · digital delivery";
     if(cartProductName) cartProductName.textContent = cartItemName;
-    if(cartProductMeta) cartProductMeta.textContent = license + " · " + activeCart.quantity + (activeCart.quantity === 1 ? " seat" : " seats") + " · " + licenseDetail;
+    if(cartProductMeta) cartProductMeta.textContent = isUpgrade
+      ? "Edition upgrade · " + activeCart.upgradeFrom + " → " + activeCart.upgradeTo
+      : license + " · " + activeCart.quantity + (activeCart.quantity === 1 ? " seat" : " seats") + " · " + licenseDetail;
     if(cartQtyValue) cartQtyValue.textContent = String(activeCart.quantity);
     if(cartLinePrice) cartLinePrice.textContent = formatPrice(lineTotal);
     if(cartSubtotal) cartSubtotal.textContent = lineTotal.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
     if(cartTotal) cartTotal.textContent = (lineTotal + maintenance).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
     if(cartMaintenanceLine) cartMaintenanceLine.style.display = maintenance ? "" : "none";
     if(cartSummaryLines[1]) cartSummaryLines[1].style.display = maintenance ? "" : "none";
-    if(cartQtyButtons[0]) cartQtyButtons[0].disabled = activeCart.quantity <= 1;
-    if(cartQtyButtons[1]) cartQtyButtons[1].disabled = activeCart.quantity >= 99;
+    if(cartQtyButtons[0]) cartQtyButtons[0].disabled = isUpgrade || activeCart.quantity <= 1;
+    if(cartQtyButtons[1]) cartQtyButtons[1].disabled = isUpgrade || activeCart.quantity >= 99;
   }
 
   if(cartQtyButtons[0]){
@@ -234,6 +239,10 @@
         activeCart.license = currentLicenseLabel();
         activeCart.unitPrice = selectedUnitPrice();
         activeCart.quantity = quantity;
+        activeCart.isUpgrade = false;
+        activeCart.upgradeFrom = "";
+        activeCart.upgradeTo = "";
+        activeCart.upgradeOrder = "";
         renderCart();
       }, true);
     });
@@ -301,6 +310,102 @@
       }
       showStoreToast("Profile saved (prototype)");
     });
+  }
+
+  function completeUpgrade(){
+    if(!activeCart.isUpgrade) return;
+    var orderId = activeCart.upgradeOrder || "#GS-2027-UPGRADE";
+
+    var licenseRow = document.querySelector('#account-licenses tr[data-license-product="' + activeCart.productName + '"]');
+    if(licenseRow){
+      var edition = licenseRow.querySelector(".license-edition");
+      if(edition) edition.textContent = activeCart.upgradeTo + " · Perpetual";
+    }
+
+    var orderHeading = document.getElementById("orderSuccessHeading");
+    var orderMessage = document.getElementById("orderSuccessMessage");
+    var orderNumber = document.getElementById("orderConfirmationNumber");
+    var stepTitle = document.getElementById("orderStep1Title");
+    var stepDesc = document.getElementById("orderStep1Desc");
+    if(orderHeading) orderHeading.textContent = "Your upgrade is confirmed.";
+    if(orderMessage) orderMessage.textContent = "We upgraded your existing license and sent the invoice to your work email.";
+    if(orderNumber) orderNumber.textContent = orderId;
+    if(stepTitle) stepTitle.textContent = "Upgrade your license";
+    if(stepDesc) stepDesc.textContent = "Your existing license has been upgraded from " + activeCart.upgradeFrom + " to " + activeCart.upgradeTo + ".";
+
+    var ordersBody = document.querySelector("#account-orders .account-table tbody");
+    if(ordersBody && !ordersBody.querySelector('[data-upgrade-order-row="' + orderId + '"]')){
+      var row = document.createElement("tr");
+      row.setAttribute("data-upgrade-order-row", orderId);
+
+      var orderCell = document.createElement("td");
+      orderCell.textContent = orderId;
+      var dateCell = document.createElement("td");
+      dateCell.textContent = activeCart.upgradeDate || "2027/01/03";
+      var productCell = document.createElement("td");
+      productCell.textContent = activeCart.productName + " " + activeCart.upgradeFrom + " → " + activeCart.upgradeTo + " Upgrade";
+      var statusCell = document.createElement("td");
+      var statusBadge = document.createElement("span");
+      statusBadge.className = "account-badge green";
+      statusBadge.textContent = "Completed";
+      statusCell.appendChild(statusBadge);
+      var actionCell = document.createElement("td");
+      var actionLink = document.createElement("a");
+      actionLink.href = "#order";
+      actionLink.textContent = "View";
+      actionLink.addEventListener("click", function(e){
+        e.preventDefault();
+        showPage("order");
+      });
+      actionCell.appendChild(actionLink);
+
+      row.appendChild(orderCell);
+      row.appendChild(dateCell);
+      row.appendChild(productCell);
+      row.appendChild(statusCell);
+      row.appendChild(actionCell);
+      ordersBody.insertBefore(row, ordersBody.firstChild);
+    }
+
+    Array.prototype.slice.call(document.querySelectorAll("[data-upgrade-product]")).forEach(function(button){
+      if(button.getAttribute("data-upgrade-product") === activeCart.productName){
+        button.disabled = true;
+        button.textContent = "Upgraded";
+      }
+    });
+    activeCart.upgradeCompleted = true;
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll("[data-upgrade-product]")).forEach(function(button){
+    button.addEventListener("click", function(){
+      var product = button.getAttribute("data-upgrade-product") || "";
+      var from = button.getAttribute("data-upgrade-from") || "";
+      var to = button.getAttribute("data-upgrade-to") || "";
+      var amount = parsePrice(button.getAttribute("data-upgrade-price"));
+      activeCart = {
+        productName: product,
+        edition: from + " → " + to,
+        license: "Upgrade",
+        unitPrice: amount,
+        quantity: 1,
+        isUpgrade: true,
+        upgradeFrom: from,
+        upgradeTo: to,
+        upgradeOrder: button.getAttribute("data-upgrade-order") || "",
+        upgradeDate: button.getAttribute("data-upgrade-date") || "2027/01/03",
+        upgradeCompleted: false
+      };
+      renderCart();
+      showPage("cart");
+      showStoreToast("Upgrade added to cart: " + product + " " + from + " → " + to + " (+" + formatPrice(amount) + ")");
+    });
+  });
+
+  var continueToPayment = document.getElementById("continueToPayment");
+  if(continueToPayment){
+    continueToPayment.addEventListener("click", function(){
+      if(activeCart.isUpgrade && !activeCart.upgradeCompleted) completeUpgrade();
+    }, true);
   }
 
   var initial = location.hash ? location.hash.replace("#","") : "home";
