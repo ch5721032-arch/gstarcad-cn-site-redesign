@@ -338,6 +338,7 @@ svg{display:block}
 .ai-full{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
 body[data-ai-mode="full"] .ai-single{display:none}
 body[data-ai-mode="full"] .ai-full{display:grid}
+.ai-band .ai-single{display:flex!important}
 .ai-tile{
   min-width:0;
   padding:8px 9px;
