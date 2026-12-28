@@ -6,9 +6,9 @@
 <title>Gstarsoft Store Prototype</title>
 <meta name="description" content="Standalone UI/UX prototype for store.gstarsoft.com, including catalog, product detail, checkout, order confirmation and account pages.">
 <link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="assets/prototype.css?v=20261225-account-tabs">
-<link rel="stylesheet" href="assets/v4.css?v=20261225-account-tabs">
-<link rel="stylesheet" href="assets/store.css?v=20261225-account-tabs">
+<link rel="stylesheet" href="assets/prototype.css?v=20261228-upgrades">
+<link rel="stylesheet" href="assets/v4.css?v=20261228-upgrades">
+<link rel="stylesheet" href="assets/store.css?v=20261228-upgrades">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -344,6 +344,45 @@
                   </tbody>
                 </table>
               </div>
+              <div class="account-card upgrade-card">
+                <div><h3>Product Upgrades</h3><p class="hint">Upgrade an existing product edition and pay only the difference from your previous purchase.</p></div>
+                <div class="upgrade-list">
+                  <article class="upgrade-item">
+                    <div class="upgrade-product">
+                      <span class="upgrade-mark">G</span>
+                      <div><b>GstarCAD 2027</b><span>Order #GS-2027-04821</span></div>
+                    </div>
+                    <div class="upgrade-path">
+                      <span class="upgrade-edition">Professional</span>
+                      <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+                      <span class="upgrade-edition target">Premium</span>
+                    </div>
+                    <div class="upgrade-pricing">
+                      <span>Previous price <b>$699</b></span>
+                      <span>Premium price <b>$899</b></span>
+                      <span class="upgrade-net">Upgrade price <strong>+$200</strong></span>
+                    </div>
+                    <button class="btn btn-primary btn-upgrade" type="button" data-toast-message="Product upgrade selected (prototype): GstarCAD 2027 Professional to Premium (+$200)">Upgrade now</button>
+                  </article>
+                  <article class="upgrade-item">
+                    <div class="upgrade-product">
+                      <span class="upgrade-mark">3D</span>
+                      <div><b>GstarCAD 3D</b><span>Order #GS-2026-03918</span></div>
+                    </div>
+                    <div class="upgrade-path">
+                      <span class="upgrade-edition">Standard</span>
+                      <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+                      <span class="upgrade-edition target">Professional</span>
+                    </div>
+                    <div class="upgrade-pricing">
+                      <span>Previous price <b>$899</b></span>
+                      <span>Professional price <b>$1,199</b></span>
+                      <span class="upgrade-net">Upgrade price <strong>+$300</strong></span>
+                    </div>
+                    <button class="btn btn-primary btn-upgrade" type="button" data-toast-message="Product upgrade selected (prototype): GstarCAD 3D Standard to Professional (+$300)">Upgrade now</button>
+                  </article>
+                </div>
+              </div>
             </div>
 
             <div class="account-panel" id="account-licenses" data-account-panel="licenses" hidden>
@@ -402,6 +441,6 @@
   </div>
 </footer>
 <div class="store-toast" id="storeToast" role="status" aria-live="polite"></div>
-<script src="assets/prototype.js?v=20261225-account-tabs"></script>
+<script src="assets/prototype.js?v=20261228-upgrades"></script>
 </body>
 </html>
