@@ -1522,3 +1522,8 @@ body[data-ai-mode="full"] .phone-box .ai-full{display:block!important;margin-top
 @media (prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+/* Industries & Customers dropdown — Customers column only */
+.mega-panel[data-menu-panel="industries"]{width:380px;max-width:100%}
+.mega-panel[data-menu-panel="industries"] .menu-columns.single-col{padding:14px;grid-template-columns:1fr}
+.mega-panel[data-menu-panel="industries"] .menu-column{padding:14px 15px 15px}

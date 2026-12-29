@@ -39,6 +39,11 @@
     var panel = document.querySelector('[data-menu-panel="' + name + '"]');
     var trigger = document.querySelector('[data-menu="' + name + '"]');
     if(!panel || !megaHost) return;
+    if(name === "industries"){
+      var hostBox = megaHost.getBoundingClientRect();
+      var triggerBox = trigger.getBoundingClientRect();
+      panel.style.marginLeft = Math.max(0, Math.round(triggerBox.left - hostBox.left)) + "px";
+    }
     panels.forEach(function(item){ item.classList.toggle("active", item === panel); });
     navTriggers.forEach(function(item){ item.setAttribute("aria-expanded", item === trigger ? "true" : "false"); });
     megaHost.classList.add("open");
