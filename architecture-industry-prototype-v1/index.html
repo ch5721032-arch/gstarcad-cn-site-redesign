@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Architecture Industry Solutions | Gstarsoft</title>
-  <meta name="description" content="Connected architectural drafting, BIM coordination and site review workflows from Gstarsoft.">
+  <title>GstarBIM Global Solutions | Architecture &amp; Interior Design | Gstarsoft</title>
+  <meta name="description" content="GstarBIM Global Solutions — from concept to completion, all in one BIM. CAD-BIM workflow, open BIM interoperability, integrated architecture and interior design, documentation and visualization.">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/gstarbim-solutions.css">
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -41,7 +42,7 @@
 
   <div class="proto-bar">
     <div class="container proto-inner">
-      <span class="proto-label">INDUSTRY SOLUTION PROTOTYPE / AEC · ARCHITECTURE</span>
+      <span class="proto-label">GSTARBIM GLOBAL SOLUTIONS PROTOTYPE / AEC · ARCHITECTURE &amp; INTERIOR</span>
       <div class="proto-links">
         <a href="../overseas-site-prototype-v3/">Site prototype ↗</a>
         <a href="../product-detail-prototype-20261210/">Product template ↗</a>
@@ -283,39 +284,46 @@
   </aside>
   <button class="drawer-scrim" id="drawerScrim" type="button" aria-label="Close navigation" hidden></button>
 
-  <main>
-    <section class="hero" id="hero">
+  <main class="gb-page">
+    <!-- ===================== 01 / HERO ===================== -->
+    <section class="hero gb-hero" id="hero">
       <div class="container">
         <div class="breadcrumb">
           <a href="../overseas-site-prototype-v3/#os12">Industries &amp; Customers</a><span>/</span>
           <a href="../overseas-site-prototype-v3/#os12">AEC</a><span>/</span>
-          <span>Architecture</span>
+          <span>GstarBIM Solutions</span>
         </div>
 
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <div class="eyebrow">AEC · ARCHITECTURE</div>
-            <h1>Keep drawings and BIM models in sync.</h1>
-            <p>A connected workflow for architecture teams managing plan revisions, model changes, project reviews and delivery from concept through handover.</p>
-            <div class="hero-trust">
-              <span><svg class="icon"><use href="#i-check"/></svg> DWG-native</span>
-              <span><svg class="icon"><use href="#i-check"/></svg> BIM coordination</span>
-              <span><svg class="icon"><use href="#i-check"/></svg> Site review</span>
+        <div class="gb-hero-grid">
+          <div class="gb-hero-copy">
+            <div class="eyebrow">GSTARBIM SOLUTIONS</div>
+            <h1>From Concept to Completion, All in One BIM.</h1>
+            <p>GstarBIM brings CAD, BIM modeling, architectural design, interior design, technical documentation and visualization together in one integrated solution. Work seamlessly with your existing design ecosystem and deliver projects with greater efficiency and confidence.</p>
+            <div class="hero-actions">
+              <a class="btn btn-store btn-lg" href="../download-center-prototype-v1/">Start Free Trial <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn-outline-light btn-lg" href="#workflow">Explore Workflows <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="gb-value-tags" aria-label="Core value">
+              <span><svg class="icon"><use href="#i-check"/></svg>Seamless CAD-BIM Workflow</span>
+              <span><svg class="icon"><use href="#i-check"/></svg>Open BIM &amp; Interoperability</span>
+              <span><svg class="icon"><use href="#i-check"/></svg>Integrated Design Solutions</span>
+              <span><svg class="icon"><use href="#i-check"/></svg>Learning &amp; Technical Support</span>
             </div>
           </div>
 
-          <div class="architecture-stage" id="architectureStage">
-            <div class="stage-top">
-              <div class="stage-tabs" role="tablist" aria-label="Architecture workflow view">
-                <button class="on" type="button" role="tab" aria-selected="true" data-stage="plan">2D Plan</button>
-                <button type="button" role="tab" aria-selected="false" data-stage="model">BIM Model</button>
-                <button type="button" role="tab" aria-selected="false" data-stage="review">Site Review</button>
+          <div class="gb-stage" id="gbStage">
+            <div class="gb-stage-top">
+              <div class="gb-stage-tabs" role="tablist" aria-label="From CAD plan to final presentation">
+                <button class="on" type="button" role="tab" aria-selected="true" data-gbview="plan">CAD Plan</button>
+                <button type="button" role="tab" aria-selected="false" data-gbview="model">BIM Model</button>
+                <button type="button" role="tab" aria-selected="false" data-gbview="render">Rendering</button>
               </div>
-              <span class="stage-sync"><i></i> R13 connected</span>
+              <span class="stage-sync"><i></i> One connected model</span>
             </div>
 
-            <div class="stage-canvas">
-              <div class="stage-layer on" data-layer="plan">
+            <div class="gb-stage-canvas">
+              <div class="gb-stage-layer on" data-gbpanel="plan">
+                <span class="gb-layer-tag">CAD PLAN · 2D DWG</span>
                 <svg viewBox="0 0 620 380" fill="none" aria-hidden="true">
                   <rect x="40" y="36" width="540" height="308" rx="2" stroke="rgba(127,212,245,.22)" stroke-width="1"/>
                   <path d="M72 76h190v116H72zM272 76h118v58H272zM400 76h148v116H400zM72 204h190v104H72zM272 134h118v174H272zM400 204h148v104H400z" fill="rgba(127,212,245,.035)" stroke="rgba(127,212,245,.68)" stroke-width="2"/>
@@ -329,400 +337,801 @@
                   <text x="288" y="104" fill="#DCEAF8" font-size="10">MEETING</text>
                   <text x="432" y="116" fill="#DCEAF8" font-size="12" font-weight="700">OPEN OFFICE</text>
                   <text x="96" y="238" fill="#DCEAF8" font-size="11">CORE / EXHIBITION</text>
+                  <text x="426" y="238" fill="#DCEAF8" font-size="11">LOUNGE</text>
+                  <text x="284" y="180" fill="#F26522" font-size="9" font-weight="800">ATRIUM</text>
                 </svg>
-                <div class="stage-note note-plan"><span>Revision R13</span><b>Plan issue set</b></div>
               </div>
 
-              <div class="stage-layer" data-layer="model">
+              <div class="gb-stage-layer" data-gbpanel="model">
+                <span class="gb-layer-tag">BIM MODEL · 3D COMPONENTS</span>
                 <svg viewBox="0 0 620 380" fill="none" aria-hidden="true">
                   <path d="M310 42 486 132 310 222 134 132z" fill="rgba(127,212,245,.08)" stroke="#7FD4F5" stroke-width="1.6"/>
                   <path d="m134 132 176 90v116l-176-90zM486 132 310 222v116l176-90z" fill="rgba(26,82,124,.24)" stroke="#7FD4F5" stroke-width="1.6"/>
                   <path d="M174 154 310 224l136-70M174 182l136 70 136-70M174 210l136 70 136-70" stroke="rgba(127,212,245,.52)" stroke-width="1.2"/>
-                  <path d="m214 84 74 38 74-38-74-38zM214 84v78l74 38v-78zM362 84v78l-74 38v-78z" fill="rgba(242,101,34,.13)" stroke="#F26522" stroke-width="1.6"/>
+                  <path d="M214 84 288 122l74-38-74-38zM214 84v78l74 38v-78zM362 84v78l-74 38v-78z" fill="rgba(242,101,34,.13)" stroke="#F26522" stroke-width="1.6"/>
                   <path d="M234 108 310 148l76-40M234 134l76 40 76-40" stroke="rgba(242,101,34,.75)" stroke-width="1"/>
                   <circle cx="362" cy="162" r="5" fill="#F26522"/>
+                  <g fill="rgba(220,240,255,.78)" font-size="9.5" font-weight="800" letter-spacing="1.2">
+                    <text x="136" y="310">WALLS</text>
+                    <text x="206" y="344">SLABS</text>
+                    <text x="398" y="342">ROOFS</text>
+                    <text x="458" y="310">STAIRS</text>
+                  </g>
+                  <g stroke="rgba(127,212,245,.45)" stroke-width="1" stroke-dasharray="3 4">
+                    <path d="M310 128v-36M208 148l-34-10M432 148l34-10M258 292l-28 14M370 292l28 14"/>
+                  </g>
                 </svg>
-                <div class="stage-note note-model"><span>IFC · BIM</span><b>Architecture model</b></div>
               </div>
 
-              <div class="stage-layer" data-layer="review">
+              <div class="gb-stage-layer" data-gbpanel="render">
+                <span class="gb-layer-tag">RENDERING · FINAL PRESENTATION</span>
                 <svg viewBox="0 0 620 380" fill="none" aria-hidden="true">
-                  <rect x="40" y="36" width="540" height="308" rx="2" stroke="rgba(127,212,245,.22)" stroke-width="1"/>
-                  <path d="M72 76h190v116H72zM272 76h118v58H272zM400 76h148v116H400zM72 204h190v104H72zM272 134h118v174H272zM400 204h148v104H400z" fill="rgba(127,212,245,.035)" stroke="rgba(127,212,245,.52)" stroke-width="1.8"/>
-                  <path d="M72 134h190M177 76v116M272 105h118M400 134h148M548 76v116M72 256h190M272 221h118M400 256h148" stroke="rgba(127,212,245,.28)" stroke-width="1"/>
-                  <g>
-                    <circle cx="186" cy="151" r="15" fill="#F26522"/>
-                    <path d="M186 143v16M178 151h16" stroke="#fff" stroke-width="1.5"/>
-                    <path d="M201 151h92l20 20" stroke="#F26522" stroke-width="1.2" stroke-dasharray="4 4"/>
+                  <defs>
+                    <linearGradient id="gbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081A2E"/><stop offset=".55" stop-color="#1D496B"/><stop offset="1" stop-color="#B6755A"/></linearGradient>
+                    <linearGradient id="gbGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCEBF7"/><stop offset="1" stop-color="#6E9FBF"/></linearGradient>
+                    <linearGradient id="gbWarm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE2B8"/><stop offset="1" stop-color="#F2A55F"/></linearGradient>
+                    <radialGradient id="gbGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".65"/><stop offset="1" stop-color="#FFD9A0" stop-opacity="0"/></radialGradient>
+                  </defs>
+                  <rect x="28" y="24" width="564" height="332" rx="6" fill="url(#gbSky)"/>
+                  <circle cx="465" cy="112" r="90" fill="url(#gbGlow)"/>
+                  <circle cx="465" cy="112" r="26" fill="#FFE4BD"/>
+                  <g opacity=".45" fill="#0B2135">
+                    <path d="M28 356V270h40v86zM74 356V238h34v118zM114 356V286h52v70zM470 356V250h42v106zM518 356V280h38v76z"/>
                   </g>
-                  <g>
-                    <circle cx="442" cy="228" r="15" fill="#1553D6"/>
-                    <path d="M435 228h14M442 221v14" stroke="#fff" stroke-width="1.5"/>
-                    <path d="M427 228h-74l-22 24" stroke="#7FD4F5" stroke-width="1.2" stroke-dasharray="4 4"/>
+                  <path d="M112 356V212l98-32v176z" fill="#173A55"/>
+                  <path d="M112 212l98-32v12l-98 32z" fill="#2A5B7B"/>
+                  <g fill="url(#gbWarm)">
+                    <rect x="130" y="232" width="14" height="18"/><rect x="154" y="224" width="14" height="18"/><rect x="178" y="216" width="14" height="18"/>
+                    <rect x="130" y="276" width="14" height="18"/><rect x="178" y="260" width="14" height="18"/>
                   </g>
-                  <rect x="318" y="108" width="224" height="54" rx="4" fill="#09263F" stroke="rgba(127,212,245,.35)"/>
-                  <circle cx="340" cy="128" r="8" fill="#F26522"/>
-                  <path d="M356 123h154M356 136h118" stroke="rgba(220,234,248,.65)" stroke-width="2"/>
+                  <path d="M210 356V140l96-38 96 38v216z" fill="url(#gbGlass)"/>
+                  <path d="M306 102v254" stroke="rgba(11,35,55,.35)" stroke-width="2"/>
+                  <path d="M210 140l96 38 96-38" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+                  <g fill="#143A55" opacity=".62">
+                    <rect x="228" y="172" width="20" height="16"/><rect x="258" y="184" width="20" height="16"/><rect x="288" y="196" width="18" height="16"/>
+                    <rect x="228" y="208" width="20" height="16"/><rect x="258" y="220" width="20" height="16"/><rect x="288" y="232" width="18" height="16"/>
+                    <rect x="228" y="244" width="20" height="16"/><rect x="258" y="256" width="20" height="16"/><rect x="288" y="268" width="18" height="16"/>
+                    <rect x="318" y="208" width="18" height="16"/><rect x="346" y="196" width="20" height="16"/><rect x="374" y="184" width="18" height="16"/>
+                    <rect x="318" y="244" width="18" height="16"/><rect x="346" y="232" width="20" height="16"/><rect x="374" y="220" width="18" height="16"/>
+                    <rect x="318" y="280" width="18" height="16"/><rect x="346" y="268" width="20" height="16"/><rect x="374" y="256" width="18" height="16"/>
+                  </g>
+                  <g fill="url(#gbWarm)">
+                    <rect x="258" y="184" width="20" height="16"/><rect x="228" y="244" width="20" height="16"/><rect x="288" y="268" width="18" height="16"/>
+                    <rect x="346" y="196" width="20" height="16"/><rect x="318" y="244" width="18" height="16"/><rect x="374" y="256" width="18" height="16"/>
+                    <rect x="374" y="184" width="18" height="16"/>
+                  </g>
+                  <path d="M28 356h564v14H28z" fill="#081625"/>
+                  <g opacity=".28" fill="#F3B27A">
+                    <path d="M210 370h192l-34 0H210z"/>
+                  </g>
+                  <g fill="#0A2033"><circle cx="70" cy="336" r="16"/><circle cx="98" cy="342" r="11"/><circle cx="548" cy="334" r="18"/><circle cx="518" cy="342" r="10"/></g>
+                  <g stroke="rgba(255,220,180,.45)" stroke-width="1.4"><path d="M206 342h44M262 342h34M410 342h32"/></g>
                 </svg>
-                <div class="stage-note note-review"><span>3 open comments</span><b>Field review</b></div>
               </div>
             </div>
 
-            <div class="stage-footer">
-              <div><span>Source</span><b id="stageSource">GstarCAD DWG</b></div>
-              <div><span>Connected with</span><b id="stageTarget">GstarBIM · IFC</b></div>
-              <div><span>Review status</span><b id="stageStatus">3 open comments</b></div>
+            <div class="gb-stage-foot">
+              <div><span>Input</span><b id="gbStageInput">2D DWG / DXF drawings</b></div>
+              <div><span>Process</span><b id="gbStageProcess">CAD import &amp; data reuse</b></div>
+              <div><span>Output</span><b id="gbStageOutput">Concept plans</b></div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="hero-capabilities">
-        <div class="container capability-grid">
-          <div><svg class="icon"><use href="#i-ruler"/></svg><span><b>Drawing production</b><small>Plans, sheets and plotting standards</small></span></div>
-          <div><svg class="icon"><use href="#i-building"/></svg><span><b>BIM coordination</b><small>Model changes and discipline review</small></span></div>
-          <div><svg class="icon"><use href="#i-compare"/></svg><span><b>Revision control</b><small>One current reference for project teams</small></span></div>
-          <div><svg class="icon"><use href="#i-cloud"/></svg><span><b>Site review</b><small>Open, mark up and review from the field</small></span></div>
+      <div class="gb-hero-stats">
+        <div class="container gb-stats-grid">
+          <div><b>50<sup>+</sup></b><span>Supported File Formats</span></div>
+          <div><b>openBIM</b><span>Connected Workflows</span></div>
+          <div><b>5</b><span>Learning Series</span></div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="challenges">
+    <!-- ===================== 02 / INDUSTRY CHALLENGES ===================== -->
+    <section class="section gb-challenges" id="challenges">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow">AEC CHALLENGES</div>
-            <h2>Three questions architecture teams need to answer quickly.</h2>
+            <div class="eyebrow">INDUSTRY CHALLENGES</div>
+            <h2>Overcoming the Barriers to Better BIM Workflows</h2>
           </div>
-          <p>Architecture projects depend on accurate drawings, coordinated changes and a review trail that keeps design, engineering and site teams aligned.</p>
+          <p>Design teams need more than powerful modeling tools. They need a practical way to transition to BIM, collaborate across different platforms and deliver complete projects without unnecessary complexity.</p>
         </div>
 
-        <div class="challenge-grid">
-          <article class="challenge-card">
-            <div class="challenge-top"><span>01</span><div class="card-icon"><svg class="icon"><use href="#i-shield"/></svg></div></div>
-            <h3>Legal use of CAD tools</h3>
-            <p>Keep drawings, templates, plugins and software licensing ready for internal audit and client handover.</p>
-            <div class="challenge-foot"><span>Why it matters</span><b>Reliable, auditable project delivery</b></div>
+        <div class="gb-challenge-grid">
+          <article class="gb-challenge-card">
+            <div class="gb-challenge-top"><span class="gb-challenge-no">01</span><span class="card-icon"><svg class="icon"><use href="#i-refresh"/></svg></span></div>
+            <h3>Transitioning from CAD to BIM</h3>
+            <p>Rebuilding existing CAD drawings and adapting to unfamiliar workflows can slow down project delivery.</p>
+            <div class="gb-value-box"><span><svg class="icon"><use href="#i-check"/></svg>Customer Value</span><b>Reuse existing design data and transition to BIM at your own pace.</b></div>
           </article>
-          <article class="challenge-card">
-            <div class="challenge-top"><span>02</span><div class="card-icon"><svg class="icon"><use href="#i-users"/></svg></div></div>
-            <h3>Professional collaboration</h3>
-            <p>Bring architecture, MEP and structural feedback into a common review path with clear ownership of each change.</p>
-            <div class="challenge-foot"><span>Why it matters</span><b>Fewer disconnected review loops</b></div>
+          <article class="gb-challenge-card">
+            <div class="gb-challenge-top"><span class="gb-challenge-no">02</span><span class="card-icon"><svg class="icon"><use href="#i-compare"/></svg></span></div>
+            <h3>Working Across Different Platforms</h3>
+            <p>Incompatible file formats and disconnected software ecosystems create barriers to collaboration.</p>
+            <div class="gb-value-box"><span><svg class="icon"><use href="#i-check"/></svg>Customer Value</span><b>Exchange project data and collaborate with greater flexibility.</b></div>
           </article>
-          <article class="challenge-card">
-            <div class="challenge-top"><span>03</span><div class="card-icon"><svg class="icon"><use href="#i-building"/></svg></div></div>
-            <h3>Design efficiency and BIM</h3>
-            <p>Connect 2D documentation and BIM models without rebuilding the same information across separate workflows.</p>
-            <div class="challenge-foot"><span>Why it matters</span><b>One workflow from plan to model</b></div>
+          <article class="gb-challenge-card">
+            <div class="gb-challenge-top"><span class="gb-challenge-no">03</span><span class="card-icon"><svg class="icon"><use href="#i-grid"/></svg></span></div>
+            <h3>Fragmented Design Workflows</h3>
+            <p>Switching between multiple applications increases complexity and repetitive work.</p>
+            <div class="gb-value-box"><span><svg class="icon"><use href="#i-check"/></svg>Customer Value</span><b>Complete more design tasks within one connected BIM environment.</b></div>
+          </article>
+          <article class="gb-challenge-card">
+            <div class="gb-challenge-top"><span class="gb-challenge-no">04</span><span class="card-icon"><svg class="icon"><use href="#i-help"/></svg></span></div>
+            <h3>Steep Learning Curves</h3>
+            <p>Adopting new BIM software requires time, training and ongoing technical assistance.</p>
+            <div class="gb-value-box"><span><svg class="icon"><use href="#i-check"/></svg>Customer Value</span><b>Build practical BIM skills with structured learning and professional support.</b></div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-soft" id="solutions">
+    <!-- ===================== 03 / CAD-BIM WORKFLOW ===================== -->
+    <section class="section section-soft gb-cadbim" id="cad-bim">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow">GSTARSOFT SOLUTIONS</div>
-            <h2>One architecture workflow, three practical layers.</h2>
+            <div class="eyebrow">CAD-BIM WORKFLOW</div>
+            <h2>Bridge the Gap Between CAD and BIM</h2>
           </div>
-          <p>Start with the drawing, connect the model and keep field review close to the project team.</p>
+          <p>Make the most of your existing CAD assets. Transform 2D drawings into intelligent BIM models and generate coordinated design documentation without starting from scratch.</p>
         </div>
 
-        <div class="solution-grid">
-          <article class="solution-card">
-            <div class="solution-art art-drafting">
-              <span class="art-badge">2D DRAFTING</span>
-              <svg viewBox="0 0 420 220" fill="none" aria-hidden="true">
-                <rect x="28" y="26" width="364" height="168" rx="3" stroke="rgba(127,212,245,.3)"/>
-                <path d="M54 58h126v94H54zM190 58h92v44h-92zM292 58h74v94h-74zM54 162h126v12H54zM190 112h92v62h-92zM292 162h74v12h-74z" stroke="rgba(127,212,245,.72)" stroke-width="1.8"/>
-                <path d="M54 104h126M116 58v94M190 80h92M292 104h74M236 112v62" stroke="rgba(127,212,245,.35)"/>
-                <path d="M204 68h48" stroke="#F26522" stroke-width="3"/>
-                <circle cx="204" cy="68" r="5" fill="#F26522"/>
+        <div class="gb-cadflow">
+          <article class="gb-cadstep">
+            <div class="gb-cadstep-head"><span class="gb-step-tag">IMPORT</span><span class="gb-step-no">01</span></div>
+            <div class="gb-cadstep-art">
+              <svg viewBox="0 0 240 120" fill="none" aria-hidden="true">
+                <rect x="58" y="8" width="124" height="100" rx="3" stroke="rgba(127,212,245,.55)" stroke-width="1.4" fill="rgba(127,212,245,.05)"/>
+                <path d="M74 26h44v32H74zM124 26h42v18h-42zM74 64h92v28H74zM124 48h14M144 48h14" stroke="#7FD4F5" stroke-width="1.2"/>
+                <path d="M86 38h20M86 46h12M86 78h56M86 84h34" stroke="rgba(127,212,245,.5)" stroke-width="1"/>
+                <rect x="166" y="88" width="44" height="20" rx="4" fill="#0B3552" stroke="#7FD4F5" stroke-width="1"/>
+                <text x="176" y="102" fill="#7FD4F5" font-size="9" font-weight="800">DWG</text>
+                <rect x="26" y="16" width="44" height="20" rx="4" fill="#0B3552" stroke="rgba(127,212,245,.5)" stroke-width="1"/>
+                <text x="36" y="30" fill="#AFC8DD" font-size="9" font-weight="800">DXF</text>
               </svg>
             </div>
-            <div class="solution-body">
-              <span class="tag">GstarCAD 2027</span>
-              <h3>Architecture drafting &amp; documentation</h3>
-              <p>Produce DWG plans, sections, details and sheet sets with familiar CAD commands, layers, blocks and plot styles.</p>
-              <a class="text-link" href="../product-detail-prototype-20261210/">Explore GstarCAD 2027 <svg class="icon"><use href="#i-arrow"/></svg></a>
-            </div>
+            <h3><small>DWG / DXF plan</small>Existing CAD drawings</h3>
+            <p>Import existing DWG and DXF drawings as a foundation for BIM modeling.</p>
           </article>
 
-          <article class="solution-card">
-            <div class="solution-art art-bim">
-              <span class="art-badge">BIM COORDINATION</span>
-              <svg viewBox="0 0 420 220" fill="none" aria-hidden="true">
-                <path d="M210 28 326 84 210 140 94 84z" stroke="#7FD4F5" stroke-width="1.8" fill="rgba(127,212,245,.06)"/>
-                <path d="m94 84 116 56v66L94 150zM326 84l-116 56v66l116-56z" stroke="#7FD4F5" stroke-width="1.8" fill="rgba(10,52,86,.5)"/>
-                <path d="m126 102 84 42 84-42M126 126l84 42 84-42" stroke="rgba(127,212,245,.5)" stroke-width="1.3"/>
-                <path d="m210 48 38 19-38 19-38-19z" stroke="#F26522" stroke-width="2"/>
+          <div class="gb-flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+
+          <article class="gb-cadstep">
+            <div class="gb-cadstep-head"><span class="gb-step-tag">MODEL</span><span class="gb-step-no">02</span></div>
+            <div class="gb-cadstep-art">
+              <svg viewBox="0 0 240 120" fill="none" aria-hidden="true">
+                <path d="M120 10 190 44 120 78 50 44z" fill="rgba(127,212,245,.10)" stroke="#7FD4F5" stroke-width="1.4"/>
+                <path d="m50 44 70 34v34l-70-34zM190 44l-70 34v34l70-34z" fill="rgba(26,82,124,.25)" stroke="#7FD4F5" stroke-width="1.4"/>
+                <path d="M76 58l44 22v22M164 58l-44 22" stroke="rgba(127,212,245,.5)" stroke-width="1"/>
+                <path d="M92 30 134 51l26-13-42-21z" fill="rgba(242,101,34,.2)" stroke="#F26522" stroke-width="1.4"/>
+                <path d="M92 30v26l42 21V51zM160 38v24l-26 15V51z" fill="rgba(242,101,34,.08)" stroke="#F26522" stroke-width="1.2"/>
+                <circle cx="152" cy="62" r="3" fill="#F26522"/>
               </svg>
             </div>
-            <div class="solution-body">
-              <span class="tag">GstarBIM 2027</span>
-              <h3>BIM modeling &amp; coordination</h3>
-              <p>Bring architectural models, revisions and multi-discipline review into a shared model-based workflow.</p>
-              <a class="text-link" href="../product-detail-prototype-20261210/">Explore GstarBIM <svg class="icon"><use href="#i-arrow"/></svg></a>
-            </div>
+            <h3><small>Intelligent BIM elements</small>2D plans become 3D</h3>
+            <p>Transform 2D plans into intelligent building elements using dedicated modeling tools.</p>
           </article>
 
-          <article class="solution-card">
-            <div class="solution-art art-review">
-              <span class="art-badge">FIELD REVIEW</span>
-              <svg viewBox="0 0 420 220" fill="none" aria-hidden="true">
-                <rect x="88" y="24" width="244" height="172" rx="18" stroke="rgba(127,212,245,.45)" stroke-width="3" fill="rgba(7,26,51,.5)"/>
-                <rect x="112" y="52" width="196" height="112" rx="4" stroke="rgba(127,212,245,.42)"/>
-                <path d="M136 78h148M136 100h148M136 122h100M192 52v112M278 52v112" stroke="rgba(127,212,245,.32)"/>
-                <circle cx="278" cy="132" r="14" fill="#F26522"/>
-                <path d="M278 124v16M270 132h16" stroke="#fff" stroke-width="1.5"/>
-                <circle cx="210" cy="172" r="5" fill="#7FD4F5"/>
+          <div class="gb-flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+
+          <article class="gb-cadstep">
+            <div class="gb-cadstep-head"><span class="gb-step-tag">DELIVER</span><span class="gb-step-no">03</span></div>
+            <div class="gb-cadstep-art">
+              <svg viewBox="0 0 240 120" fill="none" aria-hidden="true">
+                <rect x="62" y="8" width="116" height="100" rx="3" stroke="rgba(127,212,245,.55)" stroke-width="1.4" fill="rgba(127,212,245,.05)"/>
+                <path d="M78 24h84M78 36h84M78 48h58" stroke="rgba(127,212,245,.55)" stroke-width="1.2"/>
+                <path d="M78 64h38v32H78zM126 64h36v14h-36zM126 84h26" stroke="#7FD4F5" stroke-width="1.2"/>
+                <path d="M82 72h26M82 80h18" stroke="rgba(127,212,245,.45)" stroke-width="1"/>
+                <circle cx="166" cy="88" r="16" fill="#0B3552" stroke="#7EE2C1" stroke-width="1.4"/>
+                <path d="m158 88 5 5 10-11" stroke="#7EE2C1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="26" y="84" width="46" height="20" rx="4" fill="#0B3552" stroke="rgba(127,212,245,.5)" stroke-width="1"/>
+                <text x="34" y="98" fill="#AFC8DD" font-size="8.5" font-weight="800">DWG</text>
               </svg>
             </div>
-            <div class="solution-body">
-              <span class="tag orange-tag">DWG FastView</span>
-              <h3>Mobile &amp; site review</h3>
-              <p>Open and mark up DWG drawings on desktop, tablet or phone so site questions return to the design team with context.</p>
-              <a class="text-link" href="../product-detail-prototype-20261210/">Explore DWG FastView <svg class="icon"><use href="#i-arrow"/></svg></a>
-            </div>
+            <h3><small>Updated CAD drawings</small>Coordinated documentation</h3>
+            <p>Generate plans, elevations, sections, dimensions and schedules from the BIM model.</p>
+          </article>
+        </div>
+
+        <div class="gb-cap-grid">
+          <article class="gb-cap-card">
+            <h3>CAD Data Reuse</h3>
+            <p>Import existing DWG and DXF drawings as a foundation for BIM modeling.</p>
+            <div class="gb-cap-value"><span>Customer Value</span><b>Preserve existing design investments.</b></div>
+          </article>
+          <article class="gb-cap-card">
+            <h3>Intelligent 2D-to-3D Conversion</h3>
+            <p>Transform 2D plans into intelligent building elements using dedicated modeling tools.</p>
+            <div class="gb-cap-value"><span>Customer Value</span><b>Reduce repetitive modeling work.</b></div>
+          </article>
+          <article class="gb-cap-card">
+            <h3>Model-Based Documentation</h3>
+            <p>Generate plans, elevations, sections, dimensions and schedules from the BIM model.</p>
+            <div class="gb-cap-value"><span>Customer Value</span><b>Improve drawing consistency and productivity.</b></div>
+          </article>
+          <article class="gb-cap-card">
+            <h3>DWG Export</h3>
+            <p>Deliver CAD drawings to collaborators who continue to work in traditional CAD environments.</p>
+            <div class="gb-cap-value"><span>Customer Value</span><b>Maintain flexibility across project teams.</b></div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="advantages-band" id="advantages">
+    <!-- ===================== 04 / OPEN BIM & INTEROPERABILITY ===================== -->
+    <section class="section gb-openbim" id="open-bim">
       <div class="container">
         <div class="section-head light">
           <div>
-            <div class="eyebrow cyan">WHY GSTARSOFT</div>
-            <h2>Capabilities that matter beyond the first drawing.</h2>
+            <div class="eyebrow cyan">OPEN BIM &amp; INTEROPERABILITY</div>
+            <h2>50+ File Formats. One Connected Ecosystem.</h2>
           </div>
-          <p>Architecture teams need more than a drawing editor: the workflow has to stay reliable from first concept to final issue.</p>
+          <p>Reuse existing resources and exchange project information across your design ecosystem.</p>
         </div>
 
-        <div class="advantage-grid">
-          <article>
-            <span class="advantage-no">01</span>
-            <svg class="icon"><use href="#i-file"/></svg>
-            <h3>DWG-native production</h3>
-            <p>Work with familiar DWG files, layers, xrefs, text styles and plotting conventions across project teams.</p>
-          </article>
-          <article>
-            <span class="advantage-no">02</span>
-            <svg class="icon"><use href="#i-building"/></svg>
-            <h3>Connected 2D and BIM</h3>
-            <p>Keep drawing production and model review connected so changes are easier to compare and communicate.</p>
-          </article>
-          <article>
-            <span class="advantage-no">03</span>
-            <svg class="icon"><use href="#i-lock"/></svg>
-            <h3>Flexible ownership</h3>
-            <p>Choose perpetual licensing or subscription options that fit company policy and long-term project needs.</p>
-          </article>
-          <article>
-            <span class="advantage-no">04</span>
-            <svg class="icon"><use href="#i-globe"/></svg>
-            <h3>Local rollout support</h3>
-            <p>Work with regional resellers and technical teams for pilot planning, training, migration and ongoing help.</p>
-          </article>
+        <div class="gb-openbim-grid">
+          <div class="gb-openbim-copy">
+            <div class="gb-openbim-label">COLLABORATE WITHOUT BOUNDARIES</div>
+            <div class="gb-openbim-stat"><b>50<sup>+</sup></b><span>file formats supported across one connected design ecosystem</span></div>
+            <h3>Customer Value</h3>
+            <ul class="gb-check-list">
+              <li><svg class="icon"><use href="#i-check"/></svg>Protect existing digital assets.</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Reduce unnecessary file recreation.</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Simplify cross-platform collaboration.</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Maintain freedom of software choice.</li>
+            </ul>
+          </div>
+
+          <div class="gb-eco-grid">
+            <article class="gb-eco-card">
+              <span class="gb-eco-icon"><svg class="icon"><use href="#i-file"/></svg></span>
+              <h3>GstarCAD / AutoCAD</h3>
+              <p>DWG and DXF drawing exchange</p>
+            </article>
+            <article class="gb-eco-card">
+              <span class="gb-eco-icon"><svg class="icon"><use href="#i-building"/></svg></span>
+              <h3>Revit</h3>
+              <p>RVT interoperability and RFA resources</p>
+            </article>
+            <article class="gb-eco-card">
+              <span class="gb-eco-icon"><svg class="icon"><use href="#i-layers"/></svg></span>
+              <h3>Archicad / openBIM</h3>
+              <p>IFC-based model exchange</p>
+            </article>
+            <article class="gb-eco-card">
+              <span class="gb-eco-icon"><svg class="icon"><use href="#i-grid"/></svg></span>
+              <h3>SketchUp</h3>
+              <p>Reuse of 3D concepts and design assets</p>
+            </article>
+            <article class="gb-eco-card">
+              <span class="gb-eco-icon"><svg class="icon"><use href="#i-map"/></svg></span>
+              <h3>Point Cloud Solutions</h3>
+              <p>Survey data for as-built modeling and renovation</p>
+            </article>
+            <article class="gb-eco-card">
+              <span class="gb-eco-icon"><svg class="icon"><use href="#i-monitor"/></svg></span>
+              <h3>Visualization Tools</h3>
+              <p>Exchange supported 3D assets for presentation workflows</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="workflow">
+    <!-- ===================== 05 / INTEGRATED DESIGN SOLUTIONS ===================== -->
+    <section class="section gb-disciplines" id="disciplines">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">INTEGRATED DESIGN SOLUTIONS</div>
+            <h2>One Platform. Multiple Design Disciplines.</h2>
+          </div>
+          <p>Deliver architectural and interior projects within one connected BIM environment — from spatial planning and detailed modeling to technical drawings and compelling visual presentations.</p>
+        </div>
+
+        <div class="gb-tabs" role="tablist" aria-label="Integrated design disciplines">
+          <button class="gb-tab on" type="button" role="tab" id="gbTabArch" aria-selected="true" aria-controls="gbPanelArch" data-gbdiscipline="architecture"><span>01</span>Architecture</button>
+          <button class="gb-tab" type="button" role="tab" id="gbTabInt" aria-selected="false" aria-controls="gbPanelInt" data-gbdiscipline="interior"><span>02</span>Interior Design</button>
+          <button class="gb-tab" type="button" role="tab" id="gbTabDet" aria-selected="false" aria-controls="gbPanelDet" data-gbdiscipline="detailing"><span>03</span>Detailing</button>
+          <button class="gb-tab" type="button" role="tab" id="gbTabVis" aria-selected="false" aria-controls="gbPanelVis" data-gbdiscipline="visualization"><span>04</span>Visualization</button>
+        </div>
+
+        <div class="gb-discipline-panels">
+          <!-- Architecture -->
+          <div class="gb-discipline-panel on" id="gbPanelArch" role="tabpanel" aria-labelledby="gbTabArch" data-gbdiscipline-panel="architecture">
+            <div class="gb-visual">
+              <span class="gb-visual-tag">ARCHITECTURE · BIM MODEL</span>
+              <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="dArchBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071C31"/><stop offset="1" stop-color="#0E3E62"/></linearGradient>
+                </defs>
+                <rect width="640" height="360" fill="url(#dArchBg)"/>
+                <g stroke="rgba(127,212,245,.07)" stroke-width="1">
+                  <path d="M0 60h640M0 120h640M0 180h640M0 240h640M0 300h640M80 0v360M160 0v360M240 0v360M320 0v360M400 0v360M480 0v360M560 0v360"/>
+                </g>
+                <ellipse cx="330" cy="304" rx="230" ry="30" fill="rgba(0,0,0,.28)"/>
+                <g>
+                  <path d="M136 262 236 232 336 262 236 292Z" fill="rgba(127,212,245,.10)" stroke="rgba(127,212,245,.5)" stroke-width="1.4"/>
+                  <path d="M136 262v34l100 30v-34zM336 262v34l-100 30v-34z" fill="rgba(18,64,98,.75)" stroke="rgba(127,212,245,.5)" stroke-width="1.4"/>
+                  <path d="M156 272v26M176 278v26M196 284v26M216 290v26" stroke="rgba(127,212,245,.3)"/>
+                </g>
+                <g>
+                  <path d="M236 108 356 66 476 108 356 150Z" fill="rgba(127,212,245,.16)" stroke="#7FD4F5" stroke-width="1.8"/>
+                  <path d="M236 108v138l120 48V150z" fill="rgba(13,50,80,.92)" stroke="#7FD4F5" stroke-width="1.8"/>
+                  <path d="M476 108v138l-120 48V150z" fill="rgba(20,78,118,.9)" stroke="#7FD4F5" stroke-width="1.8"/>
+                  <path d="M236 140l120 48M236 172l120 48M236 204l120 48M236 236l120 48" stroke="rgba(127,212,245,.35)" stroke-width="1"/>
+                  <path d="M476 140l-120 48M476 172l-120 48M476 204l-120 48M476 236l-120 48" stroke="rgba(127,212,245,.3)" stroke-width="1"/>
+                  <g fill="rgba(255,210,150,.85)">
+                    <path d="M392 171l30-12v18l-30 12zM428 157l30-12v18l-30 12zM392 213l30-12v18l-30 12zM428 199l30-12v18l-30 12zM392 255l30-12v18l-30 12zM428 241l30-12v18l-30 12z"/>
+                  </g>
+                  <g fill="rgba(127,212,245,.32)">
+                    <path d="M270 141l30 12v18l-30-12zM310 157l30 12v18l-30-12zM270 183l30 12v18l-30-12zM310 199l30 12v18l-30-12zM270 225l30 12v18l-30-12zM310 241l30 12v18l-30-12z"/>
+                  </g>
+                  <path d="M300 84l56-20 56 20-56 20z" fill="rgba(242,101,34,.25)" stroke="#F26522" stroke-width="1.6"/>
+                </g>
+                <path d="M210 100v206M204 100h12M204 306h12" stroke="rgba(127,212,245,.5)" stroke-width="1"/>
+                <text x="196" y="206" fill="#7FD4F5" font-size="10" font-weight="700" transform="rotate(-90 196 206)">LEVELS 01–05</text>
+              </svg>
+            </div>
+            <div class="gb-discipline-copy">
+              <h3>Architectural Design</h3>
+              <p>Design intelligent building models with parametric architectural elements and coordinated documentation.</p>
+              <div class="gb-block-label">Capabilities</div>
+              <ul class="gb-capability-list">
+                <li><svg class="icon"><use href="#i-check"/></svg>Walls, slabs and roofs</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>Doors, windows and stairs</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>BIM modeling and design phases</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>Plans, sections and elevations</li>
+              </ul>
+              <div class="gb-value-box"><span><svg class="icon"><use href="#i-check"/></svg>Customer Value</span><b>Accelerate building design and maintain consistency between models and drawings.</b></div>
+            </div>
+          </div>
+
+          <!-- Interior Design -->
+          <div class="gb-discipline-panel" id="gbPanelInt" role="tabpanel" aria-labelledby="gbTabInt" data-gbdiscipline-panel="interior">
+            <div class="gb-visual">
+              <span class="gb-visual-tag">INTERIOR DESIGN · SPACE &amp; FURNITURE</span>
+              <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="dIntWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAF3E9"/><stop offset="1" stop-color="#EADBC8"/></linearGradient>
+                  <linearGradient id="dIntWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3F7"/><stop offset="1" stop-color="#F4E3C6"/></linearGradient>
+                </defs>
+                <rect width="640" height="360" fill="url(#dIntWall)"/>
+                <rect x="0" y="292" width="640" height="68" fill="#D8BE9F"/>
+                <path d="M0 292h640" stroke="#C4A684" stroke-width="2"/>
+                <rect x="404" y="52" width="180" height="200" rx="4" fill="url(#dIntWin)" stroke="#B79B7D" stroke-width="5"/>
+                <path d="M494 54v196M406 152h178" stroke="#B79B7D" stroke-width="4"/>
+                <path d="M404 252l180-60v100H404z" fill="rgba(255,235,200,.45)"/>
+                <rect x="60" y="70" width="86" height="110" rx="2" fill="#F7EFE4" stroke="#B79B7D" stroke-width="4"/>
+                <path d="M76 140l24-28 16 18 14-16v38H76z" fill="#7FB7C9" opacity=".7"/>
+                <rect x="170" y="86" width="64" height="80" rx="2" fill="#EFE3D2" stroke="#B79B7D" stroke-width="4"/>
+                <circle cx="202" cy="126" r="18" fill="#E7A86B"/>
+                <rect x="90" y="236" width="330" height="86" rx="18" fill="#C4673F"/>
+                <rect x="112" y="196" width="286" height="70" rx="16" fill="#D87B4E"/>
+                <rect x="126" y="206" width="122" height="52" rx="10" fill="#E39068"/>
+                <rect x="262" y="206" width="122" height="52" rx="10" fill="#E39068"/>
+                <rect x="90" y="300" width="26" height="22" rx="4" fill="#8A4427"/><rect x="394" y="300" width="26" height="22" rx="4" fill="#8A4427"/>
+                <rect x="150" y="214" width="44" height="44" rx="8" fill="#F2C57C" transform="rotate(-8 150 214)"/>
+                <rect x="300" y="214" width="44" height="44" rx="8" fill="#7FB7C9" transform="rotate(8 300 214)"/>
+                <ellipse cx="470" cy="286" rx="70" ry="16" fill="#7A5B3F" opacity=".28"/>
+                <rect x="420" y="258" width="100" height="10" rx="5" fill="#9A6B43"/>
+                <path d="M434 268v30M506 268v30" stroke="#7A5233" stroke-width="6" stroke-linecap="round"/>
+                <rect x="448" y="244" width="26" height="16" rx="3" fill="#F2EFE8"/><rect x="480" y="240" width="16" height="20" rx="3" fill="#7FB7C9"/>
+                <path d="M566 120v180" stroke="#7A5233" stroke-width="5"/>
+                <path d="M556 306h20" stroke="#7A5233" stroke-width="8" stroke-linecap="round"/>
+                <path d="M536 120h60l-14-44h-32z" fill="#F2C57C" stroke="#C99A4C" stroke-width="3"/>
+                <rect x="46" y="262" width="42" height="46" rx="5" fill="#B96B45"/>
+                <path d="M67 262c-22-18-26-44-18-58 14 14 20 34 18 58zM67 262c18-20 34-24 42-18-10 14-24 20-42 18zM67 262c-2-26 8-48 22-56-2 22-8 40-22 56z" fill="#4E8F73"/>
+                <ellipse cx="290" cy="332" rx="250" ry="22" fill="rgba(180,110,70,.22)"/>
+              </svg>
+            </div>
+            <div class="gb-discipline-copy">
+              <h3>Interior &amp; Furniture Design</h3>
+              <p>Create functional and visually compelling interiors with dedicated tools for spatial design, materials and bespoke furniture.</p>
+              <div class="gb-block-label">Capabilities</div>
+              <ul class="gb-capability-list">
+                <li><svg class="icon"><use href="#i-check"/></svg>Space planning and Room Maker</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>Parametric kitchen and cabinetry</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>Intelligent tiling and materials</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>Lighting and furnishing</li>
+              </ul>
+              <div class="gb-value-box"><span><svg class="icon"><use href="#i-check"/></svg>Customer Value</span><b>Complete more interior design tasks without switching applications.</b></div>
+            </div>
+          </div>
+
+          <!-- Detailing -->
+          <div class="gb-discipline-panel" id="gbPanelDet" role="tabpanel" aria-labelledby="gbTabDet" data-gbdiscipline-panel="detailing">
+            <div class="gb-visual">
+              <span class="gb-visual-tag">DETAILING · CONSTRUCTION DOCUMENTS</span>
+              <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+                <rect width="640" height="360" fill="#EEF3F9"/>
+                <rect x="22" y="20" width="596" height="320" rx="3" fill="#fff" stroke="#B9C9DC" stroke-width="1.5"/>
+                <g stroke="#1E3A5F" stroke-width="1.6">
+                  <path d="M80 84h190v196H80z"/>
+                  <path d="M100 108h62v74h-62zM186 108h62v74h-62z"/>
+                  <path d="M100 206h148v50H100z"/>
+                </g>
+                <g stroke="#1553D6" stroke-width="1">
+                  <path d="M80 66h190M80 62v8M270 62v8"/>
+                  <path d="M64 84v196M60 84h8M60 280h8"/>
+                  <path d="M120 66v18M220 66v18" stroke-dasharray="3 3"/>
+                </g>
+                <g fill="#1553D6" font-size="9" font-weight="700"><text x="160" y="60">12 400</text><text x="38" y="188" transform="rotate(-90 38 188)">9 600</text></g>
+                <circle cx="420" cy="116" r="56" stroke="#F26522" stroke-width="1.8" stroke-dasharray="5 4"/>
+                <g stroke="#1E3A5F" stroke-width="1.4">
+                  <path d="M366 116h108M420 60v112"/>
+                  <rect x="396" y="88" width="48" height="56" fill="rgba(255,241,233,.6)" stroke="#F26522"/>
+                  <path d="M404 104h32M404 116h32M404 128h32" stroke="#B86B4B" stroke-width="1"/>
+                </g>
+                <path d="M270 120l96 12" stroke="#F26522" stroke-width="1" stroke-dasharray="4 3"/>
+                <text x="318" y="110" fill="#F26522" font-size="9" font-weight="800">DETAIL A</text>
+                <g stroke="#B9C9DC" stroke-width="1">
+                  <rect x="356" y="196" width="236" height="120" fill="#FBFDFF"/>
+                  <path d="M356 220h236M356 244h236M356 268h236M356 292h236M430 196v120M544 196v120"/>
+                </g>
+                <rect x="356" y="196" width="236" height="24" fill="#EAF1FB" stroke="#B9C9DC"/>
+                <g fill="#1E3A5F" font-size="8.5" font-weight="700">
+                  <text x="366" y="212">MARK</text><text x="438" y="212">DESCRIPTION</text><text x="552" y="212">QTY</text>
+                  <text x="366" y="236">W-01</text><text x="438" y="236">External wall · 240 mm</text><text x="552" y="236">42 m²</text>
+                  <text x="366" y="260">D-02</text><text x="438" y="260">Interior door · 900 mm</text><text x="552" y="260">12</text>
+                  <text x="366" y="284">C-03</text><text x="438" y="284">Cabinet · base unit</text><text x="552" y="284">08</text>
+                  <text x="366" y="308">F-04</text><text x="438" y="308">Floor finish · oak</text><text x="552" y="308">96 m²</text>
+                </g>
+                <text x="470" y="334" fill="#1E3A5F" font-size="8" font-weight="800" letter-spacing="1">A-301 · GENERAL DETAILS</text>
+              </svg>
+            </div>
+            <div class="gb-discipline-copy">
+              <h3>Detailing &amp; Documentation</h3>
+              <p>Turn design models into practical, coordinated construction documentation and production information.</p>
+              <div class="gb-block-label">Capabilities</div>
+              <ul class="gb-capability-list">
+                <li><svg class="icon"><use href="#i-check"/></svg>Automatic dimensions</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>Detailed wall elevations</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>Quantity takeoffs and schedules</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>Cabinet cut lists and exploded views</li>
+              </ul>
+              <div class="gb-value-box"><span><svg class="icon"><use href="#i-check"/></svg>Customer Value</span><b>Reduce manual documentation and bridge the gap between design and construction.</b></div>
+            </div>
+          </div>
+
+          <!-- Visualization -->
+          <div class="gb-discipline-panel" id="gbPanelVis" role="tabpanel" aria-labelledby="gbTabVis" data-gbdiscipline-panel="visualization">
+            <div class="gb-visual">
+              <span class="gb-visual-tag">VISUALIZATION · PHOTOREAL RENDERING</span>
+              <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="dVisSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B2136"/><stop offset=".45" stop-color="#1E4A6C"/><stop offset=".78" stop-color="#C9825A"/><stop offset="1" stop-color="#F2B171"/></linearGradient>
+                  <linearGradient id="dVisGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4E9DA"/><stop offset=".5" stop-color="#B8D1E1"/><stop offset="1" stop-color="#4E7E9E"/></linearGradient>
+                  <linearGradient id="dVisWarm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3B5"/><stop offset="1" stop-color="#F0A55C"/></linearGradient>
+                  <radialGradient id="dVisGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD49A" stop-opacity=".6"/><stop offset="1" stop-color="#FFD49A" stop-opacity="0"/></radialGradient>
+                </defs>
+                <rect width="640" height="360" fill="url(#dVisSky)"/>
+                <circle cx="492" cy="186" r="120" fill="url(#dVisGlow)"/>
+                <circle cx="492" cy="186" r="34" fill="#FFE2B5" opacity=".92"/>
+                <g fill="#0B1E31" opacity=".82">
+                  <path d="M0 262V180h44v82zM52 262V150h34v112zM94 262V204h40v58zM572 262V166h40v96zM620 262V198h28v64z"/>
+                </g>
+                <path d="M60 262V210l118-32v84z" fill="#173A55"/>
+                <path d="M60 210l118-32v10L60 222z" fill="#2A5B7B"/>
+                <g fill="url(#dVisWarm)"><rect x="82" y="226" width="16" height="20" rx="1"/><rect x="108" y="220" width="16" height="20" rx="1"/><rect x="134" y="214" width="16" height="20" rx="1"/></g>
+                <path d="M250 262V92l102-38 102 38v170z" fill="url(#dVisGlass)"/>
+                <path d="M352 54v208" stroke="rgba(8,24,40,.4)" stroke-width="2"/>
+                <path d="M250 92l102 38 102-38" stroke="rgba(255,255,255,.65)" stroke-width="2"/>
+                <g fill="#163A56" opacity=".55">
+                  <rect x="270" y="122" width="22" height="16"/><rect x="300" y="134" width="22" height="16"/><rect x="330" y="145" width="20" height="16"/>
+                  <rect x="270" y="156" width="22" height="16"/><rect x="300" y="168" width="22" height="16"/><rect x="330" y="179" width="20" height="16"/>
+                  <rect x="270" y="190" width="22" height="16"/><rect x="300" y="202" width="22" height="16"/><rect x="330" y="213" width="20" height="16"/>
+                  <rect x="270" y="224" width="22" height="16"/><rect x="300" y="236" width="22" height="16"/><rect x="330" y="247" width="20" height="16"/>
+                  <rect x="360" y="152" width="22" height="16"/><rect x="390" y="140" width="22" height="16"/><rect x="420" y="128" width="22" height="16"/>
+                  <rect x="360" y="186" width="22" height="16"/><rect x="390" y="174" width="22" height="16"/><rect x="420" y="162" width="22" height="16"/>
+                  <rect x="360" y="220" width="22" height="16"/><rect x="390" y="208" width="22" height="16"/><rect x="420" y="196" width="22" height="16"/>
+                </g>
+                <g fill="url(#dVisWarm)">
+                  <rect x="300" y="134" width="22" height="16"/><rect x="330" y="179" width="20" height="16"/><rect x="270" y="190" width="22" height="16"/>
+                  <rect x="390" y="140" width="22" height="16"/><rect x="360" y="186" width="22" height="16"/><rect x="420" y="162" width="22" height="16"/>
+                  <rect x="300" y="236" width="22" height="16"/><rect x="390" y="208" width="22" height="16"/>
+                </g>
+                <rect x="0" y="262" width="640" height="98" fill="rgba(9,30,46,.72)"/>
+                <g opacity=".35">
+                  <path d="M250 262h204l-40 98H290z" fill="#F3B27A"/>
+                  <path d="M270 262v98M300 262v98M330 262v98M360 262v98M390 262v98M420 262v98" stroke="#0B2136" stroke-width="2" opacity=".3"/>
+                </g>
+                <path d="M0 300h200l-60 60H0zM640 300H470l40 60h130z" fill="#06182A" opacity=".8"/>
+                <g fill="#0A2033"><circle cx="70" cy="292" r="18"/><circle cx="102" cy="298" r="13"/><circle cx="560" cy="290" r="20"/></g>
+                <g stroke="rgba(255,220,180,.45)" stroke-width="1.4"><path d="M300 300h70M316 314h46M330 328h22M470 310h60"/></g>
+              </svg>
+            </div>
+            <div class="gb-discipline-copy">
+              <h3>Rendering &amp; Visualization</h3>
+              <p>Communicate design intent through compelling visual presentations with realistic materials, lighting and rendering.</p>
+              <div class="gb-block-label">Capabilities</div>
+              <ul class="gb-capability-list">
+                <li><svg class="icon"><use href="#i-check"/></svg>Material and texture design</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>Lighting setup</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>Photorealistic rendering</li>
+                <li><svg class="icon"><use href="#i-check"/></svg>Client presentations</li>
+              </ul>
+              <div class="gb-value-box"><span><svg class="icon"><use href="#i-check"/></svg>Customer Value</span><b>Communicate ideas more effectively and support confident design decisions.</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 06 / END-TO-END WORKFLOW ===================== -->
+    <section class="section section-soft gb-workflow" id="workflow">
       <div class="container">
         <div class="section-head">
           <div>
             <div class="eyebrow">END-TO-END WORKFLOW</div>
-            <h2>From base plan to coordinated handover.</h2>
+            <h2>From the First Sketch to Final Delivery</h2>
           </div>
-          <p>Click through the four stages to see the output, project team and Gstarsoft tools connected to each step.</p>
+          <p>Bring every stage of your design project together. Develop, refine, visualize and document your ideas within a connected BIM workflow.</p>
         </div>
 
-        <div class="workflow-shell">
-          <div class="workflow-tabs" role="tablist" aria-label="Architecture workflow steps">
-            <button class="workflow-tab on" type="button" role="tab" aria-selected="true" data-workflow="draft"><span>01</span><b>Prepare</b><small>DWG base plan</small></button>
-            <button class="workflow-tab" type="button" role="tab" aria-selected="false" data-workflow="model"><span>02</span><b>Model</b><small>Compare changes</small></button>
-            <button class="workflow-tab" type="button" role="tab" aria-selected="false" data-workflow="review"><span>03</span><b>Review</b><small>Collect feedback</small></button>
-            <button class="workflow-tab" type="button" role="tab" aria-selected="false" data-workflow="deliver"><span>04</span><b>Deliver</b><small>Verify handover</small></button>
-          </div>
-
-          <div class="workflow-detail">
-            <div class="workflow-copy">
-              <div class="eyebrow" id="workflowKicker">01 / DRAFT</div>
-              <h3 id="workflowTitle">Prepare the DWG base</h3>
-              <p id="workflowDescription">Set layers, units, templates and drawing standards so every sheet starts from the same controlled project base.</p>
-            </div>
-            <div class="workflow-meta">
-              <div><span>Typical output</span><b id="workflowOutput">Controlled base drawing</b></div>
-              <div><span>Gstarsoft tools</span><b id="workflowTools">GstarCAD 2027</b></div>
-              <div><span>Project team</span><b id="workflowTeam">Architecture designers</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-soft" id="stories">
-      <div class="container">
-        <div class="section-head stories-head">
-          <div>
-            <div class="eyebrow">CUSTOMER SUCCESS STORIES</div>
-            <h2>How architecture teams apply the workflow.</h2>
-          </div>
-          <a class="btn btn-secondary" href="../overseas-site-prototype-v3/#os12">View all customer stories <svg class="icon"><use href="#i-arrow"/></svg></a>
-        </div>
-
-        <div class="story-filters" aria-label="Filter customer stories">
-          <button class="on" type="button" data-filter="all">All stories</button>
-          <button type="button" data-filter="bim">BIM coordination</button>
-          <button type="button" data-filter="drafting">Drawing production</button>
-          <button type="button" data-filter="review">Site review</button>
-        </div>
-
-        <div class="story-grid" id="storyGrid">
-          <article class="story-card" data-focus="bim">
-            <div class="story-art story-art-a">
-              <span class="sample-flag">SAMPLE STORY LAYOUT</span>
-              <svg viewBox="0 0 430 230" fill="none" aria-hidden="true">
-                <path d="M48 72h140v110H48zM204 54h80v128h-80zM300 90h82v92h-82z" stroke="rgba(127,212,245,.68)" stroke-width="1.8"/>
-                <path d="M48 126h140M118 72v110M204 118h80M300 136h82" stroke="rgba(127,212,245,.32)"/>
-                <rect x="220" y="88" width="76" height="54" stroke="#F26522" stroke-width="1.8" stroke-dasharray="5 4"/>
-                <circle cx="258" cy="115" r="12" stroke="#F26522"/>
-              </svg>
-            </div>
-            <div class="story-body">
-              <div class="story-meta"><span>Europe</span><i>Architecture studio</i></div>
-              <h3>Keeping plan revisions aligned across a live project.</h3>
-              <p>A shared revision path connects the base plan with the model review set, giving designers and reviewers one current reference.</p>
-              <div class="story-tags"><span>GstarCAD</span><span>GstarBIM</span></div>
-            </div>
+        <div class="gb-stages">
+          <article class="gb-stage-card">
+            <div class="gb-stage-head"><span class="gb-stage-no">01</span><span class="gb-stage-name">Concept &amp; Planning</span></div>
+            <p>Import existing drawings, develop spatial layouts and explore early design ideas.</p>
+            <div class="gb-output"><span>Typical Output</span><b>Concept plans &amp; preliminary design</b></div>
           </article>
-
-          <article class="story-card" data-focus="review">
-            <div class="story-art story-art-b">
-              <span class="sample-flag">SAMPLE STORY LAYOUT</span>
-              <svg viewBox="0 0 430 230" fill="none" aria-hidden="true">
-                <path d="M74 44 322 72 292 194 44 166z" stroke="rgba(127,212,245,.56)"/>
-                <path d="m112 82 145 15-17 76-145-16z" stroke="#7FD4F5" stroke-width="1.6"/>
-                <circle cx="218" cy="124" r="16" fill="#F26522"/>
-                <path d="M218 115v18M209 124h18" stroke="#fff" stroke-width="1.4"/>
-                <path d="M234 124h72" stroke="#F26522" stroke-dasharray="5 4"/>
-              </svg>
-            </div>
-            <div class="story-body">
-              <div class="story-meta"><span>APAC</span><i>Multi-discipline project</i></div>
-              <h3>Coordinating a project review around one model.</h3>
-              <p>Architectural, MEP and structural comments are grouped against the same model revision before issue to the wider team.</p>
-              <div class="story-tags"><span>GstarBIM</span><span>DWG FastView</span></div>
-            </div>
+          <article class="gb-stage-card">
+            <div class="gb-stage-head"><span class="gb-stage-no">02</span><span class="gb-stage-name">BIM Modeling</span></div>
+            <p>Develop intelligent building models with parametric architectural components.</p>
+            <div class="gb-output"><span>Typical Output</span><b>Data-rich BIM model</b></div>
           </article>
-
-          <article class="story-card" data-focus="drafting">
-            <div class="story-art story-art-c">
-              <span class="sample-flag">SAMPLE STORY LAYOUT</span>
-              <svg viewBox="0 0 430 230" fill="none" aria-hidden="true">
-                <path d="M72 54h286v132H72z" stroke="rgba(127,212,245,.55)"/>
-                <path d="M102 84h96v70h-96zM214 84h112v40H214zM214 138h112v16H214zM102 166h224" stroke="rgba(127,212,245,.68)" stroke-width="1.6"/>
-                <path d="M120 54v132M286 54v132" stroke="rgba(127,212,245,.26)"/>
-                <path d="M123 72h98" stroke="#F26522" stroke-width="3"/>
-              </svg>
-            </div>
-            <div class="story-body">
-              <div class="story-meta"><span>Global</span><i>Growing design team</i></div>
-              <h3>Standardizing drawing production across the studio.</h3>
-              <p>A shared template, layer structure and plot convention shorten new-project setup and keep sheet sets consistent.</p>
-              <div class="story-tags"><span>GstarCAD</span><span>Templates</span></div>
-            </div>
+          <article class="gb-stage-card">
+            <div class="gb-stage-head"><span class="gb-stage-no">03</span><span class="gb-stage-name">Detailed Design</span></div>
+            <p>Refine interior spaces, custom furniture, materials and construction details.</p>
+            <div class="gb-output"><span>Typical Output</span><b>Detailed interior &amp; architectural design</b></div>
+          </article>
+          <article class="gb-stage-card">
+            <div class="gb-stage-head"><span class="gb-stage-no">04</span><span class="gb-stage-name">Technical Documentation</span></div>
+            <p>Generate coordinated drawings, schedules, dimensions and material quantities.</p>
+            <div class="gb-output"><span>Typical Output</span><b>Construction drawings &amp; schedules</b></div>
+          </article>
+          <article class="gb-stage-card">
+            <div class="gb-stage-head"><span class="gb-stage-no">05</span><span class="gb-stage-name">Visualization &amp; Presentation</span></div>
+            <p>Present design proposals with realistic materials, lighting and rendered images.</p>
+            <div class="gb-output"><span>Typical Output</span><b>Client-ready visual presentations</b></div>
+          </article>
+          <article class="gb-stage-card">
+            <div class="gb-stage-head"><span class="gb-stage-no">06</span><span class="gb-stage-name">Collaboration &amp; Delivery</span></div>
+            <p>Exchange models and documentation with project stakeholders through supported formats.</p>
+            <div class="gb-output"><span>Typical Output</span><b>DWG, IFC and project deliverables</b></div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="rollout">
+    <!-- ===================== 07 / CUSTOMER SUCCESS STORIES ===================== -->
+    <section class="section gb-stories" id="stories">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow">LOCAL IMPLEMENTATION &amp; SUPPORT</div>
-            <h2>A rollout path that fits a real project team.</h2>
+            <div class="eyebrow">CUSTOMER SUCCESS STORIES</div>
+            <h2>Real Projects. Real Results.</h2>
           </div>
-          <p>Start with one representative project, validate the drawing and model workflow, then build a repeatable rollout plan.</p>
+          <p>Discover how architects and interior designers use GstarBIM to turn complex design requirements into practical project outcomes.</p>
         </div>
 
-        <div class="rollout-rail">
-          <div class="rollout-step">
-            <span>01</span>
-            <h3>Compatibility check</h3>
-            <p>Validate drawings, templates, blocks, xrefs and plotting output against the project requirements.</p>
-          </div>
-          <div class="rollout-step">
-            <span>02</span>
-            <h3>Pilot project</h3>
-            <p>Run one live architecture project through the connected drafting and review workflow.</p>
-          </div>
-          <div class="rollout-step">
-            <span>03</span>
-            <h3>Team training</h3>
-            <p>Prepare designers, BIM coordinators and reviewers for shared standards and review routines.</p>
-          </div>
-          <div class="rollout-step">
-            <span>04</span>
-            <h3>Local support</h3>
-            <p>Keep implementation, training and licensing support close to the project team.</p>
-          </div>
-        </div>
+        <div class="gb-story-grid">
+          <article class="gb-story-card">
+            <div class="gb-story-art">
+              <span class="gb-case-tag">CASE 01 · INTERIOR AWARD</span>
+              <svg viewBox="0 0 400 220" fill="none" aria-hidden="true">
+                <defs><linearGradient id="s1bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8EFE2"/><stop offset="1" stop-color="#E6D1B6"/></linearGradient></defs>
+                <rect width="400" height="220" fill="url(#s1bg)"/>
+                <rect x="0" y="172" width="400" height="48" fill="#CDAE8C"/>
+                <rect x="236" y="30" width="120" height="120" rx="4" fill="#BFE0F1" stroke="#A98666" stroke-width="4"/>
+                <path d="M296 32v116M238 88h116" stroke="#A98666" stroke-width="3"/>
+                <rect x="52" y="128" width="180" height="44" rx="10" fill="#C4673F"/><rect x="64" y="108" width="156" height="34" rx="9" fill="#D87B4E"/>
+                <rect x="76" y="112" width="60" height="24" rx="6" fill="#F2C57C"/><rect x="146" y="112" width="60" height="24" rx="6" fill="#7FB7C9"/>
+                <rect x="96" y="148" width="30" height="18" rx="4" fill="#8A4427"/><rect x="176" y="148" width="30" height="18" rx="4" fill="#8A4427"/>
+                <path d="M330 64v76" stroke="#B98A45" stroke-width="4"/><path d="M312 140h36" stroke="#B98A45" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="330" cy="48" r="26" fill="#F2B45A"/><path d="m330 31 5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2z" fill="#fff"/>
+                <rect x="46" y="94" width="52" height="36" rx="2" fill="#F7EFE4" stroke="#A98666" stroke-width="4"/>
+                <circle cx="72" cy="112" r="10" fill="#E7A86B"/>
+              </svg>
+            </div>
+            <div class="gb-story-body">
+              <div class="gb-story-meta"><span>AWARD-WINNING</span><i></i><span>INTERIOR DESIGN</span></div>
+              <h3>Award-Winning Interior Design</h3>
+              <p>From spatial design to detailed documentation and visualization.</p>
+              <a class="text-link" href="../customer-stories-prototype-v1/#stories">Read Customer Story <svg class="icon"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
 
-        <div class="rollout-cta">
-          <div><strong>Need a local architecture workflow review?</strong><span>Connect with an authorized partner for a compatibility check and rollout planning.</span></div>
-          <a class="btn btn-secondary" href="../overseas-site-prototype-v3/#os09">Find a Local Reseller <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <article class="gb-story-card">
+            <div class="gb-story-art">
+              <span class="gb-case-tag">CASE 02 · BIM EXCELLENCE</span>
+              <svg viewBox="0 0 400 220" fill="none" aria-hidden="true">
+                <defs><linearGradient id="s2bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071C31"/><stop offset="1" stop-color="#0F4468"/></linearGradient></defs>
+                <rect width="400" height="220" fill="url(#s2bg)"/>
+                <g stroke="rgba(127,212,245,.08)" stroke-width="1"><path d="M0 55h400M0 110h400M0 165h400M80 0v220M160 0v220M240 0v220M320 0v220"/></g>
+                <g stroke="rgba(127,212,245,.38)" stroke-width="1.2">
+                  <circle cx="300" cy="108" r="72"/><ellipse cx="300" cy="108" rx="32" ry="72"/><path d="M228 108h144M246 66c34 18 74 18 108 0M246 150c34-18 74-18 108 0"/>
+                </g>
+                <g>
+                  <path d="M92 186V92l44-22 44 22v94z" fill="rgba(21,83,214,.4)" stroke="#7FD4F5" stroke-width="1.6"/>
+                  <path d="M136 70v116M92 112l44 20 44-20" stroke="rgba(127,212,245,.5)" stroke-width="1.2"/>
+                  <g fill="#FFD9A0"><rect x="104" y="108" width="12" height="10"/><rect x="122" y="116" width="12" height="10"/><rect x="152" y="106" width="12" height="10"/><rect x="104" y="140" width="12" height="10"/><rect x="152" y="138" width="12" height="10"/></g>
+                  <path d="M92 186h88" stroke="#7FD4F5" stroke-width="1.6"/>
+                </g>
+                <g stroke="#F26522" stroke-width="1.4" stroke-dasharray="4 4"><path d="M180 92l84 16M180 150l56-24"/></g>
+                <circle cx="180" cy="92" r="4" fill="#F26522"/><circle cx="180" cy="150" r="4" fill="#F26522"/>
+                <ellipse cx="300" cy="190" rx="120" ry="12" fill="rgba(0,0,0,.25)"/>
+              </svg>
+            </div>
+            <div class="gb-story-body">
+              <div class="gb-story-meta"><span>INTERNATIONAL</span><i></i><span>BIM EXCELLENCE</span></div>
+              <h3>International BIM Excellence</h3>
+              <p>Explore how designers deliver creative projects through connected BIM workflows.</p>
+              <a class="text-link" href="../customer-stories-prototype-v1/#stories">Read Customer Story <svg class="icon"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
+
+          <article class="gb-story-card">
+            <div class="gb-story-art">
+              <span class="gb-case-tag">CASE 03 · HERITAGE MODELING</span>
+              <svg viewBox="0 0 400 220" fill="none" aria-hidden="true">
+                <defs><linearGradient id="s3bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A2638"/><stop offset="1" stop-color="#123E4A"/></linearGradient></defs>
+                <rect width="400" height="220" fill="url(#s3bg)"/>
+                <circle cx="316" cy="52" r="26" fill="#F4D9A5" opacity=".85"/>
+                <g stroke="rgba(127,212,245,.07)" stroke-width="1"><path d="M0 55h400M0 110h400M0 165h400M80 0v220M160 0v220M240 0v220M320 0v220"/></g>
+                <ellipse cx="200" cy="192" rx="130" ry="14" fill="rgba(0,0,0,.3)"/>
+                <g stroke="#E9C27A" stroke-width="1.8" stroke-linejoin="round">
+                  <path d="M92 138c34-4 58-22 68-46h80c10 24 34 42 68 46" fill="rgba(233,194,122,.12)"/>
+                  <path d="M76 138h248" stroke-width="2.4"/>
+                  <path d="M126 138c8-16 24-26 44-28M274 138c-8-16-24-26-44-28"/>
+                  <path d="M138 152v38M262 152v38M170 152v38M230 152v38M200 152v38" stroke="rgba(233,194,122,.8)"/>
+                  <path d="M120 190h160M108 200h184" stroke-width="2.2"/>
+                  <path d="M200 92V62M188 74h24" stroke-width="1.4"/>
+                </g>
+                <g stroke="#7FD4F5" stroke-width="1" opacity=".7" stroke-dasharray="3 4">
+                  <path d="M200 42v22M200 42h84"/>
+                </g>
+                <circle cx="200" cy="42" r="3.5" fill="#7FD4F5"/>
+                <g stroke="rgba(127,212,245,.4)" stroke-width="1"><path d="M84 196h-34M316 196h36M86 196v-30M318 196v-30"/></g>
+                <circle cx="64" cy="176" r="12" fill="#1A4A4F"/><circle cx="340" cy="176" r="12" fill="#1A4A4F"/>
+              </svg>
+            </div>
+            <div class="gb-story-body">
+              <div class="gb-story-meta"><span>HERITAGE</span><i></i><span>TRADITIONAL ARCHITECTURE</span></div>
+              <h3>Digital Preservation of Traditional Architecture</h3>
+              <p>Preserving architectural knowledge through detailed parametric BIM modeling.</p>
+              <a class="text-link" href="../customer-stories-prototype-v1/#stories">Read Customer Story <svg class="icon"><use href="#i-arrow"/></svg></a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-soft" id="faq">
+    <!-- ===================== 08 / LEARNING & SUPPORT ===================== -->
+    <section class="section section-soft gb-learning" id="learning">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">LEARNING &amp; SUPPORT</div>
+            <h2>Learn with Confidence. Grow with Support.</h2>
+          </div>
+          <p>Whether you are transitioning from CAD to BIM or expanding your existing BIM expertise, GstarBIM provides structured learning resources and professional technical support to help you get started and continue improving.</p>
+        </div>
+
+        <div class="gb-learning-grid">
+          <aside class="gb-learning-intro">
+            <div class="eyebrow">STRUCTURED LEARNING SERIES</div>
+            <h3>Your BIM Learning Journey</h3>
+            <p>From foundational skills to advanced professional workflows.</p>
+            <div class="gb-level-legend">
+              <span class="gb-level beginner">Beginner</span>
+              <span class="gb-level intermediate">Intermediate</span>
+              <span class="gb-level advanced">Advanced</span>
+            </div>
+            <div class="gb-support-card">
+              <span class="gb-support-tag"><svg class="icon"><use href="#i-help"/></svg>TECHNICAL SUPPORT</span>
+              <h4>Professional support at every step</h4>
+              <p>Structured learning resources and professional technical support help your team get started and keep improving.</p>
+              <div class="gb-support-actions">
+                <a class="btn btn-secondary btn-sm" href="../download-center-prototype-v1/#faq">Visit Help Center</a>
+                <a class="btn btn-primary btn-sm" href="../contact-technical-support-prototype-v1/">Contact Technical Support</a>
+              </div>
+            </div>
+          </aside>
+
+          <div class="gb-course-list">
+            <article class="gb-course-card">
+              <div class="gb-course-no">01</div>
+              <div class="gb-course-main">
+                <div class="gb-course-head"><h3>Architectural Design — Fundamentals</h3><span class="gb-level beginner">Beginner</span></div>
+                <p>Building elements, CAD import and essential architectural modeling.</p>
+              </div>
+            </article>
+            <article class="gb-course-card">
+              <div class="gb-course-no">02</div>
+              <div class="gb-course-main">
+                <div class="gb-course-head"><h3>Architectural Design — Intermediate</h3><span class="gb-level intermediate">Intermediate</span></div>
+                <p>Complex buildings, roof design, detailing and documentation.</p>
+              </div>
+            </article>
+            <article class="gb-course-card">
+              <div class="gb-course-no">03</div>
+              <div class="gb-course-main">
+                <div class="gb-course-head"><h3>Interior Design — Fundamentals</h3><span class="gb-level beginner">Beginner</span></div>
+                <p>Space planning, furniture, materials and basic visualization.</p>
+              </div>
+            </article>
+            <article class="gb-course-card">
+              <div class="gb-course-no">04</div>
+              <div class="gb-course-main">
+                <div class="gb-course-head"><h3>Design &amp; Visualization — Intermediate</h3><span class="gb-level intermediate">Intermediate</span></div>
+                <p>Bespoke furniture, lighting, materials and realistic rendering.</p>
+              </div>
+            </article>
+            <article class="gb-course-card">
+              <div class="gb-course-no">05</div>
+              <div class="gb-course-main">
+                <div class="gb-course-head"><h3>Advanced BIM Workflows</h3><span class="gb-level advanced">Advanced</span></div>
+                <p>Custom components, design phases, complex modeling, documentation and collaboration.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 09 / FAQ ===================== -->
+    <section class="section gb-faq" id="faq">
       <div class="container faq-layout">
         <div class="faq-intro">
-          <div class="eyebrow">ARCHITECTURE FAQ</div>
-          <h2>Questions before the next project starts.</h2>
-          <p>Practical answers for design teams evaluating a new CAD and BIM workflow.</p>
+          <div class="eyebrow">FAQ</div>
+          <h2>Questions before your next project starts.</h2>
+          <p>Practical answers for teams evaluating GstarBIM for architecture and interior projects.</p>
         </div>
         <div class="faq-list">
-          <div class="faq-item">
-            <button type="button" aria-expanded="true"><span>Can GstarCAD open our existing architecture DWG files?</span><svg class="icon"><use href="#i-chevron"/></svg></button>
-            <div class="faq-panel"><p>Yes. GstarCAD opens mainstream DWG versions and is designed to preserve layers, line types, blocks, text styles and plot conventions. Run a compatibility check with representative project drawings before rollout.</p></div>
+          <div class="faq-item open">
+            <button type="button" aria-expanded="true"><span>Can GstarBIM reuse our existing DWG drawings?</span><svg class="icon"><use href="#i-chevron"/></svg></button>
+            <div class="faq-panel"><p>Yes. GstarBIM imports existing DWG and DXF drawings as a foundation for BIM modeling, so your team can reuse CAD assets and transition to BIM at its own pace.</p></div>
           </div>
           <div class="faq-item">
-            <button type="button" aria-expanded="false"><span>How does GstarBIM fit with 2D drawings?</span><svg class="icon"><use href="#i-chevron"/></svg></button>
-            <div class="faq-panel"><p>GstarBIM supports model-based coordination alongside DWG production, so architecture teams can compare plan revisions with model changes and route comments through one project review path.</p></div>
+            <button type="button" aria-expanded="false"><span>Which file formats and platforms does GstarBIM work with?</span><svg class="icon"><use href="#i-chevron"/></svg></button>
+            <div class="faq-panel"><p>GstarBIM supports 50+ file formats and openBIM exchange. Teams can exchange DWG and DXF with GstarCAD or AutoCAD, RVT and RFA resources with Revit, IFC models with Archicad and other openBIM tools, plus SketchUp concepts, point cloud data and visualization assets.</p></div>
           </div>
           <div class="faq-item">
-            <button type="button" aria-expanded="false"><span>Can the project team review drawings on site?</span><svg class="icon"><use href="#i-chevron"/></svg></button>
-            <div class="faq-panel"><p>DWG FastView allows designers and site teams to open, measure and mark up drawings on desktop, tablet or phone, keeping field feedback attached to the relevant drawing.</p></div>
+            <button type="button" aria-expanded="false"><span>Can GstarBIM produce construction drawings and schedules from the model?</span><svg class="icon"><use href="#i-chevron"/></svg></button>
+            <div class="faq-panel"><p>Yes. Model-based documentation generates plans, elevations, sections, dimensions, schedules and quantity takeoffs directly from the BIM model, and DWG export delivers drawings to collaborators who continue to work in traditional CAD environments.</p></div>
           </div>
           <div class="faq-item">
-            <button type="button" aria-expanded="false"><span>What does a local partner help with?</span><svg class="icon"><use href="#i-chevron"/></svg></button>
-            <div class="faq-panel"><p>Authorized partners can support compatibility checks, pilot planning, training, migration questions, licensing and local technical assistance.</p></div>
+            <button type="button" aria-expanded="false"><span>Does GstarBIM cover interior design and visualization?</span><svg class="icon"><use href="#i-chevron"/></svg></button>
+            <div class="faq-panel"><p>Yes. Integrated design tools cover architectural design, interior and furniture design, detailing and documentation, and rendering and visualization within one connected BIM environment.</p></div>
           </div>
           <div class="faq-item">
-            <button type="button" aria-expanded="false"><span>Can we start with one limited pilot project?</span><svg class="icon"><use href="#i-chevron"/></svg></button>
-            <div class="faq-panel"><p>Yes. Start with one live project and a representative drawing set, confirm templates and workflows, then plan a wider rollout with the local partner team.</p></div>
+            <button type="button" aria-expanded="false"><span>What learning resources are available for new BIM users?</span><svg class="icon"><use href="#i-chevron"/></svg></button>
+            <div class="faq-panel"><p>GstarBIM offers five structured learning series across Beginner, Intermediate and Advanced levels, covering architectural design, interior design, design and visualization, and advanced BIM workflows.</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" aria-expanded="false"><span>How can we try GstarBIM or request a demo?</span><svg class="icon"><use href="#i-chevron"/></svg></button>
+            <div class="faq-panel"><p>Start with a free trial, request a demo from the Gstarsoft sales team, or find a local reseller for pricing and implementation support in your region.</p></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="final-cta">
+    <!-- ===================== FINAL CTA ===================== -->
+    <section class="final-cta gb-final" id="finalCta">
       <div class="container final-cta-inner">
         <div>
           <div class="eyebrow cyan">NEXT STEP</div>
-          <h2>Bring architecture drawings and BIM models into one connected workflow.</h2>
-          <p>Start with a real project, validate compatibility and plan the rollout with Gstarsoft and a local partner.</p>
+          <h2>Your Next Project Starts with GstarBIM.</h2>
+          <p>Experience a more connected, flexible and complete BIM design workflow.</p>
         </div>
         <div class="final-actions">
-          <a class="btn btn-store btn-lg" href="../v4/index.html">Start Free Trial</a>
-          <a class="btn btn-white btn-lg" href="../v4/index.html">Talk to Sales</a>
-          <a class="btn btn-outline-light btn-lg" href="../overseas-site-prototype-v3/#os09">Find a Reseller</a>
+          <a class="btn btn-store btn-lg" href="../download-center-prototype-v1/">Start Free Trial</a>
+          <a class="btn btn-white btn-lg" href="../contact-sales-prototype-v1/">Request a Demo</a>
+          <a class="btn btn-outline-light btn-lg" href="../reseller-locator-prototype-v1/">Find a Reseller</a>
         </div>
       </div>
     </section>
