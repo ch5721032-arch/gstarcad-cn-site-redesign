@@ -93,62 +93,6 @@
   });
   document.querySelectorAll(".mobile-panel a").forEach((link) => link.addEventListener("click", closeDrawer));
 
-  /* Key milestones */
-  const milestones = {
-    2024: {
-      title: "100 million users worldwide",
-      text: "Gstarsoft released GstarCAD 365 and the first English version of GstarCAD for Linux. Users of DWG FastView and GstarCAD exceeded 100 million worldwide.",
-    },
-    2023: {
-      title: "Listed on the SSE STAR Market",
-      text: "Gstarsoft Co., Ltd. was listed on the Shanghai Stock Exchange STAR Market.",
-    },
-    2020: {
-      title: "GstarCAD 3D released",
-      text: "Gstarsoft released GstarCAD 3D, expanding the product family into 3D design workflows.",
-    },
-    2018: {
-      title: "GstarCAD Collaboration launched",
-      text: "Gstarsoft released GstarCAD Collaboration to support connected project workflows.",
-    },
-    2016: {
-      title: "Cloud and architecture products",
-      text: "Gstarsoft launched the DWG FastView cloud service, My Cloud, and released GstarCAD Architecture.",
-    },
-    2014: {
-      title: "DWG FastView and Mechanical",
-      text: "Gstarsoft released the DWG FastView series for mobile, PC and Web, and introduced GstarCAD Mechanical, an ACM-compatible mechanical CAD product.",
-    },
-    2011: {
-      title: "First CAD mobile app",
-      text: "Gstarsoft released GstarCAD MC, its first CAD mobile application.",
-    },
-    2010: {
-      title: "WIPO intellectual property award",
-      text: "Gstarsoft won the WIPO Award for Protection of Intellectual Property.",
-    },
-    2009: {
-      title: "CMMI Level 3",
-      text: "Gstarsoft qualified for CMMI Level 3.",
-    },
-    2007: {
-      title: "International business begins",
-      text: "Gstarsoft released the first English version of GstarCAD and started its international business.",
-    },
-    2003: {
-      title: "First GstarCAD release",
-      text: "Gstarsoft released the first version of GstarCAD.",
-    },
-    2001: {
-      title: "Gstarsoft incorporated",
-      text: "Gstarsoft Co., Ltd. was incorporated and established a software park dedicated to independent development of platform software.",
-    },
-    1992: {
-      title: "The beginning in Beijing",
-      text: "The predecessor of Gstarsoft was established in Beijing.",
-    },
-  };
-
   /* History timeline — vertical scroll with synced year display */
   const timelineScroll = document.getElementById("timelineScroll");
   const timelineItems = [...document.querySelectorAll(".timeline-item")];

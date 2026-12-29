@@ -8,6 +8,7 @@
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/about.css">
+  <link rel="stylesheet" href="assets/about-v2.css">
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -137,10 +138,12 @@
         <div class="about-hero-grid">
           <div>
             <div class="eyebrow">ABOUT GSTARSOFT</div>
-            <h1>Independent CAD software since 1992.</h1>
-            <p>From its predecessor in Beijing to a global CAD software provider, Gstarsoft focuses on independent platform development and practical tools for design and engineering teams.</p>
+            <h1>About Gstarsoft</h1>
+            <p class="about-hero-sub">Driving Design Innovation with CAD Technology</p>
+            <p>With over 20 years of expertise in CAD development, Gstarsoft delivers innovative 2D CAD, 3D CAD, BIM, cloud-based CAD and AI-powered CAD solutions for design and engineering professionals worldwide.</p>
             <div class="about-hero-actions">
-              <a class="btn btn-primary btn-lg" href="#milestones">Explore our history <svg class="icon"><use href="#i-arrow"/></svg></a>
+              <button class="btn btn-primary btn-lg" id="aboutCompanyBtn" type="button" aria-haspopup="dialog" aria-controls="aboutCompanyModal">About Our Company <svg class="icon"><use href="#i-arrow"/></svg></button>
+              <a class="btn btn-outline-light btn-lg" href="#milestones">Explore our history <svg class="icon"><use href="#i-arrow"/></svg></a>
             </div>
           </div>
                     <div class="heritage-panel about-video-panel" data-slot="Hero video">
@@ -156,104 +159,207 @@
       </div>
     </section>
 
-    <section class="about-products-section">
-      <div class="container">
-        <div class="section-head">
-          <div><div class="eyebrow">WHAT WE DO</div><h2>CAD software for design and engineering teams.</h2></div>
-          <p>Gstarsoft develops DWG-native CAD, mechanical drafting, BIM, viewing and collaboration products for architecture, engineering and manufacturing workflows.</p>
-        </div>
-        <div class="about-product-grid">
-          <article class="about-product-card"><span class="tag">2D / 3D CAD</span><h3>GstarCAD 2027</h3><p>Professional DWG-compatible CAD for 2D drafting, 3D modeling and design documentation.</p><a class="text-link" href="../product-detail-prototype-20261210/">View product <svg class="icon"><use href="#i-arrow"/></svg></a></article>
-          <article class="about-product-card"><span class="tag">Mechanical</span><h3>GstarCAD Mechanical 2027</h3><p>Mechanical drafting tools for standard parts, dimensions, annotations and manufacturing drawings.</p><a class="text-link" href="../product-detail-prototype-20261210/">View product <svg class="icon"><use href="#i-arrow"/></svg></a></article>
-          <article class="about-product-card"><span class="tag">BIM</span><h3>GstarBIM 2027</h3><p>BIM modeling and documentation for multi-discipline architecture and engineering teams.</p><a class="text-link" href="../product-detail-prototype-20261210/">View product <svg class="icon"><use href="#i-arrow"/></svg></a></article>
-          <article class="about-product-card"><span class="tag orange-tag">Viewing &amp; Collaboration</span><h3>DWG FastView &amp; GstarCAD 365</h3><p>Cross-device viewing, editing, markup and cloud-based collaboration for project teams.</p><a class="text-link" href="../product-detail-prototype-20261210/">View product <svg class="icon"><use href="#i-arrow"/></svg></a></article>
-        </div>
-      </div>
-    </section>
-
-        <section class="milestones-section" id="milestones">
+<section class="milestones-section" id="milestones">
       <div class="container">
         <div class="section-head">
           <div><div class="eyebrow">KEY MILESTONES</div><h2>History of Gstarsoft.</h2></div>
-          <p>Scroll the timeline up and down to explore key moments in the company's product, technology and international growth.</p>
+          <p>Key moments in Gstarsoft’s product, technology and international growth.</p>
         </div>
         <div class="timeline-layout">
           <aside class="timeline-year-panel" aria-hidden="true">
             <span class="timeline-year-label">YEAR</span>
-            <strong class="timeline-year-big" id="timelineYear">2024</strong>
-            <span class="timeline-count" id="timelineCount">01 / 13</span>
+            <strong class="timeline-year-big" id="timelineYear">2025</strong>
+            <span class="timeline-count" id="timelineCount">01 / 14</span>
           </aside>
           <div class="timeline-scroll" id="timelineScroll" tabindex="0" role="region" aria-label="Gstarsoft history timeline. Scroll up and down to move through the years.">
             <ol class="timeline-list">
-              <li class="timeline-item is-active" data-year="2024" tabindex="0">
+              <li class="timeline-item is-active" data-year="2025" tabindex="0">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <span class="timeline-year">2025</span>
+                <div class="timeline-card">
+                  <ul class="timeline-points">
+                    <li>Acquired Hungary-based CadLine and established Hawk3D to expand Gstarsoft’s global BIM business.</li>
+                    <li>Began exploring CAD + AI integration.</li>
+                  </ul>
+                </div>
+              </li>
+              <li class="timeline-item" data-year="2024" tabindex="0">
                 <span class="timeline-marker" aria-hidden="true"></span>
                 <span class="timeline-year">2024</span>
-                <div class="timeline-card"><h3>100 million users worldwide</h3><p>Gstarsoft released GstarCAD 365 and the first English version of GstarCAD for Linux. Users of DWG FastView and GstarCAD exceeded 100 million worldwide.</p></div>
+                <div class="timeline-card">
+                  <ul class="timeline-points">
+                    <li>Released GstarCAD 365.</li>
+                    <li>Released the first English version of GstarCAD for Linux.</li>
+                    <li>DWG FastView and GstarCAD surpassed a combined 100 million users worldwide.</li>
+                  </ul>
+                </div>
               </li>
               <li class="timeline-item" data-year="2023" tabindex="0">
                 <span class="timeline-marker" aria-hidden="true"></span>
                 <span class="timeline-year">2023</span>
-                <div class="timeline-card"><h3>Listed on the SSE STAR Market</h3><p>Gstarsoft Co., Ltd. was listed on the Shanghai Stock Exchange STAR Market.</p></div>
+                <div class="timeline-card">
+                  <ul class="timeline-points">
+                    <li>Gstarsoft Co., Ltd. was listed on the SSE STAR Market.</li>
+                    <li>Released Houseplan.</li>
+                  </ul>
+                </div>
               </li>
               <li class="timeline-item" data-year="2020" tabindex="0">
                 <span class="timeline-marker" aria-hidden="true"></span>
                 <span class="timeline-year">2020</span>
-                <div class="timeline-card"><h3>GstarCAD 3D released</h3><p>Gstarsoft released GstarCAD 3D, expanding the product family into 3D design workflows.</p></div>
+                <div class="timeline-card">
+                  <ul class="timeline-points">
+                    <li>Released GstarCAD 3D.</li>
+                  </ul>
+                </div>
               </li>
               <li class="timeline-item" data-year="2018" tabindex="0">
                 <span class="timeline-marker" aria-hidden="true"></span>
                 <span class="timeline-year">2018</span>
-                <div class="timeline-card"><h3>GstarCAD Collaboration launched</h3><p>Gstarsoft released GstarCAD Collaboration to support connected project workflows.</p></div>
+                <div class="timeline-card">
+                  <ul class="timeline-points">
+                    <li>Released GstarCAD Collaboration.</li>
+                  </ul>
+                </div>
               </li>
               <li class="timeline-item" data-year="2016" tabindex="0">
                 <span class="timeline-marker" aria-hidden="true"></span>
                 <span class="timeline-year">2016</span>
-                <div class="timeline-card"><h3>Cloud and architecture products</h3><p>Gstarsoft launched the DWG FastView cloud service, My Cloud, and released GstarCAD Architecture.</p></div>
+                <div class="timeline-card">
+                  <ul class="timeline-points">
+                    <li>Launched DWG FastView’s cloud service (My Cloud).</li>
+                    <li>Released GstarCAD Architecture.</li>
+                  </ul>
+                </div>
               </li>
               <li class="timeline-item" data-year="2014" tabindex="0">
                 <span class="timeline-marker" aria-hidden="true"></span>
                 <span class="timeline-year">2014</span>
-                <div class="timeline-card"><h3>DWG FastView and Mechanical</h3><p>Gstarsoft released the DWG FastView series for mobile, PC and Web, and introduced GstarCAD Mechanical, an ACM-compatible mechanical CAD product.</p></div>
+                <div class="timeline-card">
+                  <ul class="timeline-points">
+                    <li>Released the DWG FastView product series for mobile, desktop and web platforms.</li>
+                    <li>Released GstarCAD Mechanical, the world’s only ACM-compatible mechanical CAD software.</li>
+                  </ul>
+                </div>
               </li>
               <li class="timeline-item" data-year="2011" tabindex="0">
                 <span class="timeline-marker" aria-hidden="true"></span>
                 <span class="timeline-year">2011</span>
-                <div class="timeline-card"><h3>First CAD mobile app</h3><p>Gstarsoft released GstarCAD MC, its first CAD mobile application.</p></div>
+                <div class="timeline-card">
+                  <ul class="timeline-points">
+                    <li>Released the first mobile CAD application, GstarCAD MC.</li>
+                  </ul>
+                </div>
               </li>
               <li class="timeline-item" data-year="2010" tabindex="0">
                 <span class="timeline-marker" aria-hidden="true"></span>
                 <span class="timeline-year">2010</span>
-                <div class="timeline-card"><h3>WIPO intellectual property award</h3><p>Gstarsoft won the WIPO Award for Protection of Intellectual Property.</p></div>
+                <div class="timeline-card">
+                  <ul class="timeline-points">
+                    <li>Received the WIPO Award for Protection of Intellectual Property.</li>
+                  </ul>
+                </div>
               </li>
               <li class="timeline-item" data-year="2009" tabindex="0">
                 <span class="timeline-marker" aria-hidden="true"></span>
                 <span class="timeline-year">2009</span>
-                <div class="timeline-card"><h3>CMMI Level 3</h3><p>Gstarsoft qualified for CMMI Level 3.</p></div>
+                <div class="timeline-card">
+                  <ul class="timeline-points">
+                    <li>Achieved CMMI Level 3.</li>
+                  </ul>
+                </div>
               </li>
               <li class="timeline-item" data-year="2007" tabindex="0">
                 <span class="timeline-marker" aria-hidden="true"></span>
                 <span class="timeline-year">2007</span>
-                <div class="timeline-card"><h3>International business begins</h3><p>Gstarsoft released the first English version of GstarCAD and started its international business.</p></div>
+                <div class="timeline-card">
+                  <ul class="timeline-points">
+                    <li>Released the first English version of GstarCAD and began expanding into international markets.</li>
+                  </ul>
+                </div>
               </li>
               <li class="timeline-item" data-year="2003" tabindex="0">
                 <span class="timeline-marker" aria-hidden="true"></span>
                 <span class="timeline-year">2003</span>
-                <div class="timeline-card"><h3>First GstarCAD release</h3><p>Gstarsoft released the first version of GstarCAD.</p></div>
+                <div class="timeline-card">
+                  <ul class="timeline-points">
+                    <li>Released the first version of GstarCAD</li>
+                  </ul>
+                </div>
               </li>
               <li class="timeline-item" data-year="2001" tabindex="0">
                 <span class="timeline-marker" aria-hidden="true"></span>
                 <span class="timeline-year">2001</span>
-                <div class="timeline-card"><h3>Gstarsoft incorporated</h3><p>Gstarsoft Co., Ltd. was incorporated and established a software park dedicated to independent development of platform software.</p></div>
+                <div class="timeline-card">
+                  <ul class="timeline-points">
+                    <li>Gstarsoft Co.,Ltd was incorporated and established software Park dedicated to independent development of platform software.</li>
+                  </ul>
+                </div>
               </li>
               <li class="timeline-item" data-year="1992" tabindex="0">
                 <span class="timeline-marker" aria-hidden="true"></span>
                 <span class="timeline-year">1992</span>
-                <div class="timeline-card"><h3>The beginning in Beijing</h3><p>The predecessor of Gstarsoft was established in Beijing.</p></div>
+                <div class="timeline-card">
+                  <ul class="timeline-points">
+                    <li>Gstarsoft’s predecessor was founded in Beijing, China.</li>
+                  </ul>
+                </div>
               </li>
             </ol>
           </div>
         </div>
-        <div class="timeline-hint"><span class="timeline-hint-icon" aria-hidden="true">↕</span>Scroll inside the timeline to move through 13 milestones, from 2024 back to 1992.</div>
+      </div>
+    </section>
+
+    <section class="strengths-section" id="why-choose-us">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">WHY CHOOSE US</div><h2>Why choose us?</h2></div>
+        </div>
+        <div class="strengths-grid">
+          <article class="strength-card strength-wide">
+            <div class="strength-top"><span class="strength-icon"><svg class="icon"><use href="#i-lock"/></svg></span><span class="strength-no">01</span></div>
+            <h3>Proprietary Technology &amp; Perpetual Licensing</h3>
+            <p>GstarCAD is built on our proprietary CAD technology. With a perpetual license, you have the freedom to decide when to upgrade.</p>
+          </article>
+          <article class="strength-card strength-wide">
+            <div class="strength-top"><span class="strength-icon"><svg class="icon"><use href="#i-file"/></svg></span><span class="strength-no">02</span></div>
+            <h3>Native DWG Support &amp; Extensive Compatibility</h3>
+            <p>GstarCAD offers native DWG support and extensive compatibility with AutoCAD, including dynamic blocks, user interfaces, file formats and APIs. GstarCAD Mechanical is also compatible with AutoCAD Mechanical and supports the ACM6 file format.</p>
+          </article>
+          <article class="strength-card">
+            <div class="strength-top"><span class="strength-icon"><svg class="icon"><use href="#i-refresh"/></svg></span><span class="strength-no">03</span></div>
+            <h3>Continuous Innovation &amp; Product Quality</h3>
+            <p>Our 6 R&amp;D centers are dedicated to advancing our technology and delivering high-quality, reliable software.</p>
+          </article>
+          <article class="strength-card">
+            <div class="strength-top"><span class="strength-icon"><svg class="icon"><use href="#i-wrench"/></svg></span><span class="strength-no">04</span></div>
+            <h3>Expert Technical Support</h3>
+            <p>Our dedicated team of technical experts helps you resolve issues efficiently and get the most out of our software.</p>
+          </article>
+          <article class="strength-card">
+            <div class="strength-top"><span class="strength-icon"><svg class="icon"><use href="#i-globe"/></svg></span><span class="strength-no">05</span></div>
+            <h3>Global Reach, Local Expertise</h3>
+            <p>Our worldwide network of experienced and trusted partners provides you with local service and support tailored to your needs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="global-events-section" id="global-events">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">GLOBAL EVENTS</div><h2>Connecting with You Around the World</h2></div>
+          <p>Explore Gstarsoft’s global events, from international exhibitions and industry conferences to partner summits and local workshops. Discover our latest innovations, exchange ideas and connect with our global community.</p>
+        </div>
+        <div class="events-toolbar">
+          <div class="events-filters" id="eventFilters" role="tablist" aria-label="Filter events by year"></div>
+          <span class="events-count" id="eventsCount"></span>
+        </div>
+        <div class="events-grid" id="eventsGrid"></div>
+        <div class="events-foot">
+          <a class="text-link" href="../newsroom-prototype-v1/#latest-news">View all company news on Newsroom <svg class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
       </div>
     </section>
 
@@ -261,8 +367,9 @@
       <div class="container global-about-layout">
         <div class="global-about-copy">
           <div class="eyebrow">GLOBAL PRESENCE</div>
-          <h2>Global products. Local partner support.</h2>
-          <p>Gstarsoft products are used by design and engineering teams around the world. Regional resellers, solution developers and local service teams help customers evaluate, deploy and support GstarCAD workflows.</p>
+          <h2>Our Global Network</h2>
+          <p>Gstarsoft works with over 750 channel partners worldwide and has established long-term strategic partnerships with distributors across key markets.</p>
+          <p>Together, we bring local expertise and dedicated support to help you succeed wherever you are.</p>
           <div class="global-about-actions">
             <a class="btn btn-white btn-lg" href="../reseller-locator-prototype-v1/#directory">Find a Local Reseller</a>
             <a class="btn btn-outline-light btn-lg" href="../applications-prototype-v1/#applications">Browse Applications</a>
@@ -316,6 +423,35 @@
     <div class="container footer-bottom"><span>© 2026 Gstarsoft Co., Ltd. Company history and contact information reflect the current reference website.</span><div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookie settings</a></div></div>
   </footer>
 
+  <div class="about-modal" id="aboutCompanyModal" aria-hidden="true">
+    <div class="about-modal-backdrop" data-about-close></div>
+    <div class="about-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="aboutCompanyTitle">
+      <button class="about-modal-close" type="button" data-about-close aria-label="Close About Our Company"><svg class="icon"><use href="#i-close"/></svg></button>
+      <div class="about-modal-head">
+        <div class="eyebrow">ABOUT GSTARSOFT</div>
+        <h2 id="aboutCompanyTitle">About Our Company</h2>
+      </div>
+      <p class="about-modal-lead">Established in 2001, Gstarsoft is a leading provider of R&amp;D-focused industrial software. With a mission to be "customer-centric - making design more efficient, collaboration smoother, and value sustainable," the company is committed to becoming a world-class, product-innovation-driven software provider, delivering a full spectrum of solutions including 2D CAD, 3D CAD, BIM, AI CAD, and cloud-based CAD. Currently, Gstarsoft's products and services cover more than 175 countries and regions, with a cumulative global user base exceeding 100 million.</p>
+      <div class="about-facts">
+        <div class="about-fact"><b>2001</b><span>Established</span></div>
+        <div class="about-fact"><b>175+</b><span>Countries and regions</span></div>
+        <div class="about-fact"><b>100M+</b><span>Cumulative global users</span></div>
+      </div>
+      <div class="about-mv-grid">
+        <article class="about-mv-card mission">
+          <span class="about-mv-label">MISSION</span>
+          <p>Customer centric - making design more efficient, collaboration smoother, and value more sustainable</p>
+        </article>
+        <article class="about-mv-card vision">
+          <span class="about-mv-label">VISION</span>
+          <p>To become a world-class software provider driven by product innovation</p>
+        </article>
+      </div>
+    </div>
+  </div>
+
   <script src="assets/app.js"></script>
+  <script src="assets/events-data.js"></script>
+  <script src="assets/about-v2.js"></script>
 </body>
 </html>
