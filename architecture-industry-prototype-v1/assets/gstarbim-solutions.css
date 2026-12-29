@@ -437,9 +437,31 @@
 
 .gb-openbim-grid{
   display:grid;
-  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
-  gap:44px;
-  align-items:start;
+  grid-template-columns:440px minmax(0,1fr);
+  gap:48px;
+  align-items:center;
+}
+
+.gb-openbim-visual{
+  position:relative;
+  width:100%;
+  max-width:440px;
+  margin:0;
+  padding:16px;
+  border:1px solid rgba(127,212,245,.36);
+  border-radius:16px;
+  background:#fff;
+  box-shadow:0 28px 64px rgba(0,0,0,.38),0 0 0 8px rgba(127,212,245,.06);
+}
+
+.gb-openbim-visual img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:1/1;
+  object-fit:contain;
+  border-radius:8px;
+  background:#fff;
 }
 
 .gb-openbim-label{
@@ -1092,6 +1114,7 @@
   .gb-hero-grid{grid-template-columns:1fr;gap:36px}
   .gb-stage{max-width:860px}
   .gb-openbim-grid{grid-template-columns:1fr;gap:30px}
+  .gb-openbim-visual{margin:0 auto;max-width:420px}
   .gb-learning-grid{grid-template-columns:1fr;gap:24px}
   .gb-discipline-panel.on{grid-template-columns:1fr}
   .gb-visual{min-height:340px;aspect-ratio:16/9}
