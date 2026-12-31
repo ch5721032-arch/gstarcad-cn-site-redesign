@@ -188,6 +188,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offse
 .flat-panel{padding:20px}
 .panel-placeholder{margin:2px 0 4px;font-size:12px;line-height:1.6;color:#8a99ad}
 .panel-title{margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line);color:var(--blue-dark);font-size:13px;font-weight:850}
+.solution-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.solution-groups .menu-list{gap:3px}
 .link-card-grid{display:grid;gap:10px}
 .link-card-grid.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
 .link-card-grid.five-col{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -239,6 +241,7 @@ body.drawer-open .mobile-drawer{transform:translateX(0)}
 .mobile-panel .products-main{display:block;padding-bottom:10px}
 .mobile-panel .product-groups{grid-template-columns:1fr;gap:15px}
 .mobile-panel .menu-link{min-height:38px;font-size:12.5px;padding:5px 6px}
+.mobile-panel .solution-groups{grid-template-columns:1fr;gap:14px}
 .mobile-panel .solutions-aside{margin-top:14px}
 .mobile-panel .products-foot{margin:12px 0 0;border:1px solid var(--line);border-radius:6px;padding:0 13px}
 .mobile-panel .panel-title{margin-top:2px}
